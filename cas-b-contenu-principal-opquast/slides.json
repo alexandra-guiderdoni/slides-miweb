@@ -1,0 +1,165 @@
+[
+  {
+    "numero": 1,
+    "titre": "Comment atteindre le contenu principal ?",
+    "image": "assets/slides/slide-01.png",
+    "alt": "Le cas porte sur l’accès direct au contenu principal avec un lecteur d’écran.",
+    "description": "Une page web stylisée accompagnée d’un haut-parleur évoque la navigation au lecteur d’écran.",
+    "textes_visibles": [
+      "QUALITÉ WEB",
+      "EXPÉRIENCES DURABLES",
+      "Opquast",
+      "DES SITES MEILLEURS POUR TOUS",
+      "Comment atteindre le contenu principal ?",
+      "ÉTUDE DE CAS B",
+      "Navigation au lecteur d’écran",
+      "ATELIER OPQUAST · CAS B",
+      "01 / 07"
+    ],
+    "message": "Partir d’une difficulté de navigation pour formuler une exigence vérifiable.",
+    "transcription": "### En-tête\n\n- QUALITÉ WEB\n- EXPÉRIENCES DURABLES\n- Opquast\n- DES SITES MEILLEURS POUR TOUS\n\n### Contenu\n\n- Comment atteindre le contenu principal ?\n- ÉTUDE DE CAS B\n- Navigation au lecteur d’écran\n\n### Pied de page\n\n- ATELIER OPQUAST · CAS B\n- 01 / 07",
+    "notes_orateur": "### Situer le cas\n- Une personne ouvre une fiche avec un **lecteur d’écran** et veut accéder directement à son contenu.\n- On cherche à comprendre à quel moment son parcours se bloque.\n### Fixer le résultat attendu\n- Le binôme va proposer un résultat attendu et décrire un contrôle qu’une autre personne peut reprendre.\n- Chacun pourra justifier le résultat en s’appuyant sur une observation concrète."
+  },
+  {
+    "numero": 2,
+    "titre": "La démarche",
+    "image": "assets/slides/slide-02.png",
+    "alt": "Les quatre étapes vont de la lecture du cas à la décision après deux essais.",
+    "description": "Quatre cartes en grille présentent la lecture, la formulation, les deux essais et la décision.",
+    "textes_visibles": [
+      "QUALITÉ WEB",
+      "EXPÉRIENCES DURABLES",
+      "Opquast",
+      "DES SITES MEILLEURS POUR TOUS",
+      "La démarche",
+      "Lire le cas",
+      "Formuler une exigence",
+      "Tester deux accès",
+      "Décider",
+      "ATELIER OPQUAST · CAS B",
+      "02 / 07"
+    ],
+    "message": "Prévoir deux essais que le binôme saura décrire et reproduire.",
+    "transcription": "### En-tête\n\n- QUALITÉ WEB\n- EXPÉRIENCES DURABLES\n- Opquast\n- DES SITES MEILLEURS POUR TOUS\n\n### Contenu\n\n- La démarche\n- Lire le cas\n- Formuler une exigence\n- Tester deux accès\n- Décider\n\n### Pied de page\n\n- ATELIER OPQUAST · CAS B\n- 02 / 07",
+    "notes_orateur": "### Du besoin au contrôle\n- Commencez par écrire ce que la personne cherche à faire sur la page.\n- Formulez en une phrase **le résultat qu’elle devrait pouvoir obtenir**.\n### L’essai en binôme\n- Une personne propose les étapes et l’autre note ce qu’elle devrait observer.\n- Vous appliquerez ensuite la démarche aux deux pages avant de décider de la suite."
+  },
+  {
+    "numero": 3,
+    "titre": "À lire",
+    "image": "assets/slides/slide-03.png",
+    "alt": "La personne trouve le menu au lecteur d’écran et cherche la fiche.",
+    "description": "Le témoignage figure dans un cartouche, à côté d’une personne qui consulte une page sur ordinateur avec un casque.",
+    "textes_visibles": [
+      "QUALITÉ WEB",
+      "EXPÉRIENCES DURABLES",
+      "Opquast",
+      "DES SITES MEILLEURS POUR TOUS",
+      "À lire",
+      "J’ouvre une fiche au lecteur d’écran et je cherche sa région principale. Je trouve le menu, mais aucun repère ne m’amène directement à la fiche.",
+      "ATELIER OPQUAST · CAS B",
+      "03 / 07"
+    ],
+    "message": "Identifier l’obstacle entre l’ouverture de la page et la lecture de la fiche.",
+    "transcription": "### En-tête\n\n- QUALITÉ WEB\n- EXPÉRIENCES DURABLES\n- Opquast\n- DES SITES MEILLEURS POUR TOUS\n\n### Contenu\n\n- À lire\n- J’ouvre une fiche au lecteur d’écran et je cherche sa région principale. Je trouve le menu, mais aucun repère ne m’amène directement à la fiche.\n\n### Pied de page\n\n- ATELIER OPQUAST · CAS B\n- 03 / 07",
+    "notes_orateur": "### Lire le cas\n- Lisez le témoignage et identifiez **l’action que la personne veut accomplir**.\n- À quel moment doit-elle interrompre sa lecture ou poursuivre la recherche ?\n### Écrire une proposition\n- Formulez l’état attendu du service en une phrase.\n- Dites quelle observation permettrait à un autre binôme de vérifier cette proposition."
+  },
+  {
+    "numero": 4,
+    "titre": "Relance",
+    "image": "assets/slides/slide-04.png",
+    "alt": "La relance demande comment contrôler les régions et l’accès rapide.",
+    "description": "Deux questions placent le binôme devant deux façons de vérifier l’accès.",
+    "textes_visibles": [
+      "QUALITÉ WEB",
+      "EXPÉRIENCES DURABLES",
+      "Opquast",
+      "DES SITES MEILLEURS POUR TOUS",
+      "Relance",
+      "Que cherchez-vous dans la liste des régions ?",
+      "Quel autre test vérifierait l’accès rapide au contenu ?",
+      "ATELIER OPQUAST · CAS B",
+      "04 / 07"
+    ],
+    "message": "Faire préciser la manipulation et le résultat attendu pour chaque test.",
+    "transcription": "### En-tête\n\n- QUALITÉ WEB\n- EXPÉRIENCES DURABLES\n- Opquast\n- DES SITES MEILLEURS POUR TOUS\n\n### Contenu\n\n- Relance\n- Que cherchez-vous dans la liste des régions ?\n- Quel autre test vérifierait l’accès rapide au contenu ?\n\n### Pied de page\n\n- ATELIER OPQUAST · CAS B\n- 04 / 07",
+    "notes_orateur": "### Si le groupe hésite\n- Que vérifieriez-vous dans **la liste des régions du lecteur d’écran** ?\n- Comment confirmer que le repère annoncé correspond bien au contenu de la fiche ?\n### Chercher un autre accès\n- Que testeriez-vous en repartant du haut de la page avec le clavier seul ?\n- Quel résultat faudrait-il observer après avoir activé un éventuel raccourci ?"
+  },
+  {
+    "numero": 5,
+    "titre": "Deux observations",
+    "image": "assets/slides/slide-05.png",
+    "alt": "A expose la région principale. B fournit un lien d’évitement fonctionnel.",
+    "description": "Les cartes bleues de même taille comparent deux pages fictives. A expose la région principale et ne propose pas de lien d’évitement. B offre un lien d’évitement fonctionnel et n’expose pas de région principale identifiée.",
+    "textes_visibles": [
+      "QUALITÉ WEB",
+      "EXPÉRIENCES DURABLES",
+      "Opquast",
+      "DES SITES MEILLEURS POUR TOUS",
+      "Deux observations",
+      "Page A",
+      "Région principale identifiée",
+      "Aucun lien d’évitement",
+      "Page B",
+      "Lien d’évitement fonctionnel",
+      "Région principale non identifiée",
+      "Que pouvez-vous conclure ?",
+      "ATELIER OPQUAST · CAS B",
+      "05 / 07"
+    ],
+    "message": "Pour chacune des deux pages, consigner le résultat des deux vérifications.",
+    "transcription": "### En-tête\n\n- QUALITÉ WEB\n- EXPÉRIENCES DURABLES\n- Opquast\n- DES SITES MEILLEURS POUR TOUS\n\n### Contenu\n\n- Deux observations\n- Page A\n- Région principale identifiée\n- Aucun lien d’évitement\n- Page B\n- Lien d’évitement fonctionnel\n- Région principale non identifiée\n- Que pouvez-vous conclure ?\n\n### Pied de page\n\n- ATELIER OPQUAST · CAS B\n- 05 / 07",
+    "notes_orateur": "### Comparer les constats\n- Les deux pages sont fictives et servent à éprouver **les tests proposés par le binôme**.\n- Dites pour chaque page ce qui se passerait dans la liste des régions.\n### Examiner le second accès\n- Dites ensuite ce que vous constateriez en cherchant un lien d’évitement au clavier.\n- Relevez les informations supplémentaires qu’il faudrait recueillir avant de rendre un verdict sur la règle 164."
+  },
+  {
+    "numero": 6,
+    "titre": "Débrief de l’atelier V5",
+    "image": "assets/slides/slide-06.png",
+    "alt": "Deux contrôles distincts et le périmètre de la règle 164.",
+    "description": "Trois cartes rappellent la séparation des contrôles, le classement de la proposition en recommandation et la règle 164 sur les liens d’accès rapide.",
+    "textes_visibles": [
+      "QUALITÉ WEB",
+      "EXPÉRIENCES DURABLES",
+      "Opquast",
+      "DES SITES MEILLEURS POUR TOUS",
+      "Débrief de l’atelier V5",
+      "Deux accès à tester séparément",
+      "Proposition classée en recommandation",
+      "Règle 164 · Liens d’accès rapide",
+      "ATELIER OPQUAST · CAS B",
+      "06 / 07"
+    ],
+    "message": "Contrôler la région principale via les repères et le lien d’évitement par son fonctionnement.",
+    "transcription": "### En-tête\n\n- QUALITÉ WEB\n- EXPÉRIENCES DURABLES\n- Opquast\n- DES SITES MEILLEURS POUR TOUS\n\n### Contenu\n\n- Débrief de l’atelier V5\n- Deux accès à tester séparément\n- Proposition classée en recommandation\n- Règle 164 · Liens d’accès rapide\n\n### Pied de page\n\n- ATELIER OPQUAST · CAS B\n- 06 / 07",
+    "notes_orateur": "### Deux manipulations\n- Dans la liste des régions du lecteur d’écran, cherchez la **région principale** et vérifiez qu’elle mène à la fiche.\n- Depuis le haut de page, utilisez la première tabulation pour chercher le lien d’accès rapide, puis vérifiez que son activation permet de continuer au bon endroit.\n### La portée de la règle 164\n- Les liens requis dépendent de l’organisation de la page et la fiche conseille aussi, au-delà de la règle, le balisage des régions.\n- Chaque page de l’exercice a un résultat différent suivant le contrôle appliqué.\n### La discussion de l’atelier\n- Le commentaire du 23 mai 2025 rapporte une absence de consensus et un avis majoritaire jugeant la proposition trop centrée sur l’accessibilité pour ce socle.\n- La proposition est dans les recommandations et le fil public ne précise pas de motif distinct pour ce classement final.\n- [Discussion de la proposition dans l’atelier V5](https://checklists.opquast.com/workshops/assurance-qualite-web/criterion/54576/)",
+    "regles": [
+      164
+    ],
+    "sources": [
+      "https://checklists.opquast.com/fr/qualite-numerique/164"
+    ]
+  },
+  {
+    "numero": 7,
+    "titre": "Pour conclure le travail d’un binôme",
+    "image": "assets/slides/slide-07.png",
+    "alt": "Une phrase à compléter et quatre suites possibles pour la proposition.",
+    "description": "La phrase de restitution comporte trois blancs pour la proposition, le cas contrôlé et le constat. Quatre options sont inscrites sous la phrase.",
+    "textes_visibles": [
+      "QUALITÉ WEB",
+      "EXPÉRIENCES DURABLES",
+      "Opquast",
+      "DES SITES MEILLEURS POUR TOUS",
+      "Pour conclure le travail d’un binôme",
+      "Nous proposons de ___, parce qu’en appliquant notre contrôle à ___, nous avons constaté ___",
+      "Garder pour examen",
+      "Préciser",
+      "Enrichir une règle",
+      "Faire une recommandation",
+      "ATELIER OPQUAST · CAS B",
+      "07 / 07"
+    ],
+    "message": "Restituer une proposition, la justifier par un constat et décider de la suite.",
+    "transcription": "### En-tête\n\n- QUALITÉ WEB\n- EXPÉRIENCES DURABLES\n- Opquast\n- DES SITES MEILLEURS POUR TOUS\n\n### Contenu\n\n- Pour conclure le travail d’un binôme\n- Nous proposons de ___, parce qu’en appliquant notre contrôle à ___, nous avons constaté ___\n- Garder pour examen\n- Préciser\n- Enrichir une règle\n- Faire une recommandation\n\n### Pied de page\n\n- ATELIER OPQUAST · CAS B\n- 07 / 07",
+    "notes_orateur": "### Restituer en une phrase\n\n- Complétez « Nous proposons de ___, parce qu’en appliquant notre contrôle à ___, nous avons constaté ___ ».\n- Votre restitution doit associer **la proposition, le cas testé et le constat** que quelqu’un d’autre pourrait reproduire.\n\n### Choisir une suite\n\n- Gardez la proposition pour examen si le contrôle paraît solide et mérite d’être testé sur d’autres sites.\n- Précisez la proposition si son périmètre ou sa méthode de contrôle restent ambigus.\n- Enrichissez une règle existante si elle couvre déjà le même risque.\n- Faites-en une recommandation si le bénéfice est clair et que le contrôle reste incertain.\n\n### Poursuivre la recherche\n\n- Ouvrez la discussion individuelle d’une proposition pour confirmer le motif indiqué dans les listes publiques.\n- [Atelier V5 et ses six exigences](https://checklists.opquast.com/workshops/assurance-qualite-web/)\n- [Liste des refus](https://checklists.opquast.com/workshops/assurance-qualite-web/denied/)\n- [Liste des recommandations](https://checklists.opquast.com/workshops/assurance-qualite-web/recommend/)"
+  }
+]

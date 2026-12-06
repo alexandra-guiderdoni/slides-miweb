@@ -1,0 +1,160 @@
+[
+  {
+    "numero": 1,
+    "titre": "Comparer deux livraisons",
+    "image": "assets/slides/slide-01.png",
+    "alt": "Le cas invite à comparer les estimations carbone de deux livraisons.",
+    "description": "Deux colis placés côte à côte évoquent le choix d’une option de livraison.",
+    "textes_visibles": [
+      "QUALITÉ WEB",
+      "EXPÉRIENCES DURABLES",
+      "Opquast",
+      "DES SITES MEILLEURS POUR TOUS",
+      "Comparer deux livraisons",
+      "ÉTUDE DE CAS C",
+      "Estimations carbone",
+      "ATELIER OPQUAST · CAS C",
+      "01 / 07"
+    ],
+    "message": "Partir d’un besoin de comparaison à la commande pour construire une exigence.",
+    "transcription": "### En-tête\n\n- QUALITÉ WEB\n- EXPÉRIENCES DURABLES\n- Opquast\n- DES SITES MEILLEURS POUR TOUS\n\n### Contenu\n\n- Comparer deux livraisons\n- ÉTUDE DE CAS C\n- Estimations carbone\n\n### Pied de page\n\n- ATELIER OPQUAST · CAS C\n- 01 / 07",
+    "notes_orateur": "### Situer le cas\n- Une personne doit choisir entre deux livraisons et veut tenir compte de **leur impact carbone**.\n- Elle cherche une information utilisable au moment de prendre sa décision.\n### Fixer le résultat attendu\n- En binôme, formulez l’information que le service devrait rendre disponible.\n- Vous testerez ensuite ce que la personne peut vérifier depuis sa commande."
+  },
+  {
+    "numero": 2,
+    "titre": "La démarche",
+    "image": "assets/slides/slide-02.png",
+    "alt": "Quatre étapes permettent de tester une proposition sur deux commandes fictives.",
+    "description": "Quatre cartes en grille présentent la lecture, la formulation, le test de la comparaison et la décision.",
+    "textes_visibles": [
+      "QUALITÉ WEB",
+      "EXPÉRIENCES DURABLES",
+      "Opquast",
+      "DES SITES MEILLEURS POUR TOUS",
+      "La démarche",
+      "Lire le cas",
+      "Formuler une exigence",
+      "Tester la comparaison",
+      "Décider",
+      "ATELIER OPQUAST · CAS C",
+      "02 / 07"
+    ],
+    "message": "Écrire un résultat attendu et une manière de vérifier que la comparaison est utilisable.",
+    "transcription": "### En-tête\n\n- QUALITÉ WEB\n- EXPÉRIENCES DURABLES\n- Opquast\n- DES SITES MEILLEURS POUR TOUS\n\n### Contenu\n\n- La démarche\n- Lire le cas\n- Formuler une exigence\n- Tester la comparaison\n- Décider\n\n### Pied de page\n\n- ATELIER OPQUAST · CAS C\n- 02 / 07",
+    "notes_orateur": "### Du besoin au contrôle\n- Commencez par écrire **ce que la personne veut pouvoir comparer** avant de choisir.\n- Formulez ensuite le résultat attendu sur l’écran de commande.\n### L’essai en binôme\n- Une personne précise les informations à chercher et l’autre propose une manière de les vérifier.\n- Vous justifierez votre décision à partir de ce que vous aurez relevé sur les deux pages."
+  },
+  {
+    "numero": 3,
+    "titre": "À lire",
+    "image": "assets/slides/slide-03.png",
+    "alt": "La personne cherche à comparer l’impact de deux options de livraison.",
+    "description": "Le témoignage est placé à côté d’une personne qui examine des options de livraison sur un ordinateur.",
+    "textes_visibles": [
+      "QUALITÉ WEB",
+      "EXPÉRIENCES DURABLES",
+      "Opquast",
+      "DES SITES MEILLEURS POUR TOUS",
+      "À lire",
+      "Deux options de livraison me sont proposées. Je voudrais comparer leur impact, mais je ne sais pas sur quoi me fonder.",
+      "ATELIER OPQUAST · CAS C",
+      "03 / 07"
+    ],
+    "message": "Décrire la difficulté au moment précis du choix.",
+    "transcription": "### En-tête\n\n- QUALITÉ WEB\n- EXPÉRIENCES DURABLES\n- Opquast\n- DES SITES MEILLEURS POUR TOUS\n\n### Contenu\n\n- À lire\n- Deux options de livraison me sont proposées. Je voudrais comparer leur impact, mais je ne sais pas sur quoi me fonder.\n\n### Pied de page\n\n- ATELIER OPQUAST · CAS C\n- 03 / 07",
+    "notes_orateur": "### Lire le cas\n- À quel moment du parcours l’information ferait-elle une différence pour la personne ?\n- Quel **bénéfice** attend-elle d’une estimation ?\n### Écrire une proposition\n- Formulez une phrase décrivant ce que la page de commande devrait donner à voir.\n- Indiquez quelle observation permettrait de contrôler votre proposition."
+  },
+  {
+    "numero": 4,
+    "titre": "Relance",
+    "image": "assets/slides/slide-04.png",
+    "alt": "La relance porte sur la comparabilité et ce qui est vérifiable à la commande.",
+    "description": "Deux questions invitent à définir des conditions de comparaison et un test réalisable depuis le parcours de commande.",
+    "textes_visibles": [
+      "QUALITÉ WEB",
+      "EXPÉRIENCES DURABLES",
+      "Opquast",
+      "DES SITES MEILLEURS POUR TOUS",
+      "Relance",
+      "Que faut-il pour comparer deux estimations ?",
+      "Que peut-on vérifier depuis la commande ?",
+      "ATELIER OPQUAST · CAS C",
+      "04 / 07"
+    ],
+    "message": "Distinguer ce que le service devrait produire et ce qu’un contrôle externe pourrait constater.",
+    "transcription": "### En-tête\n\n- QUALITÉ WEB\n- EXPÉRIENCES DURABLES\n- Opquast\n- DES SITES MEILLEURS POUR TOUS\n\n### Contenu\n\n- Relance\n- Que faut-il pour comparer deux estimations ?\n- Que peut-on vérifier depuis la commande ?\n\n### Pied de page\n\n- ATELIER OPQUAST · CAS C\n- 04 / 07",
+    "notes_orateur": "### Si le groupe hésite\n- Si les deux estimations couvrent des étapes différentes de la livraison, peut-on les comparer ?\n- Quelles **informations sur le calcul** faudrait-il retrouver pour se prononcer ?\n### Définir le contrôle\n- Dites où vous chercheriez ces explications dans le parcours de commande.\n- Précisez l’information qu’il vous faudrait obtenir du service si elle manque sur la page."
+  },
+  {
+    "numero": 5,
+    "titre": "Deux observations",
+    "image": "assets/slides/slide-05.png",
+    "alt": "A explique une méthode commune. B affiche deux estimations sans périmètre connu.",
+    "description": "Deux cartes bleues présentent des pages fictives. La page A affiche deux estimations et explique leur méthode commune. La page B affiche deux estimations dont on ignore le périmètre de calcul.",
+    "textes_visibles": [
+      "QUALITÉ WEB",
+      "EXPÉRIENCES DURABLES",
+      "Opquast",
+      "DES SITES MEILLEURS POUR TOUS",
+      "Deux observations",
+      "Page A",
+      "Deux estimations",
+      "Même méthode expliquée",
+      "Page B",
+      "Deux estimations",
+      "Périmètre de calcul inconnu",
+      "Que pouvez-vous conclure ?",
+      "ATELIER OPQUAST · CAS C",
+      "05 / 07"
+    ],
+    "message": "Conclure séparément sur l’affichage des estimations et sur leur comparabilité.",
+    "transcription": "### En-tête\n\n- QUALITÉ WEB\n- EXPÉRIENCES DURABLES\n- Opquast\n- DES SITES MEILLEURS POUR TOUS\n\n### Contenu\n\n- Deux observations\n- Page A\n- Deux estimations\n- Même méthode expliquée\n- Page B\n- Deux estimations\n- Périmètre de calcul inconnu\n- Que pouvez-vous conclure ?\n\n### Pied de page\n\n- ATELIER OPQUAST · CAS C\n- 05 / 07",
+    "notes_orateur": "### Appliquer le contrôle\n- Chaque page fictive affiche deux estimations et **le même contrôle** doit être essayé sur les deux.\n- Sur la première page, dites ce que l’explication de la méthode permet de constater.\n### Relever l’information manquante\n- Sur la seconde page, indiquez ce que vous savez et ce qu’il faudrait vérifier avant de comparer.\n- Précisez si le contrôle porte sur l’information affichée, sur la méthode de calcul ou sur les deux."
+  },
+  {
+    "numero": 6,
+    "titre": "Débrief de l’atelier V5",
+    "image": "assets/slides/slide-06.png",
+    "alt": "Comparabilité des estimations et faisabilité de la proposition.",
+    "description": "La date du 10 avril 2025 précède trois cartes sur la comparabilité, la difficulté de mise en œuvre et le passage en recommandation.",
+    "textes_visibles": [
+      "QUALITÉ WEB",
+      "EXPÉRIENCES DURABLES",
+      "Opquast",
+      "DES SITES MEILLEURS POUR TOUS",
+      "Débrief de l’atelier V5",
+      "10 avril 2025",
+      "Comparabilité des estimations",
+      "Mise en œuvre jugée irréaliste à ce stade",
+      "Passage en recommandation",
+      "ATELIER OPQUAST · CAS C",
+      "06 / 07"
+    ],
+    "message": "Une estimation affichée devient exploitable si la personne dispose de repères suffisants pour la comparer.",
+    "transcription": "### En-tête\n\n- QUALITÉ WEB\n- EXPÉRIENCES DURABLES\n- Opquast\n- DES SITES MEILLEURS POUR TOUS\n\n### Contenu\n\n- Débrief de l’atelier V5\n- 10 avril 2025\n- Comparabilité des estimations\n- Mise en œuvre jugée irréaliste à ce stade\n- Passage en recommandation\n\n### Pied de page\n\n- ATELIER OPQUAST · CAS C\n- 06 / 07",
+    "notes_orateur": "### Ce que montrent les deux pages\n- Sur la page A, on peut constater que le service explique une **méthode commune** et examiner ce qu’elle couvre.\n- Sur la page B, on peut constater l’affichage des valeurs et relever que leur périmètre de calcul reste inconnu.\n- Vérifier l’exactitude des estimations demanderait des données et des hypothèses auxquelles la page ne donne pas forcément accès.\n### La discussion de l’atelier\n- Le 10 avril 2025, la proposition passe en recommandation parce que sa mise en œuvre est jugée irréaliste à ce stade.\n- Le fil soulève aussi la nécessité de donner à la personne des repères pour comprendre l’estimation.\n- [Discussion de la proposition dans l’atelier V5](https://checklists.opquast.com/workshops/assurance-qualite-web/criterion/54573/)"
+  },
+  {
+    "numero": 7,
+    "titre": "Pour conclure le travail d’un binôme",
+    "image": "assets/slides/slide-07.png",
+    "alt": "Une phrase à compléter et quatre suites possibles pour la proposition.",
+    "description": "La phrase de restitution comporte trois blancs pour la proposition, le cas contrôlé et le constat. Quatre options sont inscrites sous la phrase.",
+    "textes_visibles": [
+      "QUALITÉ WEB",
+      "EXPÉRIENCES DURABLES",
+      "Opquast",
+      "DES SITES MEILLEURS POUR TOUS",
+      "Pour conclure le travail d’un binôme",
+      "Nous proposons de ___, parce qu’en appliquant notre contrôle à ___, nous avons constaté ___",
+      "Garder pour examen",
+      "Préciser",
+      "Enrichir une règle",
+      "Faire une recommandation",
+      "ATELIER OPQUAST · CAS C",
+      "07 / 07"
+    ],
+    "message": "Restituer une proposition, la justifier par un constat et décider de la suite.",
+    "transcription": "### En-tête\n\n- QUALITÉ WEB\n- EXPÉRIENCES DURABLES\n- Opquast\n- DES SITES MEILLEURS POUR TOUS\n\n### Contenu\n\n- Pour conclure le travail d’un binôme\n- Nous proposons de ___, parce qu’en appliquant notre contrôle à ___, nous avons constaté ___\n- Garder pour examen\n- Préciser\n- Enrichir une règle\n- Faire une recommandation\n\n### Pied de page\n\n- ATELIER OPQUAST · CAS C\n- 07 / 07",
+    "notes_orateur": "### Restituer en une phrase\n\n- Complétez « Nous proposons de ___, parce qu’en appliquant notre contrôle à ___, nous avons constaté ___ ».\n- Votre restitution doit associer **la proposition, le cas testé et le constat** que quelqu’un d’autre pourrait reproduire.\n\n### Choisir une suite\n\n- Gardez la proposition pour examen si le contrôle paraît solide et mérite d’être testé sur d’autres sites.\n- Précisez la proposition si son périmètre ou sa méthode de contrôle restent ambigus.\n- Enrichissez une règle existante si elle couvre déjà le même risque.\n- Faites-en une recommandation si le bénéfice est clair et que le contrôle reste incertain.\n\n### Poursuivre la recherche\n\n- Ouvrez la discussion individuelle d’une proposition pour confirmer le motif indiqué dans les listes publiques.\n- [Atelier V5 et ses six exigences](https://checklists.opquast.com/workshops/assurance-qualite-web/)\n- [Liste des refus](https://checklists.opquast.com/workshops/assurance-qualite-web/denied/)\n- [Liste des recommandations](https://checklists.opquast.com/workshops/assurance-qualite-web/recommend/)"
+  }
+]

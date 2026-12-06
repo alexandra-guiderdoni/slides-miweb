@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net 'sha256-GEJVMU+JTuArlXQ6XXxWSJLMt3fZN9ATuo4Meu9Pqzw=' 'sha256-qy1pcbIkh2Z/oSBTJFtK3pVwXJVmA5JummPu4oxFKRM='; img-src 'self' data: https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net data:; connect-src 'self' https://cdn.jsdelivr.net; form-action 'self'; upgrade-insecure-requests">
+  <meta name="description" content="Formation de 60 minutes sur la construction d’une règle Opquast, avec trois cas de secours, trois approfondissements et cinq annexes historiques.">
+  <link rel="icon" href="assets/favicons/favicon.ico" type="image/vnd.microsoft.icon">
+  <title>Alternatives textuelles - Les dix commandements d’Opquast</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/dsfr/dsfr.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/utility/utility.min.css">
+  <style>
+.miweb-page-header {
+  margin-bottom: 2rem;
+}
+
+.miweb-version {
+  color: var(--text-mention-grey);
+}
+
+.miweb-summary-zone {
+  margin-bottom: 2rem;
+}
+
+.miweb-slide-controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.miweb-projection-controls {
+  display: none;
+}
+
+.miweb-slide-status {
+  font-weight: 700;
+  margin: 0;
+}
+
+.miweb-slide-section {
+  margin-bottom: 2.5rem;
+}
+
+.miweb-slide-section[hidden] {
+  display: none;
+}
+
+.miweb-slide-title {
+  margin-bottom: 1rem;
+}
+
+.miweb-slide-frame {
+  margin: 0 auto 1rem;
+  max-width: 1120px;
+  width: 100%;
+}
+
+.miweb-slide-frame img {
+  border: 1px solid var(--border-default-grey);
+  display: block;
+  height: auto;
+  touch-action: pan-y pinch-zoom;
+  width: 100%;
+}
+
+.miweb-slide-caption {
+  color: var(--text-mention-grey);
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.miweb-text-page {
+  max-width: 48rem;
+}
+
+.miweb-download-link {
+  margin-top: 0.75rem;
+}
+
+#footer {
+  background-color: #ffffff;
+  box-shadow: inset 0 2px 0 0 var(--border-action-high-blue-france);
+  color: #3a3a3a;
+}
+
+#footer .fr-footer__content-link {
+  background-color: #ffffff;
+  color: #3a3a3a;
+}
+
+#diaporama:fullscreen {
+  background: var(--background-default-grey);
+  box-sizing: border-box;
+  overflow: auto;
+  padding: clamp(0.75rem, 2vw, 2rem);
+}
+
+#diaporama:fullscreen .miweb-slide-controls {
+  display: none;
+}
+
+#diaporama:fullscreen .miweb-projection-controls {
+  align-items: center;
+  background: var(--background-default-grey);
+  border: 1px solid var(--border-default-grey);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  max-width: min(100%, 56rem);
+  padding: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+#diaporama:fullscreen #diaporama-title,
+#diaporama:fullscreen .miweb-slide-title {
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+#diaporama:fullscreen .miweb-slide-section {
+  margin-bottom: 0;
+}
+
+#diaporama:fullscreen .miweb-slide-frame {
+  max-width: min(96vw, 1600px);
+}
+
+#diaporama:fullscreen .fr-accordions-group {
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: min(96vw, 1600px);
+  width: 100%;
+}
+
+@media (max-width: 36em) {
+  #diaporama:fullscreen .miweb-projection-controls {
+    align-items: stretch;
+  }
+
+  #diaporama:fullscreen .miweb-projection-controls .fr-btn {
+    flex: 1 1 9rem;
+    justify-content: center;
+  }
+}
+
+@media print {
+  .fr-skiplinks,
+  .fr-header,
+  .fr-summary,
+  .miweb-slide-controls,
+  .fr-footer {
+    display: none !important;
+  }
+
+  .miweb-slide-section[hidden] {
+    display: block !important;
+  }
+
+  .miweb-slide-section,
+  .miweb-alt-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+}
+</style>
+  <noscript><style>
+.fr-collapse { visibility: visible !important; max-height: none !important; height: auto !important; overflow: visible !important; }
+.miweb-slide-controls, .miweb-projection-controls, [data-slide-accordions-toggle], [data-header-fullscreen] { display: none !important; }
+</style></noscript>
+</head>
+<body>
+  <div class="fr-skiplinks">
+    <nav aria-label="Accès rapide" class="fr-container">
+      <ul class="fr-skiplinks__list">
+        <li><a class="fr-link" href="#contenu">Accéder au contenu</a></li>
+        <li><a class="fr-link" href="#footer">Accéder au pied de page</a></li>
+      </ul>
+    </nav>
+  </div>
+  <header role="banner" class="fr-header">
+    <div class="fr-header__body">
+      <div class="fr-container">
+        <div class="fr-header__body-row">
+          <div class="fr-header__brand fr-enlarge-link">
+            <div class="fr-header__brand-top">
+              <div class="fr-header__logo">
+                <p class="fr-logo">République<br>Française</p>
+              </div>
+              <div class="fr-header__navbar">
+                <button data-fr-opened="false" aria-controls="modal-menu" title="Menu" type="button" id="button-menu" class="fr-btn--menu fr-btn">Menu</button>
+              </div>
+            </div>
+            <div class="fr-header__service">
+              <a href="./" title="Accueil - Les dix commandements d’Opquast">
+                <p class="fr-header__service-title">Les dix commandements d’Opquast</p>
+              </a>
+              <p class="fr-header__service-tagline">Formation et atelier de construction · 60 minutes · Trois cas de secours</p>
+            </div>
+          </div>
+          <div class="fr-header__tools">
+            <div class="fr-header__tools-links">
+              <ul class="fr-btns-group">
+                <li>
+                  <a href="./?projection=1#slide-01" class="fr-btn fr-icon-expand-left-right-line fr-btn--icon-left">Présentation plein écran</a>
+                </li>
+                <li>
+                  <a href="alternatives.html" class="fr-btn fr-icon-accessibility-line fr-btn--icon-left">Alternatives textuelles</a>
+                </li>
+                <li><a href="assets/downloads/dix-commandements-opquast-trois-cas-slides.zip" class="fr-btn fr-icon-download-line fr-btn--icon-left" download>Télécharger les slides (ZIP, 40 Mo)</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fr-header__menu fr-modal" id="modal-menu" role="dialog" aria-label="Menu principal">
+      <div class="fr-container">
+        <button aria-controls="modal-menu" title="Fermer" type="button" class="fr-btn--close fr-btn">Fermer</button>
+        <div class="fr-header__menu-links"></div>
+      </div>
+    </div>
+  </header>
+  <main id="contenu" class="fr-container fr-py-4w miweb-text-page">
+    <nav class="fr-breadcrumb" aria-label="vous êtes ici :">
+    <button type="button" class="fr-breadcrumb__button" aria-expanded="false" aria-controls="breadcrumb">Voir le fil d’Ariane</button>
+    <div class="fr-collapse" id="breadcrumb">
+      <ol class="fr-breadcrumb__list">
+        <li><a class="fr-breadcrumb__link" href="../">Versions</a></li>
+        <li><a class="fr-breadcrumb__link" href="./">Les dix commandements d’Opquast</a></li>
+        <li><a class="fr-breadcrumb__link" aria-current="page">Alternatives textuelles</a></li>
+      </ol>
+    </div>
+  </nav>
+    <h1>Alternatives textuelles</h1>
+    <p class="fr-text--lead">Les dix commandements d’Opquast - Les dix commandements · Atelier Opquast · Trois cas</p>
+      <section class="miweb-alt-section" id="alternative-slide-01">
+        <h2>Slide 1 - Les dix commandements pour construire une règle Opquast</h2>
+        <p><a class="fr-link" href="./#slide-01">Voir la slide 1 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Quel constat prouve qu’une règle est respectée ?</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Une loupe met en évidence une coche sur un écran. La question d’ouverture demande comment prouver que la règle est respectée. Les dix commandements pour construire une règle Opquast / Atelier de construction / Comment saurez-vous que votre règle est respectée ?</p>
+        <h3>Message à retenir</h3>
+        <p>Passer d’une attente à une preuve observable.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Textes et relations</h4>
+<ul><li>Les dix commandements pour construire une règle Opquast</li><li>Atelier de construction</li><li>Comment saurez-vous que votre règle est respectée ?</li></ul>
+<p>Une loupe met en évidence une coche sur un écran. La question d’ouverture demande comment prouver que la règle est respectée.</p>
+<h4>Pied de page</h4>
+<ul><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>01 / 14</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Quand le mot « intuitif » revient</h4>
+<ul><li>En revue de projet, deux personnes peuvent juger une démarche intuitive alors qu’elles se fondent sur des indices différents.</li><li>L’une retrouve facilement le point de départ, tandis que l’autre sait ce qu’elle devra faire ensuite.</li></ul>
+<h4>Une preuve que l’on peut partager</h4>
+<ul><li>Le premier travail consiste à <strong>nommer le résultat attendu</strong> dans une situation que les deux personnes peuvent reconnaître.</li><li>Une fois le résultat formulé, on peut décrire où regarder, ce qu’il faut faire et ce qui permettra de conclure.</li></ul>
+<h4>Transition</h4>
+<ul><li>Opquast a formalisé cette manière de travailler dans des textes qui répondent à deux questions différentes.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-02">
+        <h2>Slide 2 - Deux textes pour construire une règle</h2>
+        <p><a class="fr-link" href="./#slide-02">Voir la slide 2 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Dix repères historiques de contribution et six exigences de l’atelier V5.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux cartes opposent le billet de 2005, à gauche, et les exigences de l’atelier V5, à droite. Deux textes pour construire une règle / 2005 / Dix repères pour contribuer / V5 / Six exigences pour examiner une proposition</p>
+        <h3>Message à retenir</h3>
+        <p>Lire le billet historique comme un guide de contribution et la V5 comme la grille d’examen.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Textes et relations</h4>
+<ul><li>Deux textes pour construire une règle</li><li>2005</li><li>Dix repères pour contribuer</li><li>V5</li><li>Six exigences pour examiner une proposition</li></ul>
+<p>Deux cartes opposent le billet de 2005, à gauche, et les exigences de l’atelier V5, à droite.</p>
+<h4>Pied de page</h4>
+<ul><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>02 / 14</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Comment contribuer</h4>
+<ul><li>Le billet de 2005 s’adresse à quelqu’un qui a une idée et veut la mettre en discussion.</li><li>Il combine des conseils pour rédiger une proposition, la confronter à d’autres contextes et répondre aux objections.</li></ul>
+<h4>Comment examiner une proposition</h4>
+<ul><li>À la V5, les <strong>six exigences de l’atelier</strong> servent à examiner la proposition elle-même, depuis son utilité jusqu’à son contrôle.</li><li>Les conseils de rédaction et la façon de gérer les désaccords figurent dans des sections distinctes de la page d’atelier.</li></ul>
+<h4>Transition</h4>
+<ul><li>Prenons une attente qu’on entend souvent en projet, celle d’une navigation intuitive.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-03">
+        <h2>Slide 3 - Du constat au verdict</h2>
+        <p><a class="fr-link" href="./#slide-03">Voir la slide 3 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Observer un résultat en ligne et anticiper un verdict reproductible.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Une flèche relie un écran examiné à la loupe à une fiche de contrôle. Les repères 1 et 2 suivent ce passage. Du constat au verdict / 1. Proposer un résultat vérifiable en ligne / 2. Anticiper le verdict de conformité</p>
+        <h3>Message à retenir</h3>
+        <p>Éprouver le libellé et le mode de contrôle ensemble.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Textes et relations</h4>
+<ul><li>Du constat au verdict</li><li>1. Proposer un résultat vérifiable en ligne</li><li>2. Anticiper le verdict de conformité</li></ul>
+<p>Une flèche relie un écran examiné à la loupe à une fiche de contrôle. Les repères 1 et 2 suivent ce passage.</p>
+<h4>Pied de page</h4>
+<ul><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>03 / 14</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Le résultat visible au moment du contrôle</h4>
+<ul><li>Sur un service en ligne, on peut constater l’état d’un lien au moment où on le suit.</li><li>Pour établir la fréquence à laquelle l’équipe le vérifie, il faut une trace datée de son travail.</li></ul>
+<h4>Un verdict pour chaque exigence</h4>
+<ul><li>Le billet de 2005 prend l’exemple de deux pages d’erreur, l’une pour une ressource introuvable et l’autre pour un accès interdit.</li><li>Un site peut satisfaire la première exigence et manquer la seconde, d’où l’intérêt de <strong>séparer les deux constats</strong>.</li></ul>
+<h4>Transition</h4>
+<ul><li>Une fois le résultat isolé, le choix des mots détermine comment les autres pourront le vérifier.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-04">
+        <h2>Slide 4 - Une formulation compréhensible partout</h2>
+        <p><a class="fr-link" href="./#slide-04">Voir la slide 4 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Écrire simplement et formuler l’exigence sans dépendre d’une loi nationale.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux cartes superposées associent une page de texte au repère 3 et un globe au repère 4. Une formulation compréhensible partout / 3. Écrire clairement, précisément et simplement / 4. Écarter les références aux lois nationales</p>
+        <h3>Message à retenir</h3>
+        <p>Préserver la compréhension et la portée de l’exigence.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Textes et relations</h4>
+<ul><li>Une formulation compréhensible partout</li><li>3. Écrire clairement, précisément et simplement</li><li>4. Écarter les références aux lois nationales</li></ul>
+<p>Deux cartes superposées associent une page de texte au repère 3 et un globe au repère 4.</p>
+<h4>Pied de page</h4>
+<ul><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>04 / 14</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Des mots qui donnent prise au contrôle</h4>
+<ul><li>Des mots comme « clair » ou « facile » traduisent une attente, puis le travail de rédaction consiste à préciser ce que la personne doit pouvoir voir ou faire.</li><li>Le libellé gagne à identifier <strong>l’objet, la situation et l’état attendu</strong> avec des termes que plusieurs métiers interprètent de la même façon.</li></ul>
+<h4>Une portée que plusieurs pays peuvent partager</h4>
+<ul><li>Une proposition motivée par une loi nationale peut conduire à formuler un bénéfice qui a aussi du sens ailleurs.</li><li>Ce bénéfice permet de discuter d’une exigence commune, tandis que les obligations juridiques s’apprécient dans le cadre propre à chaque service.</li></ul>
+<h4>Transition</h4>
+<ul><li>Une phrase compréhensible partout doit aussi pouvoir être mise en œuvre dans des contextes variés.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-05">
+        <h2>Slide 5 - Une proposition à éprouver collectivement</h2>
+        <p><a class="fr-link" href="./#slide-05">Voir la slide 5 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Vérifier le réalisme d’une innovation et rechercher un accord collectif.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Un écran illustre la pratique innovante à gauche. Trois personnes échangent à droite. Les deux repères figurent au-dessous. Une proposition à éprouver collectivement / 5. Éprouver le réalisme d’une pratique innovante / 6. Écarter une proposition sans consensus</p>
+        <h3>Message à retenir</h3>
+        <p>Éprouver l’applicabilité et l’acceptabilité de la proposition.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Textes et relations</h4>
+<ul><li>Une proposition à éprouver collectivement</li><li>5. Éprouver le réalisme d’une pratique innovante</li><li>6. Écarter une proposition sans consensus</li></ul>
+<p>Un écran illustre la pratique innovante à gauche. Trois personnes échangent à droite. Les deux repères figurent au-dessous.</p>
+<h4>Pied de page</h4>
+<ul><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>05 / 14</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Quand une innovation devient réaliste</h4>
+<ul><li>Une pratique nouvelle peut aider les utilisateurs tout en exigeant encore beaucoup de formation ou d’outillage.</li><li>L’atelier peut mettre la proposition à l’épreuve sur plusieurs services et examiner <strong>ce qu’il faudrait pour l’appliquer</strong>.</li></ul>
+<h4>Ce que le désaccord révèle</h4>
+<ul><li>Le billet évoque l’ouverture dans une nouvelle fenêtre, appréciée par certaines personnes et gênante pour d’autres.</li><li>Un désaccord argumenté sur les effets de la pratique peut suffire à écarter une proposition du socle commun.</li></ul>
+<h4>Transition</h4>
+<ul><li>Le collectif a donc besoin d’objections assez précises pour pouvoir retravailler une proposition.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-06">
+        <h2>Slide 6 - Des règles de contribution qui évoluent</h2>
+        <p><a class="fr-link" href="./#slide-06">Voir la slide 6 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Situer les anciens niveaux et formuler une contre-proposition constructive.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Une balance accompagne le repère historique sur les niveaux. Deux bulles de discussion accompagnent la contre-proposition. Des règles de contribution qui évoluent / 7. Choisir le niveau avec discernement / Niveaux historiques / 8. Formuler une contre-proposition constructive</p>
+        <h3>Message à retenir</h3>
+        <p>Dater le système de niveaux et préserver l’examen collectif.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Textes et relations</h4>
+<ul><li>Des règles de contribution qui évoluent</li><li>7. Choisir le niveau avec discernement</li><li>Niveaux historiques</li><li>8. Formuler une contre-proposition constructive</li></ul>
+<p>Une balance accompagne le repère historique sur les niveaux. Deux bulles de discussion accompagnent la contre-proposition.</p>
+<h4>Pied de page</h4>
+<ul><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>06 / 14</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Le repère historique des niveaux</h4>
+<ul><li>En 2005, une pratique qu’un contributeur utilisait déjà pouvait lui paraître assez facile pour être demandée dès le premier niveau.</li><li>Le billet invitait à examiner les autres pratiques de la rubrique avant d’en juger, puis a signalé la suppression des niveaux dans la liste principale.</li></ul>
+<h4>Une objection qui fait avancer le texte</h4>
+<ul><li>Dire qu’une exigence est trop large ouvre la discussion, et <strong>indiquer le cas qui pose difficulté</strong> permet de travailler dessus.</li><li>Une contre-proposition donne un libellé à comparer dans les mêmes conditions et rend le désaccord plus précis.</li></ul>
+<h4>Transition</h4>
+<ul><li>La portée de la proposition se juge ensuite à partir du bénéfice qu’elle apporte aux personnes.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-07">
+        <h2>Slide 7 - Du bénéfice utilisateur aux cas limites</h2>
+        <p><a class="fr-link" href="./#slide-07">Voir la slide 7 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Expliciter le bénéfice et éprouver la proposition dans des situations variées.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Une personne travaille devant un écran à gauche. Deux cartes à droite relient le bénéfice utilisateur et les cas limites à des écrans de différentes tailles. Du bénéfice utilisateur aux cas limites / 9. Expliciter le bénéfice utilisateur / 10. Examiner des services variés et des cas limites</p>
+        <h3>Message à retenir</h3>
+        <p>Faire apparaître l’intérêt utilisateur et les limites d’application.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Textes et relations</h4>
+<ul><li>Du bénéfice utilisateur aux cas limites</li><li>9. Expliciter le bénéfice utilisateur</li><li>10. Examiner des services variés et des cas limites</li></ul>
+<p>Une personne travaille devant un écran à gauche. Deux cartes à droite relient le bénéfice utilisateur et les cas limites à des écrans de différentes tailles.</p>
+<h4>Pied de page</h4>
+<ul><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>07 / 14</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Le bénéfice du point de vue utilisateur</h4>
+<ul><li>Le bon point de départ est ce qu’une personne gagnera dans son parcours, comme retrouver une information ou savoir si elle a le temps d’engager une démarche.</li><li>Ce gain permet de formuler un objectif assez concret pour être discuté par des personnes qui travaillent sur des services différents.</li></ul>
+<h4>Des cas limites qui éclairent la portée</h4>
+<ul><li>Une pratique facile à déployer sur le premier service rencontré peut demander un autre moyen de mise en œuvre ailleurs.</li><li><strong>Comparer plusieurs contextes</strong> aide à préciser quand l’exigence s’applique et où il faut encore vérifier qu’elle est réaliste.</li></ul>
+<h4>Transition</h4>
+<ul><li>La grille de l’atelier V5 rassemble les questions qui permettent de conduire cet examen.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-08">
+        <h2>Slide 8 - Les six exigences de l’atelier V5</h2>
+        <p><a class="fr-link" href="./#slide-08">Voir la slide 8 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Six exigences V5 pour examiner une proposition de règle.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Six cartes de même rang présentent les exigences dans une grille de deux colonnes et trois lignes. Les six exigences de l’atelier V5 / Portée universelle / Utilité perceptible / Valeur numérique empirique : standard reconnu internationalement / Vérifiable en ligne / Mise en œuvre réaliste / Risque unitaire</p>
+        <h3>Message à retenir</h3>
+        <p>Utiliser les six exigences pour discuter un libellé, sa portée et sa preuve.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Textes et relations</h4>
+<ul><li>Les six exigences de l’atelier V5</li><li>Portée universelle</li><li>Utilité perceptible</li><li>Valeur numérique empirique : standard reconnu internationalement</li><li>Vérifiable en ligne</li><li>Mise en œuvre réaliste</li><li>Risque unitaire</li></ul>
+<p>Six cartes de même rang présentent les exigences dans une grille de deux colonnes et trois lignes.</p>
+<h4>Pied de page</h4>
+<ul><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>08 / 14</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Portée, utilité et réalisme</h4>
+<ul><li>Une proposition peut être examinée dans plusieurs pays si elle garde son sens indépendamment d’un découpage territorial ou juridique.</li><li>On cherche un bénéfice perceptible pour la personne et une manière de produire cet effet sur les services concernés.</li></ul>
+<h4>Valeurs numériques et vérification</h4>
+<ul><li>Une valeur numérique empirique est recevable si elle repose sur <strong>un standard reconnu internationalement</strong>.</li><li>Le moyen de contrôle doit permettre d’observer en ligne un résultat et donner des indications suffisantes pour que quelqu’un d’autre puisse reproduire l’examen.</li></ul>
+<h4>La portée de chaque verdict</h4>
+<ul><li>Le principe d’unicité conduit à viser autant que possible un risque à la fois et à écarter les renvois globaux à des ensembles d’exigences.</li></ul>
+<h4>Transition</h4>
+<ul><li>Les liens internes donnent un cas simple pour discuter les preuves qu’on peut effectivement recueillir.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-09">
+        <h2>Slide 9 - Quel résultat peut-on vérifier en ligne ?</h2>
+        <p><a class="fr-link" href="./#slide-09">Voir la slide 9 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Vote entre un état des liens internes et une routine hebdomadaire.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Les deux formulations occupent des cartes équivalentes. Sous les cartes, une question demande quelle preuve rechercher. Quel résultat peut-on vérifier en ligne ? / A. Tous les liens internes sont valides. / B. L’équipe vérifie les liens chaque semaine. / Quelle preuve chercheriez-vous ?</p>
+        <h3>Message à retenir</h3>
+        <p>Identifier une preuve que l’on peut observer depuis le service.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Textes et relations</h4>
+<ul><li>Quel résultat peut-on vérifier en ligne ?</li><li>A. Tous les liens internes sont valides.</li><li>B. L’équipe vérifie les liens chaque semaine.</li><li>Quelle preuve chercheriez-vous ?</li></ul>
+<p>Les deux formulations occupent des cartes équivalentes. Sous les cartes, une question demande quelle preuve rechercher.</p>
+<h4>Pied de page</h4>
+<ul><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>09 / 14</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Deux énoncés sur les mêmes liens</h4>
+<ul><li>Les deux formulations s’intéressent au même site et peuvent correspondre au même travail d’entretien.</li><li>Pour trancher, on peut se demander quelles observations la personne chargée du contrôle devrait consigner.</li></ul>
+<h4>Deux lieux où chercher la preuve</h4>
+<ul><li>Sur le site, on peut noter <strong>la destination d’un lien et la réponse obtenue</strong>.</li><li>Dans les traces de travail, on peut chercher les dates auxquelles l’équipe a réalisé ses vérifications.</li></ul>
+<h4>Transition</h4>
+<ul><li>Cette différence entre le résultat visible et le moyen employé se retrouve quand on reformule une proposition.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-10">
+        <h2>Slide 10 - Atelier : une démarche sans repères</h2>
+        <p><a class="fr-link" href="./#slide-10">Voir la slide 10 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Proposer une exigence vérifiable pour une démarche dont la suite est inconnue.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Des guillemets encadrent la situation près d’un formulaire. Trois cartes demandent le préjudice, l’exigence et le contrôle. Atelier : une démarche sans repères / “Je commence la démarche. Combien d’étapes restent à faire ?” / Quel préjudice ? / Quelle exigence ? / Quel contrôle ?</p>
+        <h3>Message à retenir</h3>
+        <p>Décrire le problème et formuler une première proposition contrôlable.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Textes et relations</h4>
+<ul><li>Atelier : une démarche sans repères</li><li>“Je commence la démarche. Combien d’étapes restent à faire ?”</li><li>Quel préjudice ?</li><li>Quelle exigence ?</li><li>Quel contrôle ?</li></ul>
+<p>Des guillemets encadrent la situation près d’un formulaire. Trois cartes demandent le préjudice, l’exigence et le contrôle.</p>
+<h4>Pied de page</h4>
+<ul><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>10 / 14</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Au moment d’engager la démarche</h4>
+<ul><li>La personne qui ouvre le formulaire essaie d’estimer ce qu’elle devra faire et si elle peut s’y engager maintenant.</li><li>L’incertitude sur ce qui l’attend compte déjà avant qu’elle rencontre une difficulté de saisie.</li></ul>
+<h4>Ce que la proposition doit rendre examinable</h4>
+<ul><li>Le <strong>préjudice</strong> s’exprime du point de vue de cette personne, avec la décision ou l’action que l’incertitude complique.</li><li>Une exigence devient contrôlable quand elle décrit un résultat qu’un autre groupe pourrait observer à partir du service.</li></ul>
+<h4>Transition</h4>
+<ul><li>Le premier libellé va gagner en précision quand quelqu’un d’autre essaiera de l’appliquer.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-11">
+        <h2>Slide 11 - Un autre groupe peut-il obtenir le même verdict ?</h2>
+        <p><a class="fr-link" href="./#slide-11">Voir la slide 11 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Éprouver le contrôle sur un cas satisfait et un contre-exemple.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Trois cartes montrent un écran avec coche, un écran avec croix puis une loupe. Elles correspondent aux deux cas et à l’ambiguïté à lever. Un autre groupe peut-il obtenir le même verdict ? / Un cas satisfait / Un contre-exemple / Une ambiguïté à lever</p>
+        <h3>Message à retenir</h3>
+        <p>Repérer les conditions qui feraient diverger deux verdicts.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Textes et relations</h4>
+<ul><li>Un autre groupe peut-il obtenir le même verdict ?</li><li>Un cas satisfait</li><li>Un contre-exemple</li><li>Une ambiguïté à lever</li></ul>
+<p>Trois cartes montrent un écran avec coche, un écran avec croix puis une loupe. Elles correspondent aux deux cas et à l’ambiguïté à lever.</p>
+<h4>Pied de page</h4>
+<ul><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>11 / 14</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Deux cas pour éprouver le même contrôle</h4>
+<ul><li>Le cas qui satisfait l’exigence montre à quoi ressemble une preuve suffisante.</li><li>Le contre-exemple met le contrôle à l’épreuve en retirant <strong>un élément que la proposition rend obligatoire</strong>.</li></ul>
+<h4>Des verdicts qui divergent</h4>
+<ul><li>Si les deux groupes comprennent différemment un mot ou le périmètre des pages à examiner, ils peuvent arriver à des conclusions différentes en regardant le même service.</li><li>Cette divergence indique où préciser le libellé ou les étapes du contrôle avant de réessayer.</li></ul>
+<h4>Transition</h4>
+<ul><li>La fiche publiée par Opquast donne un point de comparaison pour apprécier la portée des propositions.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-12">
+        <h2>Slide 12 - Voir les étapes de la démarche</h2>
+        <p><a class="fr-link" href="./#slide-12">Voir la slide 12 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Règle 87 : la liste des étapes est contrôlée sur chaque page concernée.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Trois jalons figurent au-dessus d’un formulaire schématique. Le libellé officiel et le contrôle apparaissent sous la scène. Voir les étapes de la démarche / RÈGLE 87 / Les processus complexes sont accompagnés de la liste de leurs étapes. / Contrôle sur chaque page concernée</p>
+        <h3>Message à retenir</h3>
+        <p>Comparer la proposition à la portée et au contrôle de la règle 87.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Textes et relations</h4>
+<ul><li>Voir les étapes de la démarche</li><li>RÈGLE 87</li><li>Les processus complexes sont accompagnés de la liste de leurs étapes.</li><li>Contrôle sur chaque page concernée</li></ul>
+<p>Trois jalons figurent au-dessus d’un formulaire schématique. Le libellé officiel et le contrôle apparaissent sous la scène.</p>
+<h4>Pied de page</h4>
+<ul><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>12 / 14</li></ul>
+        <h3>Discours oral</h3>
+        <h4>La difficulté dans une démarche complexe</h4>
+<ul><li>Une personne peut avoir du mal à décider si elle entreprend la démarche lorsque les actions à venir restent inconnues.</li></ul>
+<h4>Impact du non-respect</h4>
+<ul><li>Elle peut découvrir trop tard les informations à réunir ou sous-estimer le temps nécessaire.</li></ul>
+<h4>Ce que garantit la règle</h4>
+<ul><li>Sur chaque page concernée, la règle permet de retrouver <strong>la liste complète des étapes</strong>, avec par exemple un chemin d’étapes visible en tête du formulaire.</li><li>Un compteur indique une position ou un nombre, tandis que la liste permet aussi d’identifier les étapes qui composent la démarche.</li><li>Le contrôle consiste à parcourir les pages concernées et à vérifier la présence de cette liste sur chacune d’elles.</li></ul>
+<h4>Transition</h4>
+<ul><li>Le même travail peut partir d’une difficulté rencontrée dans un service que vous connaissez.</li></ul>
+        <h3>Règles Opquast de la slide</h3>
+        <ul><li><a href="https://checklists.opquast.com/fr/qualite-numerique/87">Règle Opquast 87</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-13">
+        <h2>Slide 13 - Appliquer la méthode à votre propre cas</h2>
+        <p><a class="fr-link" href="./#slide-13">Voir la slide 13 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Choisir un problème, écrire un contrôle et réviser après un test croisé.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Trois cartes associent un utilisateur à l’écran, une fiche en cours de rédaction et deux flèches d’échange. Appliquer la méthode à votre propre cas / Choisir un problème utilisateur / Rédiger une exigence et son contrôle / Échanger les cas et réviser la proposition</p>
+        <h3>Message à retenir</h3>
+        <p>Transférer la méthode à un problème choisi par le groupe.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Textes et relations</h4>
+<ul><li>Appliquer la méthode à votre propre cas</li><li>Choisir un problème utilisateur</li><li>Rédiger une exigence et son contrôle</li><li>Échanger les cas et réviser la proposition</li></ul>
+<p>Trois cartes associent un utilisateur à l’écran, une fiche en cours de rédaction et deux flèches d’échange.</p>
+<h4>Pied de page</h4>
+<ul><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>13 / 14</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Choisir un incident que l’on sait décrire</h4>
+<ul><li>Un cas de projet devient exploitable quand on sait dire quelle personne essaye de faire quoi et à quel moment le problème survient.</li><li>Ce point de départ aide à distinguer <strong>le préjudice précis</strong> des autres difficultés que le service peut poser.</li></ul>
+<h4>Mettre la proposition entre d’autres mains</h4>
+<ul><li>Les deux cas échangés permettent à un groupe voisin d’appliquer la même consigne à une situation favorable et à une situation défavorable.</li><li>Son retour montre quelles informations, quels mots ou quelles étapes du contrôle restent à préciser.</li></ul>
+<h4>Transition</h4>
+<ul><li>La fiche garde la trace de ces décisions pour que l’exigence puisse être comprise, mise en œuvre et contrôlée.</li></ul>
+<h4>Si le groupe cherche un sujet</h4>
+<ul><li>Si vous cherchez un sujet, choisissez <strong>un seul cas de secours</strong> parmi les trois proposés.</li><li>Une fois le cas restitué, on reprend ensemble les quatre questions de relecture.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-14">
+        <h2>Slide 14 - Peut-on vérifier l’origine d’un texte ?</h2>
+        <p><a class="fr-link" href="./#slide-14">Voir la slide 14 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Une fiche web sous une loupe ouvre l’étude de cas.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Une loupe est placée devant une fiche web stylisée. Le titre pose la question de l’origine du texte et ouvre l’étude de cas A de l’atelier Opquast V5.</p>
+        <h3>Message à retenir</h3>
+        <p>Transformer un doute sur l’origine d’un texte en une proposition vérifiable.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Peut-on vérifier l’origine d’un texte ?</li><li>ÉTUDE DE CAS A</li><li>Atelier Opquast V5</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS A</li><li>01 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Ouvrir le cas</h4>
+<ul><li>On part d’une situation que peut rencontrer <strong>une personne qui lit une fiche d’information</strong>.</li><li>Elle se demande si le texte a été produit par intelligence artificielle.</li></ul>
+<h4>Le résultat attendu</h4>
+<ul><li>En binôme, vous allez transformer ce besoin en une proposition que quelqu’un d’autre pourrait contrôler.</li><li>Vous pourrez justifier votre décision à partir de ce que vous aurez effectivement observé.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-15">
+        <h2>Slide 15 - La démarche</h2>
+        <p><a class="fr-link" href="./#slide-15">Voir la slide 15 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Quatre étapes pour construire et mettre à l’épreuve une proposition.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Quatre cartes en grille présentent la séquence de travail. En haut figurent la lecture du cas et la formulation de l’exigence. En bas se trouvent le test du contrôle et la décision.</p>
+        <h3>Message à retenir</h3>
+        <p>Formuler une exigence et essayer son contrôle avant de décider de son devenir.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>La démarche</li><li>Lire le cas</li><li>Formuler une exigence</li><li>Tester le contrôle</li><li>Décider</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS A</li><li>02 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Du besoin au contrôle</h4>
+<ul><li>Commencez par nommer <strong>le bénéfice pour la personne</strong> qui lit la fiche.</li><li>Écrivez ensuite en une phrase ce que le service devrait faire.</li><li>Précisez où une personne chargée du contrôle regarderait et quel résultat elle s’attendrait à trouver.</li></ul>
+<h4>L’essai en binôme</h4>
+<ul><li>Une personne défend la proposition et l’autre tente d’appliquer le contrôle avec les mêmes informations.</li><li>Vous déciderez de la suite après avoir éprouvé votre méthode sur deux fiches.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-16">
+        <h2>Slide 16 - À lire</h2>
+        <p><a class="fr-link" href="./#slide-16">Voir la slide 16 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Une lectrice cherche à connaître l’origine d’une fiche d’information.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Le récit de la personne figure dans un grand cartouche. Une illustration la montre en train de lire une fiche sur un ordinateur.</p>
+        <h3>Message à retenir</h3>
+        <p>La personne cherche à savoir si le texte qu’elle lit a été généré par IA.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>À lire</li><li>Je lis une fiche d’information. J’aimerais savoir si elle a été générée par IA, mais la page ne me renseigne pas sur son origine.</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS A</li><li>03 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Lire la situation</h4>
+<ul><li>Quelle information la personne cherche-t-elle au moment de lire la fiche ?</li><li>Quel bénéfice lui apporterait <strong>une information claire sur l’origine</strong> du texte ?</li></ul>
+<h4>Écrire une première proposition</h4>
+<ul><li>Formulez ce que le service devrait indiquer et dans quels cas.</li><li>Décrivez ensuite le premier geste du contrôle avec les informations dont dispose une personne extérieure.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-17">
+        <h2>Slide 17 - Relance</h2>
+        <p><a class="fr-link" href="./#slide-17">Voir la slide 17 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Deux questions sur la vérification d’une mention et la preuve nécessaire.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>La relance demande ce qu’on peut vérifier lorsqu’une mention manque, puis interroge la preuve qu’il faudrait recueillir.</p>
+        <h3>Message à retenir</h3>
+        <p>Repérer les informations dont le contrôle a besoin pour conclure.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Relance</li><li>Si la mention manque, que peut-on vérifier ?</li><li>Quelle preuve faudrait-il ?</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS A</li><li>04 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Mettre la proposition à l’épreuve</h4>
+<ul><li>Imaginez que votre binôme contrôle une fiche et qu’il ne trouve aucune mention.</li><li><strong>Quel constat pouvez-vous consigner</strong> à partir de la page seule ?</li></ul>
+<h4>Si le groupe hésite</h4>
+<ul><li>Pour savoir si une mention était exigée, de quelle information auriez-vous besoin ?</li><li>Dites où vous iriez chercher cette information et ce que vous écririez si elle restait indisponible.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-18">
+        <h2>Slide 18 - Deux observations</h2>
+        <p><a class="fr-link" href="./#slide-18">Voir la slide 18 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>La fiche A affiche une mention d’IA. La fiche B n’affiche aucune mention.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux fiches fictives sont présentées côte à côte. La fiche A affiche la mention « Texte généré par IA ». Sur la fiche B, aucune mention d’origine n’est visible. Une question invite à tirer une conclusion pour chaque fiche.</p>
+        <h3>Message à retenir</h3>
+        <p>Appliquer le même contrôle aux deux fiches et justifier chaque constat.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Deux observations</li><li>Fiche A</li><li>Texte généré par IA</li><li>Fiche B</li><li>Aucune mention visible</li><li>Que pouvez-vous conclure ?</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS A</li><li>05 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Faire les deux essais</h4>
+<ul><li>Les deux fiches sont fictives et servent à éprouver <strong>le contrôle que vous avez écrit</strong>.</li><li>Pour chaque fiche, dites ce que vous voyez et ce que votre contrôle permet de conclure.</li></ul>
+<h4>Rendre le résultat reproductible</h4>
+<ul><li>La personne qui contrôle doit pouvoir montrer où elle a trouvé son indice ou où elle l’a cherché.</li><li>Si votre contrôle ne permet pas de trancher sur une fiche, notez l’information manquante pour le débrief.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-19">
+        <h2>Slide 19 - Débrief de l’atelier V5</h2>
+        <p><a class="fr-link" href="./#slide-19">Voir la slide 19 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Le débrief distingue la présence de la mention et l’origine effective du texte.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Trois cartes résument le résultat. Une mention est observable, l’origine du texte reste à établir et la discussion du 10 avril 2025 propose de traiter l’exigence en recommandation.</p>
+        <h3>Message à retenir</h3>
+        <p>Une condition d’application doit pouvoir être vérifiée pour rendre le contrôle reproductible.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Débrief de l’atelier V5</li><li>10 avril 2025</li><li>Mention observable</li><li>Origine à établir</li><li>Recommandation proposée</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS A</li><li>06 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Corriger les deux essais</h4>
+<ul><li>Sur la fiche A, on peut constater la présence d’une <strong>déclaration d’origine</strong> faite par le service.</li><li>L’origine effective du texte demanderait une preuve indépendante de cette déclaration.</li><li>Sur la fiche B, l’absence de mention est observable et l’origine du texte reste indéterminée.</li><li>Pour conclure à un manquement à une exigence qui ne s’appliquerait qu’aux textes générés par IA, il faudrait établir que cette fiche entre dans son champ.</li></ul>
+<h4>Revenir à l’atelier V5</h4>
+<ul><li>La proposition figure dans la liste des refus de l’atelier V5.</li><li>Le commentaire du 10 avril 2025 suggère de la traiter en recommandation faute de vérifiabilité.</li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/criterion/54556/">Discussion de la proposition dans l’atelier V5</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-20">
+        <h2>Slide 20 - Pour conclure le travail d’un binôme</h2>
+        <p><a class="fr-link" href="./#slide-20">Voir la slide 20 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Une phrase à compléter et quatre suites possibles pour la proposition.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>La phrase de restitution comporte trois blancs pour la proposition, le cas contrôlé et le constat. Quatre options sont inscrites sous la phrase.</p>
+        <h3>Message à retenir</h3>
+        <p>Restituer une proposition, la justifier par un constat et décider de la suite.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Pour conclure le travail d’un binôme</li><li>Nous proposons de ___, parce qu’en appliquant notre contrôle à ___, nous avons constaté ___</li><li>Garder pour examen</li><li>Préciser</li><li>Enrichir une règle</li><li>Faire une recommandation</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS A</li><li>07 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Restituer en une phrase</h4>
+<ul><li>Complétez « Nous proposons de ___, parce qu’en appliquant notre contrôle à ___, nous avons constaté ___ ».</li><li>Votre restitution doit associer <strong>la proposition, le cas testé et le constat</strong> que quelqu’un d’autre pourrait reproduire.</li></ul>
+<h4>Choisir une suite</h4>
+<ul><li>Gardez la proposition pour examen si le contrôle paraît solide et mérite d’être testé sur d’autres sites.</li><li>Précisez la proposition si son périmètre ou sa méthode de contrôle restent ambigus.</li><li>Enrichissez une règle existante si elle couvre déjà le même risque.</li><li>Faites-en une recommandation si le bénéfice est clair et que le contrôle reste incertain.</li></ul>
+<h4>Poursuivre la recherche</h4>
+<ul><li>Ouvrez la discussion individuelle d’une proposition pour confirmer le motif indiqué dans les listes publiques.</li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/">Atelier V5 et ses six exigences</a></li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/denied/">Liste des refus</a></li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/recommend/">Liste des recommandations</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-21">
+        <h2>Slide 21 - Comment atteindre le contenu principal ?</h2>
+        <p><a class="fr-link" href="./#slide-21">Voir la slide 21 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Le cas porte sur l’accès direct au contenu principal avec un lecteur d’écran.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Une page web stylisée accompagnée d’un haut-parleur évoque la navigation au lecteur d’écran.</p>
+        <h3>Message à retenir</h3>
+        <p>Partir d’une difficulté de navigation pour formuler une exigence vérifiable.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Comment atteindre le contenu principal ?</li><li>ÉTUDE DE CAS B</li><li>Navigation au lecteur d’écran</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS B</li><li>01 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Situer le cas</h4>
+<ul><li>Une personne ouvre une fiche avec un <strong>lecteur d’écran</strong> et veut accéder directement à son contenu.</li><li>On cherche à comprendre à quel moment son parcours se bloque.</li></ul>
+<h4>Fixer le résultat attendu</h4>
+<ul><li>Le binôme va proposer un résultat attendu et décrire un contrôle qu’une autre personne peut reprendre.</li><li>Chacun pourra justifier le résultat en s’appuyant sur une observation concrète.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-22">
+        <h2>Slide 22 - La démarche</h2>
+        <p><a class="fr-link" href="./#slide-22">Voir la slide 22 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Les quatre étapes vont de la lecture du cas à la décision après deux essais.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Quatre cartes en grille présentent la lecture, la formulation, les deux essais et la décision.</p>
+        <h3>Message à retenir</h3>
+        <p>Prévoir deux essais que le binôme saura décrire et reproduire.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>La démarche</li><li>Lire le cas</li><li>Formuler une exigence</li><li>Tester deux accès</li><li>Décider</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS B</li><li>02 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Du besoin au contrôle</h4>
+<ul><li>Commencez par écrire ce que la personne cherche à faire sur la page.</li><li>Formulez en une phrase <strong>le résultat qu’elle devrait pouvoir obtenir</strong>.</li></ul>
+<h4>L’essai en binôme</h4>
+<ul><li>Une personne propose les étapes et l’autre note ce qu’elle devrait observer.</li><li>Vous appliquerez ensuite la démarche aux deux pages avant de décider de la suite.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-23">
+        <h2>Slide 23 - À lire</h2>
+        <p><a class="fr-link" href="./#slide-23">Voir la slide 23 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>La personne trouve le menu au lecteur d’écran et cherche la fiche.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Le témoignage figure dans un cartouche, à côté d’une personne qui consulte une page sur ordinateur avec un casque.</p>
+        <h3>Message à retenir</h3>
+        <p>Identifier l’obstacle entre l’ouverture de la page et la lecture de la fiche.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>À lire</li><li>J’ouvre une fiche au lecteur d’écran et je cherche sa région principale. Je trouve le menu, mais aucun repère ne m’amène directement à la fiche.</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS B</li><li>03 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Lire le cas</h4>
+<ul><li>Lisez le témoignage et identifiez <strong>l’action que la personne veut accomplir</strong>.</li><li>À quel moment doit-elle interrompre sa lecture ou poursuivre la recherche ?</li></ul>
+<h4>Écrire une proposition</h4>
+<ul><li>Formulez l’état attendu du service en une phrase.</li><li>Dites quelle observation permettrait à un autre binôme de vérifier cette proposition.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-24">
+        <h2>Slide 24 - Relance</h2>
+        <p><a class="fr-link" href="./#slide-24">Voir la slide 24 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>La relance demande comment contrôler les régions et l’accès rapide.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux questions placent le binôme devant deux façons de vérifier l’accès.</p>
+        <h3>Message à retenir</h3>
+        <p>Faire préciser la manipulation et le résultat attendu pour chaque test.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Relance</li><li>Que cherchez-vous dans la liste des régions ?</li><li>Quel autre test vérifierait l’accès rapide au contenu ?</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS B</li><li>04 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Si le groupe hésite</h4>
+<ul><li>Que vérifieriez-vous dans <strong>la liste des régions du lecteur d’écran</strong> ?</li><li>Comment confirmer que le repère annoncé correspond bien au contenu de la fiche ?</li></ul>
+<h4>Chercher un autre accès</h4>
+<ul><li>Que testeriez-vous en repartant du haut de la page avec le clavier seul ?</li><li>Quel résultat faudrait-il observer après avoir activé un éventuel raccourci ?</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-25">
+        <h2>Slide 25 - Deux observations</h2>
+        <p><a class="fr-link" href="./#slide-25">Voir la slide 25 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>A expose la région principale. B fournit un lien d’évitement fonctionnel.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Les cartes bleues de même taille comparent deux pages fictives. A expose la région principale et ne propose pas de lien d’évitement. B offre un lien d’évitement fonctionnel et n’expose pas de région principale identifiée.</p>
+        <h3>Message à retenir</h3>
+        <p>Pour chacune des deux pages, consigner le résultat des deux vérifications.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Deux observations</li><li>Page A</li><li>Région principale identifiée</li><li>Aucun lien d’évitement</li><li>Page B</li><li>Lien d’évitement fonctionnel</li><li>Région principale non identifiée</li><li>Que pouvez-vous conclure ?</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS B</li><li>05 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Comparer les constats</h4>
+<ul><li>Les deux pages sont fictives et servent à éprouver <strong>les tests proposés par le binôme</strong>.</li><li>Dites pour chaque page ce qui se passerait dans la liste des régions.</li></ul>
+<h4>Examiner le second accès</h4>
+<ul><li>Dites ensuite ce que vous constateriez en cherchant un lien d’évitement au clavier.</li><li>Relevez les informations supplémentaires qu’il faudrait recueillir avant de rendre un verdict sur la règle 164.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-26">
+        <h2>Slide 26 - Débrief de l’atelier V5</h2>
+        <p><a class="fr-link" href="./#slide-26">Voir la slide 26 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Deux contrôles distincts et le périmètre de la règle 164.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Trois cartes rappellent la séparation des contrôles, le classement de la proposition en recommandation et la règle 164 sur les liens d’accès rapide.</p>
+        <h3>Message à retenir</h3>
+        <p>Contrôler la région principale via les repères et le lien d’évitement par son fonctionnement.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Débrief de l’atelier V5</li><li>Deux accès à tester séparément</li><li>Proposition classée en recommandation</li><li>Règle 164 · Liens d’accès rapide</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS B</li><li>06 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Deux manipulations</h4>
+<ul><li>Dans la liste des régions du lecteur d’écran, cherchez la <strong>région principale</strong> et vérifiez qu’elle mène à la fiche.</li><li>Depuis le haut de page, utilisez la première tabulation pour chercher le lien d’accès rapide, puis vérifiez que son activation permet de continuer au bon endroit.</li></ul>
+<h4>La portée de la règle 164</h4>
+<ul><li>Les liens requis dépendent de l’organisation de la page et la fiche conseille aussi, au-delà de la règle, le balisage des régions.</li><li>Chaque page de l’exercice a un résultat différent suivant le contrôle appliqué.</li></ul>
+<h4>La discussion de l’atelier</h4>
+<ul><li>Le commentaire du 23 mai 2025 rapporte une absence de consensus et un avis majoritaire jugeant la proposition trop centrée sur l’accessibilité pour ce socle.</li><li>La proposition est dans les recommandations et le fil public ne précise pas de motif distinct pour ce classement final.</li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/criterion/54576/">Discussion de la proposition dans l’atelier V5</a></li></ul>
+        <h3>Règles Opquast de la slide</h3>
+        <ul><li><a href="https://checklists.opquast.com/fr/qualite-numerique/164">Règle Opquast 164</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-27">
+        <h2>Slide 27 - Pour conclure le travail d’un binôme</h2>
+        <p><a class="fr-link" href="./#slide-27">Voir la slide 27 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Une phrase à compléter et quatre suites possibles pour la proposition.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>La phrase de restitution comporte trois blancs pour la proposition, le cas contrôlé et le constat. Quatre options sont inscrites sous la phrase.</p>
+        <h3>Message à retenir</h3>
+        <p>Restituer une proposition, la justifier par un constat et décider de la suite.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Pour conclure le travail d’un binôme</li><li>Nous proposons de ___, parce qu’en appliquant notre contrôle à ___, nous avons constaté ___</li><li>Garder pour examen</li><li>Préciser</li><li>Enrichir une règle</li><li>Faire une recommandation</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS B</li><li>07 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Restituer en une phrase</h4>
+<ul><li>Complétez « Nous proposons de ___, parce qu’en appliquant notre contrôle à ___, nous avons constaté ___ ».</li><li>Votre restitution doit associer <strong>la proposition, le cas testé et le constat</strong> que quelqu’un d’autre pourrait reproduire.</li></ul>
+<h4>Choisir une suite</h4>
+<ul><li>Gardez la proposition pour examen si le contrôle paraît solide et mérite d’être testé sur d’autres sites.</li><li>Précisez la proposition si son périmètre ou sa méthode de contrôle restent ambigus.</li><li>Enrichissez une règle existante si elle couvre déjà le même risque.</li><li>Faites-en une recommandation si le bénéfice est clair et que le contrôle reste incertain.</li></ul>
+<h4>Poursuivre la recherche</h4>
+<ul><li>Ouvrez la discussion individuelle d’une proposition pour confirmer le motif indiqué dans les listes publiques.</li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/">Atelier V5 et ses six exigences</a></li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/denied/">Liste des refus</a></li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/recommend/">Liste des recommandations</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-28">
+        <h2>Slide 28 - Comparer deux livraisons</h2>
+        <p><a class="fr-link" href="./#slide-28">Voir la slide 28 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Le cas invite à comparer les estimations carbone de deux livraisons.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux colis placés côte à côte évoquent le choix d’une option de livraison.</p>
+        <h3>Message à retenir</h3>
+        <p>Partir d’un besoin de comparaison à la commande pour construire une exigence.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Comparer deux livraisons</li><li>ÉTUDE DE CAS C</li><li>Estimations carbone</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS C</li><li>01 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Situer le cas</h4>
+<ul><li>Une personne doit choisir entre deux livraisons et veut tenir compte de <strong>leur impact carbone</strong>.</li><li>Elle cherche une information utilisable au moment de prendre sa décision.</li></ul>
+<h4>Fixer le résultat attendu</h4>
+<ul><li>En binôme, formulez l’information que le service devrait rendre disponible.</li><li>Vous testerez ensuite ce que la personne peut vérifier depuis sa commande.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-29">
+        <h2>Slide 29 - La démarche</h2>
+        <p><a class="fr-link" href="./#slide-29">Voir la slide 29 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Quatre étapes permettent de tester une proposition sur deux commandes fictives.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Quatre cartes en grille présentent la lecture, la formulation, le test de la comparaison et la décision.</p>
+        <h3>Message à retenir</h3>
+        <p>Écrire un résultat attendu et une manière de vérifier que la comparaison est utilisable.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>La démarche</li><li>Lire le cas</li><li>Formuler une exigence</li><li>Tester la comparaison</li><li>Décider</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS C</li><li>02 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Du besoin au contrôle</h4>
+<ul><li>Commencez par écrire <strong>ce que la personne veut pouvoir comparer</strong> avant de choisir.</li><li>Formulez ensuite le résultat attendu sur l’écran de commande.</li></ul>
+<h4>L’essai en binôme</h4>
+<ul><li>Une personne précise les informations à chercher et l’autre propose une manière de les vérifier.</li><li>Vous justifierez votre décision à partir de ce que vous aurez relevé sur les deux pages.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-30">
+        <h2>Slide 30 - À lire</h2>
+        <p><a class="fr-link" href="./#slide-30">Voir la slide 30 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>La personne cherche à comparer l’impact de deux options de livraison.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Le témoignage est placé à côté d’une personne qui examine des options de livraison sur un ordinateur.</p>
+        <h3>Message à retenir</h3>
+        <p>Décrire la difficulté au moment précis du choix.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>À lire</li><li>Deux options de livraison me sont proposées. Je voudrais comparer leur impact, mais je ne sais pas sur quoi me fonder.</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS C</li><li>03 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Lire le cas</h4>
+<ul><li>À quel moment du parcours l’information ferait-elle une différence pour la personne ?</li><li>Quel <strong>bénéfice</strong> attend-elle d’une estimation ?</li></ul>
+<h4>Écrire une proposition</h4>
+<ul><li>Formulez une phrase décrivant ce que la page de commande devrait donner à voir.</li><li>Indiquez quelle observation permettrait de contrôler votre proposition.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-31">
+        <h2>Slide 31 - Relance</h2>
+        <p><a class="fr-link" href="./#slide-31">Voir la slide 31 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>La relance porte sur la comparabilité et ce qui est vérifiable à la commande.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux questions invitent à définir des conditions de comparaison et un test réalisable depuis le parcours de commande.</p>
+        <h3>Message à retenir</h3>
+        <p>Distinguer ce que le service devrait produire et ce qu’un contrôle externe pourrait constater.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Relance</li><li>Que faut-il pour comparer deux estimations ?</li><li>Que peut-on vérifier depuis la commande ?</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS C</li><li>04 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Si le groupe hésite</h4>
+<ul><li>Si les deux estimations couvrent des étapes différentes de la livraison, peut-on les comparer ?</li><li>Quelles <strong>informations sur le calcul</strong> faudrait-il retrouver pour se prononcer ?</li></ul>
+<h4>Définir le contrôle</h4>
+<ul><li>Dites où vous chercheriez ces explications dans le parcours de commande.</li><li>Précisez l’information qu’il vous faudrait obtenir du service si elle manque sur la page.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-32">
+        <h2>Slide 32 - Deux observations</h2>
+        <p><a class="fr-link" href="./#slide-32">Voir la slide 32 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>A explique une méthode commune. B affiche deux estimations sans périmètre connu.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux cartes bleues présentent des pages fictives. La page A affiche deux estimations et explique leur méthode commune. La page B affiche deux estimations dont on ignore le périmètre de calcul.</p>
+        <h3>Message à retenir</h3>
+        <p>Conclure séparément sur l’affichage des estimations et sur leur comparabilité.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Deux observations</li><li>Page A</li><li>Deux estimations</li><li>Même méthode expliquée</li><li>Page B</li><li>Deux estimations</li><li>Périmètre de calcul inconnu</li><li>Que pouvez-vous conclure ?</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS C</li><li>05 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Appliquer le contrôle</h4>
+<ul><li>Chaque page fictive affiche deux estimations et <strong>le même contrôle</strong> doit être essayé sur les deux.</li><li>Sur la première page, dites ce que l’explication de la méthode permet de constater.</li></ul>
+<h4>Relever l’information manquante</h4>
+<ul><li>Sur la seconde page, indiquez ce que vous savez et ce qu’il faudrait vérifier avant de comparer.</li><li>Précisez si le contrôle porte sur l’information affichée, sur la méthode de calcul ou sur les deux.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-33">
+        <h2>Slide 33 - Débrief de l’atelier V5</h2>
+        <p><a class="fr-link" href="./#slide-33">Voir la slide 33 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Comparabilité des estimations et faisabilité de la proposition.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>La date du 10 avril 2025 précède trois cartes sur la comparabilité, la difficulté de mise en œuvre et le passage en recommandation.</p>
+        <h3>Message à retenir</h3>
+        <p>Une estimation affichée devient exploitable si la personne dispose de repères suffisants pour la comparer.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Débrief de l’atelier V5</li><li>10 avril 2025</li><li>Comparabilité des estimations</li><li>Mise en œuvre jugée irréaliste à ce stade</li><li>Passage en recommandation</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS C</li><li>06 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Ce que montrent les deux pages</h4>
+<ul><li>Sur la page A, on peut constater que le service explique une <strong>méthode commune</strong> et examiner ce qu’elle couvre.</li><li>Sur la page B, on peut constater l’affichage des valeurs et relever que leur périmètre de calcul reste inconnu.</li><li>Vérifier l’exactitude des estimations demanderait des données et des hypothèses auxquelles la page ne donne pas forcément accès.</li></ul>
+<h4>La discussion de l’atelier</h4>
+<ul><li>Le 10 avril 2025, la proposition passe en recommandation parce que sa mise en œuvre est jugée irréaliste à ce stade.</li><li>Le fil soulève aussi la nécessité de donner à la personne des repères pour comprendre l’estimation.</li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/criterion/54573/">Discussion de la proposition dans l’atelier V5</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-34">
+        <h2>Slide 34 - Pour conclure le travail d’un binôme</h2>
+        <p><a class="fr-link" href="./#slide-34">Voir la slide 34 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Une phrase à compléter et quatre suites possibles pour la proposition.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>La phrase de restitution comporte trois blancs pour la proposition, le cas contrôlé et le constat. Quatre options sont inscrites sous la phrase.</p>
+        <h3>Message à retenir</h3>
+        <p>Restituer une proposition, la justifier par un constat et décider de la suite.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Pour conclure le travail d’un binôme</li><li>Nous proposons de ___, parce qu’en appliquant notre contrôle à ___, nous avons constaté ___</li><li>Garder pour examen</li><li>Préciser</li><li>Enrichir une règle</li><li>Faire une recommandation</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS C</li><li>07 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Restituer en une phrase</h4>
+<ul><li>Complétez « Nous proposons de ___, parce qu’en appliquant notre contrôle à ___, nous avons constaté ___ ».</li><li>Votre restitution doit associer <strong>la proposition, le cas testé et le constat</strong> que quelqu’un d’autre pourrait reproduire.</li></ul>
+<h4>Choisir une suite</h4>
+<ul><li>Gardez la proposition pour examen si le contrôle paraît solide et mérite d’être testé sur d’autres sites.</li><li>Précisez la proposition si son périmètre ou sa méthode de contrôle restent ambigus.</li><li>Enrichissez une règle existante si elle couvre déjà le même risque.</li><li>Faites-en une recommandation si le bénéfice est clair et que le contrôle reste incertain.</li></ul>
+<h4>Poursuivre la recherche</h4>
+<ul><li>Ouvrez la discussion individuelle d’une proposition pour confirmer le motif indiqué dans les listes publiques.</li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/">Atelier V5 et ses six exigences</a></li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/denied/">Liste des refus</a></li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/recommend/">Liste des recommandations</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-35">
+        <h2>Slide 35 - Quatre questions pour relire une proposition</h2>
+        <p><a class="fr-link" href="./#slide-35">Voir la slide 35 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Relire la proposition à partir du préjudice, du résultat et des preuves.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Quatre pictogrammes reliés structurent les questions sur le préjudice, le résultat, le contrôle et l’objection. Quatre questions pour relire une proposition / Quel préjudice ? / Quel résultat observable ? / Quel contrôle ? / Quelle objection change la règle ?</p>
+        <h3>Message à retenir</h3>
+        <p>Rendre explicite la modification apportée après discussion.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Textes et relations</h4>
+<ul><li>Quatre questions pour relire une proposition</li><li>Quel préjudice ?</li><li>Quel résultat observable ?</li><li>Quel contrôle ?</li><li>Quelle objection change la règle ?</li></ul>
+<p>Quatre pictogrammes reliés structurent les questions sur le préjudice, le résultat, le contrôle et l’objection.</p>
+<h4>Pied de page</h4>
+<ul><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>14 / 14</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Ce qu’une objection bien formulée apporte</h4>
+<ul><li>Quand un autre groupe obtient un verdict différent, sa raison permet de localiser le point à reprendre.</li><li>Une objection sur le bénéfice ramène au problème de départ, tandis qu’un désaccord de verdict appelle souvent <strong>un contrôle plus précis</strong>.</li></ul>
+<h4>Les suites possibles après l’examen</h4>
+<ul><li>Une proposition peut être retravaillée, rejoindre une fiche existante ou servir de recommandation à une équipe.</li><li>La décision reste compréhensible si l’on conserve le lien entre le préjudice, l’état attendu et la preuve recueillie.</li></ul>
+<h4>Conclusion</h4>
+<ul><li>On peut maintenant expliquer pourquoi une proposition est utile, ce qui permet de la vérifier et ce que le test a changé.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-36">
+        <h2>Slide 36 - Archives de 2005 - les commandements 1 et 2</h2>
+        <p><a class="fr-link" href="./#slide-36">Voir la slide 36 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Intitulés originaux sur la vérification en ligne et le verdict de conformité.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux encadrés empilés présentent les intitulés d’origine des commandements 1 et 2 du billet Opquast du 12 juillet 2005.</p>
+        <h3>Message à retenir</h3>
+        <p>Retrouver les formulations originales du guide de contribution publié en 2005.</p>
+        <h3>Transcription</h3>
+        <h4>Textes visibles</h4>
+<ul><li>ARCHIVES OPQUAST</li><li>12 JUILLET 2005</li><li>Les commandements 1 et 2</li><li>1</li><li>Des bonnes pratiques vérifiables en ligne tu proposeras</li><li>2</li><li>L’évaluation de la conformité tu anticiperas</li><li>LE CÔTÉ OPQUAST DE LA FORCE</li><li>ANNEXE 01 / 05</li></ul>
+<p>Deux encadrés empilés présentent les intitulés d’origine des commandements 1 et 2 du billet Opquast du 12 juillet 2005.</p>
+        <h3>Discours oral</h3>
+        <h4>Ce que le service permet d’observer</h4>
+<ul><li>En 2005, le projet cherche déjà des propositions utilisables pour examiner un site qui fonctionne.</li><li>Le billet prend les liens morts pour montrer qu’un résultat peut être contrôlé directement sur le service.</li></ul>
+<h4>La difficulté de conclure</h4>
+<ul><li>Deux exigences réunies dans une phrase peuvent entraîner des constats différents selon ce que le site satisfait.</li><li>Une règle plus unitaire aide à <strong>localiser la cause du verdict</strong>.</li></ul>
+<h4>Transition</h4>
+<ul><li>La façon d’écrire le résultat doit aussi permettre sa compréhension dans des contextes variés.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-37">
+        <h2>Slide 37 - Archives de 2005 - les commandements 3 et 4</h2>
+        <p><a class="fr-link" href="./#slide-37">Voir la slide 37 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Intitulés originaux sur la formulation et les références aux lois nationales.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux encadrés empilés présentent les intitulés d’origine des commandements 3 et 4 du billet Opquast du 12 juillet 2005.</p>
+        <h3>Message à retenir</h3>
+        <p>Retrouver les formulations originales du guide de contribution publié en 2005.</p>
+        <h3>Transcription</h3>
+        <h4>Textes visibles</h4>
+<ul><li>ARCHIVES OPQUAST</li><li>12 JUILLET 2005</li><li>Les commandements 3 et 4</li><li>3</li><li>La formulation de chaque bonne pratique tu soigneras</li><li>4</li><li>Toute référence à une législation nationale sans pitié tu rejeteras</li><li>LE CÔTÉ OPQUAST DE LA FORCE</li><li>ANNEXE 02 / 05</li></ul>
+<p>Deux encadrés empilés présentent les intitulés d’origine des commandements 3 et 4 du billet Opquast du 12 juillet 2005.</p>
+        <h3>Discours oral</h3>
+        <h4>Une formulation partageable</h4>
+<ul><li>Le billet associe la qualité de rédaction à la compréhension par des personnes d’origines et de capacités variées.</li><li>Un texte simple et précis aide à savoir quand regarder un élément du service et quel résultat attendre.</li></ul>
+<h4>La portée du socle</h4>
+<ul><li>Une référence à un texte national attache la proposition au pays qui l’a édicté.</li><li><strong>Formuler le bénéfice et l’état attendu</strong> permet de discuter de leur pertinence dans d’autres contextes.</li></ul>
+<h4>Transition</h4>
+<ul><li>Une formulation large a ensuite besoin d’une mise en œuvre réaliste et d’un accord suffisant.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-38">
+        <h2>Slide 38 - Archives de 2005 - les commandements 5 et 6</h2>
+        <p><a class="fr-link" href="./#slide-38">Voir la slide 38 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Intitulés originaux sur les pratiques innovantes et le consensus.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux encadrés empilés présentent les intitulés d’origine des commandements 5 et 6 du billet Opquast du 12 juillet 2005.</p>
+        <h3>Message à retenir</h3>
+        <p>Retrouver les formulations originales du guide de contribution publié en 2005.</p>
+        <h3>Transcription</h3>
+        <h4>Textes visibles</h4>
+<ul><li>ARCHIVES OPQUAST</li><li>12 JUILLET 2005</li><li>Les commandements 5 et 6</li><li>5</li><li>Les bonnes pratiques innovantes avec circonspection tu soutiendras</li><li>6</li><li>Les bonnes pratiques non-consensuelles de côté tu accepteras de laisser</li><li>LE CÔTÉ OPQUAST DE LA FORCE</li><li>ANNEXE 03 / 05</li></ul>
+<p>Deux encadrés empilés présentent les intitulés d’origine des commandements 5 et 6 du billet Opquast du 12 juillet 2005.</p>
+        <h3>Discours oral</h3>
+        <h4>Une question de maturité</h4>
+<ul><li>Le billet invite à soutenir prudemment une pratique innovante lorsqu’elle a besoin de temps pour devenir applicable à de nombreux services.</li><li>Décrire les étapes de mise en œuvre aide à apprécier si l’effort demandé est déjà réaliste.</li></ul>
+<h4>Le désaccord qui touche les usages</h4>
+<ul><li>Le cas des nouvelles fenêtres illustre un désaccord sur la pratique elle-même, car certains utilisateurs apprécient ce comportement et d’autres le subissent.</li><li>Une objection de ce type peut conduire à écarter la proposition du référentiel tout en laissant les équipes <strong>choisir une solution adaptée au contexte</strong>.</li></ul>
+<h4>Transition</h4>
+<ul><li>Quand une objection porte sur le libellé, une formulation de remplacement permet de poursuivre l’examen.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-39">
+        <h2>Slide 39 - Archives de 2005 - les commandements 7 et 8</h2>
+        <p><a class="fr-link" href="./#slide-39">Voir la slide 39 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Intitulés originaux sur les anciens niveaux et la critique constructive.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux encadrés empilés présentent les intitulés d’origine des commandements 7 et 8 du billet Opquast du 12 juillet 2005.</p>
+        <h3>Message à retenir</h3>
+        <p>Retrouver les formulations originales du guide de contribution publié en 2005.</p>
+        <h3>Transcription</h3>
+        <h4>Textes visibles</h4>
+<ul><li>ARCHIVES OPQUAST</li><li>12 JUILLET 2005</li><li>Les commandements 7 et 8</li><li>7</li><li>Les niveaux de qualité judicieusement tu utiliseras</li><li>8</li><li>Les critiques de l’existant par des propositions constructives tu remplaceras</li><li>LE CÔTÉ OPQUAST DE LA FORCE</li><li>ANNEXE 04 / 05</li></ul>
+<p>Deux encadrés empilés présentent les intitulés d’origine des commandements 7 et 8 du billet Opquast du 12 juillet 2005.</p>
+        <h3>Discours oral</h3>
+        <h4>Un système de niveaux daté</h4>
+<ul><li>Le septième repère appartient à la période où la liste attribuait des niveaux aux pratiques.</li><li>La note ajoutée à l’article précise que <strong>les niveaux ont depuis été supprimés de la liste principale</strong>.</li></ul>
+<h4>L’objection et sa contre-proposition</h4>
+<ul><li>Le huitième repère prolonge l’idée d’un texte discuté collectivement, jusque dans le choix d’un mot ou d’un périmètre.</li><li>Une contre-proposition rend la critique utile en donnant au groupe un autre texte dont il peut éprouver les effets.</li></ul>
+<h4>Transition</h4>
+<ul><li>Le débat gagne à revenir à la valeur de la règle pour les personnes qui utilisent le service.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-40">
+        <h2>Slide 40 - Archives de 2005 - les commandements 9 et 10</h2>
+        <p><a class="fr-link" href="./#slide-40">Voir la slide 40 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Intitulés originaux sur le bénéfice utilisateur et la mise en application.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux encadrés empilés présentent les intitulés d’origine des commandements 9 et 10 du billet Opquast du 12 juillet 2005.</p>
+        <h3>Message à retenir</h3>
+        <p>Retrouver les formulations originales du guide de contribution publié en 2005.</p>
+        <h3>Transcription</h3>
+        <h4>Textes visibles</h4>
+<ul><li>ARCHIVES OPQUAST</li><li>12 JUILLET 2005</li><li>Les commandements 9 et 10</li><li>9</li><li>L’intérêt des bonnes pratiques pour les utilisateurs toujours à l’esprit garder tu dois</li><li>10</li><li>À la mise en application pratique par tous les sites de tes contributions toujours tu penseras</li><li>LE CÔTÉ OPQUAST DE LA FORCE</li><li>ANNEXE 05 / 05</li></ul>
+<p>Deux encadrés empilés présentent les intitulés d’origine des commandements 9 et 10 du billet Opquast du 12 juillet 2005.</p>
+        <h3>Discours oral</h3>
+        <h4>L’intérêt que la personne perçoit</h4>
+<ul><li>Le billet invite à rendre l’intérêt vérifiable pour les utilisateurs et mentionne aussi le bénéfice que les administrateurs peuvent en tirer.</li><li>Pour apprécier une proposition, on peut demander quel problème concret elle aidera la personne à éviter.</li></ul>
+<h4>L’épreuve des autres contextes</h4>
+<ul><li>Un cas limite révèle parfois une difficulté invisible sur le service qui a inspiré la proposition.</li><li>Le billet appelle à trouver <strong>le niveau de précision utile</strong> pour que le libellé reste applicable et compréhensible.</li></ul>
+<h4>Conclusion</h4>
+<ul><li>Ces deux repères relient le bénéfice annoncé à la diversité des services qui devront appliquer la règle.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-41">
+        <h2>Slide 41 - Que veut dire « navigation intuitive » ?</h2>
+        <p><a class="fr-link" href="./#slide-41">Voir la slide 41 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>La navigation intuitive se décompose en trois résultats observables.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Une carte centrale ouvre vers trois cartes indépendantes, illustrées par un maillon, une maison et une arborescence.</p>
+        <h3>Message à retenir</h3>
+        <p>Isoler des résultats qui peuvent recevoir des verdicts différents.</p>
+        <h3>Transcription</h3>
+        <h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>Que veut dire « navigation intuitive » ?</li><li>Une attente vague</li><li>Repérer les liens dans le texte</li><li>Revenir à l’accueil</li><li>Se situer dans le site</li><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>APPROFONDISSEMENT 01 / 03</li></ul>
+<p>Une carte centrale ouvre vers trois cartes indépendantes, illustrées par un maillon, une maison et une arborescence.</p>
+        <h3>Discours oral</h3>
+        <h4>Ce que recouvre le mot « intuitif »</h4>
+<ul><li>Une personne peut dire qu’elle trouve la navigation intuitive parce qu’elle reconnaît immédiatement les liens au milieu d’un texte.</li><li>Une autre peut employer le même mot parce qu’elle sait où elle se trouve et retrouve facilement l’accueil.</li></ul>
+<h4>Trois preuves que l’on peut dissocier</h4>
+<ul><li>Sur une page, on peut <strong>vérifier séparément</strong> la distinction visuelle des liens, la possibilité de revenir à l’accueil et la présence d’un repère de position dans l’arborescence.</li><li>Le service peut satisfaire deux de ces attentes et manquer la troisième, ce qui justifie de donner un verdict propre à chaque exigence.</li></ul>
+<h4>Transition</h4>
+<ul><li>Après avoir isolé les résultats, il reste à décrire comment on vérifierait chacun d’eux.</li></ul>
+        <h3>Règles Opquast de la slide</h3>
+        <ul><li><a href="https://checklists.opquast.com/fr/qualite-numerique/140">Règle Opquast 140</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/155">Règle Opquast 155</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/156">Règle Opquast 156</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-42">
+        <h2>Slide 42 - Du renvoi du code à la relance</h2>
+        <p><a class="fr-link" href="./#slide-42">Voir la slide 42 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>La règle 96 est passée du renvoi du code à la relance de la procédure.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Une flèche relie les deux formulations abrégées et datées. La carte de mai porte le repère de la règle 96.</p>
+        <h3>Message à retenir</h3>
+        <p>Suivre l’évolution documentée d’une proposition vers un résultat vérifiable.</p>
+        <h3>Transcription</h3>
+        <h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>Du renvoi du code à la relance</li><li>29 avril 2025</li><li>Renvoyer le code</li><li>23 mai 2025</li><li>Relancer la procédure</li><li>V5 · RÈGLE 96</li><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>APPROFONDISSEMENT 02 / 03</li></ul>
+<p>Une flèche relie les deux formulations abrégées et datées. La carte de mai porte le repère de la règle 96.</p>
+        <h3>Discours oral</h3>
+        <h4>Le changement visible entre avril et mai</h4>
+<ul><li>Le point d’étape d’avril nommait le renvoi du code, alors que celui de mai formulait un résultat plus large, la possibilité de reprendre la procédure.</li><li>Pour la personne, ce résultat compte quand un code tarde à arriver, expire ou a été perdu.</li></ul>
+<h4>Impact du non-respect</h4>
+<ul><li>Quand la procédure ne peut pas être relancée depuis la connexion, la personne peut rester bloquée avant d’accéder au service.</li></ul>
+<h4>Ce que garantit la règle</h4>
+<ul><li>Le libellé publié vise <strong>la relance de l’authentification à double facteur</strong>, et le contrôle demande de vérifier depuis le formulaire que l’envoi du code peut être relancé.</li><li>La fiche présente l’usage d’un lien ou d’un bouton de renvoi parmi les solutions possibles.</li></ul>
+<h4>Transition</h4>
+<ul><li>Dans le cas commun de la démarche en ligne, on va partir de la difficulté vécue et chercher le résultat attendu de la même manière.</li></ul>
+        <h3>Règles Opquast de la slide</h3>
+        <ul><li><a href="https://checklists.opquast.com/fr/qualite-numerique/96">Règle Opquast 96</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-43">
+        <h2>Slide 43 - Compléter la fiche de votre règle</h2>
+        <p><a class="fr-link" href="./#slide-43">Voir la slide 43 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Fiche à compléter : libellé, objectif, mise en œuvre et contrôle.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Quatre cartes en grille associent chacune une rubrique à une question. Les intitulés reposent sur des libellés, des pictogrammes et leur position.</p>
+        <h3>Message à retenir</h3>
+        <p>Documenter une proposition de règle pour qu’une autre équipe puisse la mettre en œuvre et la vérifier.</p>
+        <h3>Transcription</h3>
+        <h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>Compléter la fiche de votre règle</li><li>Libellé</li><li>Quel résultat exige-t-on ?</li><li>Objectif</li><li>Quel bénéfice pour la personne ?</li><li>Mise en œuvre</li><li>Comment atteindre ce résultat ?</li><li>Contrôle</li><li>Que vérifier et où ?</li><li>RÈGLES OPQUAST · LES DIX COMMANDEMENTS</li><li>APPROFONDISSEMENT 03 / 03</li></ul>
+<p>Quatre cartes en grille associent chacune une rubrique à une question. Les intitulés reposent sur des libellés, des pictogrammes et leur position.</p>
+        <h3>Discours oral</h3>
+        <h4>Ce qu’on demande au service et pourquoi</h4>
+<ul><li>Le libellé donne l’exigence qui sera discutée et contrôlée, comme la présence de la liste des étapes dans une démarche complexe.</li><li>L’objectif exprime <strong>le bénéfice pour la personne</strong>, ici la possibilité d’anticiper les actions à venir.</li></ul>
+<h4>Une manière de faire et une preuve</h4>
+<ul><li>Un chemin d’étapes en tête du formulaire est une mise en œuvre possible dans cet exemple.</li><li>Le contrôle indique où et comment vérifier la présence de la liste, en l’occurrence sur chacune des pages concernées.</li></ul>
+<h4>Conclusion</h4>
+<ul><li>La fiche est prête à être relue quand un autre groupe dispose d’assez d’éléments pour appliquer le contrôle et expliquer son verdict.</li></ul>
+      </section>
+  </main>
+  <footer role="contentinfo" class="fr-footer" id="footer">
+    <div class="fr-container">
+      <div class="fr-footer__body">
+        <div class="fr-footer__brand">
+          <p class="fr-logo">République<br>Française</p>
+        </div>
+        <div class="fr-footer__content">
+          <p class="fr-footer__content-desc">Les dix commandements d’Opquast - Formation et atelier de construction · 60 minutes · Trois cas de secours.</p>
+          <ul class="fr-footer__content-list">
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="./?projection=1#slide-01" data-projection-link>Présentation plein écran</a></li>
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="./?slides=all#diaporama" data-show-all-link>Afficher toutes les slides</a></li>
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="alternatives.html">Alternatives textuelles</a></li>
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="accessibilite.html">Accessibilité</a></li>
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="assets/downloads/dix-commandements-opquast-trois-cas-slides.zip">Télécharger les slides (ZIP, 40 Mo)</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/dsfr/dsfr.module.min.js"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/dsfr/dsfr.nomodule.min.js"></script>
+</body>
+</html>

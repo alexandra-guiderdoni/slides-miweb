@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net 'sha256-GEJVMU+JTuArlXQ6XXxWSJLMt3fZN9ATuo4Meu9Pqzw=' 'sha256-qy1pcbIkh2Z/oSBTJFtK3pVwXJVmA5JummPu4oxFKRM='; img-src 'self' data: https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net data:; connect-src 'self' https://cdn.jsdelivr.net; form-action 'self'; upgrade-insecure-requests">
+  <meta name="description" content="Version web accessible du jeu de slides « Peut-on vérifier l’origine d’un texte ? ».">
+  <link rel="icon" href="assets/favicons/favicon.ico" type="image/vnd.microsoft.icon">
+  <title>Alternatives textuelles - Peut-on vérifier l’origine d’un texte ?</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/dsfr/dsfr.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/utility/utility.min.css">
+  <style>
+.miweb-page-header {
+  margin-bottom: 2rem;
+}
+
+.miweb-version {
+  color: var(--text-mention-grey);
+}
+
+.miweb-summary-zone {
+  margin-bottom: 2rem;
+}
+
+.miweb-slide-controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.miweb-projection-controls {
+  display: none;
+}
+
+.miweb-slide-status {
+  font-weight: 700;
+  margin: 0;
+}
+
+.miweb-slide-section {
+  margin-bottom: 2.5rem;
+}
+
+.miweb-slide-section[hidden] {
+  display: none;
+}
+
+.miweb-slide-title {
+  margin-bottom: 1rem;
+}
+
+.miweb-slide-frame {
+  margin: 0 auto 1rem;
+  max-width: 1120px;
+  width: 100%;
+}
+
+.miweb-slide-frame img {
+  border: 1px solid var(--border-default-grey);
+  display: block;
+  height: auto;
+  touch-action: pan-y pinch-zoom;
+  width: 100%;
+}
+
+.miweb-slide-caption {
+  color: var(--text-mention-grey);
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.miweb-text-page {
+  max-width: 48rem;
+}
+
+.miweb-download-link {
+  margin-top: 0.75rem;
+}
+
+#footer {
+  background-color: #ffffff;
+  box-shadow: inset 0 2px 0 0 var(--border-action-high-blue-france);
+  color: #3a3a3a;
+}
+
+#footer .fr-footer__content-link {
+  background-color: #ffffff;
+  color: #3a3a3a;
+}
+
+#diaporama:fullscreen {
+  background: var(--background-default-grey);
+  box-sizing: border-box;
+  overflow: auto;
+  padding: clamp(0.75rem, 2vw, 2rem);
+}
+
+#diaporama:fullscreen .miweb-slide-controls {
+  display: none;
+}
+
+#diaporama:fullscreen .miweb-projection-controls {
+  align-items: center;
+  background: var(--background-default-grey);
+  border: 1px solid var(--border-default-grey);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  max-width: min(100%, 56rem);
+  padding: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+#diaporama:fullscreen #diaporama-title,
+#diaporama:fullscreen .miweb-slide-title {
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+#diaporama:fullscreen .miweb-slide-section {
+  margin-bottom: 0;
+}
+
+#diaporama:fullscreen .miweb-slide-frame {
+  max-width: min(96vw, 1600px);
+}
+
+#diaporama:fullscreen .fr-accordions-group {
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: min(96vw, 1600px);
+  width: 100%;
+}
+
+@media (max-width: 36em) {
+  #diaporama:fullscreen .miweb-projection-controls {
+    align-items: stretch;
+  }
+
+  #diaporama:fullscreen .miweb-projection-controls .fr-btn {
+    flex: 1 1 9rem;
+    justify-content: center;
+  }
+}
+
+@media print {
+  .fr-skiplinks,
+  .fr-header,
+  .fr-summary,
+  .miweb-slide-controls,
+  .fr-footer {
+    display: none !important;
+  }
+
+  .miweb-slide-section[hidden] {
+    display: block !important;
+  }
+
+  .miweb-slide-section,
+  .miweb-alt-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+}
+</style>
+  <noscript><style>
+.fr-collapse { visibility: visible !important; max-height: none !important; height: auto !important; overflow: visible !important; }
+.miweb-slide-controls, .miweb-projection-controls, [data-slide-accordions-toggle], [data-header-fullscreen] { display: none !important; }
+</style></noscript>
+</head>
+<body>
+  <div class="fr-skiplinks">
+    <nav aria-label="Accès rapide" class="fr-container">
+      <ul class="fr-skiplinks__list">
+        <li><a class="fr-link" href="#contenu">Accéder au contenu</a></li>
+        <li><a class="fr-link" href="#footer">Accéder au pied de page</a></li>
+      </ul>
+    </nav>
+  </div>
+  <header role="banner" class="fr-header">
+    <div class="fr-header__body">
+      <div class="fr-container">
+        <div class="fr-header__body-row">
+          <div class="fr-header__brand fr-enlarge-link">
+            <div class="fr-header__brand-top">
+              <div class="fr-header__logo">
+                <p class="fr-logo">République<br>Française</p>
+              </div>
+              <div class="fr-header__navbar">
+                <button data-fr-opened="false" aria-controls="modal-menu" title="Menu" type="button" id="button-menu" class="fr-btn--menu fr-btn">Menu</button>
+              </div>
+            </div>
+            <div class="fr-header__service">
+              <a href="./" title="Accueil - Peut-on vérifier l’origine d’un texte ?">
+                <p class="fr-header__service-title">Peut-on vérifier l’origine d’un texte ?</p>
+              </a>
+              <p class="fr-header__service-tagline">Jeu de slides généré</p>
+            </div>
+          </div>
+          <div class="fr-header__tools">
+            <div class="fr-header__tools-links">
+              <ul class="fr-btns-group">
+                <li>
+                  <a href="./?projection=1#slide-01" class="fr-btn fr-icon-expand-left-right-line fr-btn--icon-left">Présentation plein écran</a>
+                </li>
+                <li>
+                  <a href="alternatives.html" class="fr-btn fr-icon-accessibility-line fr-btn--icon-left">Alternatives textuelles</a>
+                </li>
+                <li><a href="assets/downloads/cas-a-origine-ia-opquast-slides.zip" class="fr-btn fr-icon-download-line fr-btn--icon-left" download>Télécharger les slides (ZIP, 6 Mo)</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fr-header__menu fr-modal" id="modal-menu" role="dialog" aria-label="Menu principal">
+      <div class="fr-container">
+        <button aria-controls="modal-menu" title="Fermer" type="button" class="fr-btn--close fr-btn">Fermer</button>
+        <div class="fr-header__menu-links"></div>
+      </div>
+    </div>
+  </header>
+  <main id="contenu" class="fr-container fr-py-4w miweb-text-page">
+    <nav class="fr-breadcrumb" aria-label="vous êtes ici :">
+    <button type="button" class="fr-breadcrumb__button" aria-expanded="false" aria-controls="breadcrumb">Voir le fil d’Ariane</button>
+    <div class="fr-collapse" id="breadcrumb">
+      <ol class="fr-breadcrumb__list">
+        <li><a class="fr-breadcrumb__link" href="../">Versions</a></li>
+        <li><a class="fr-breadcrumb__link" href="./">Peut-on vérifier l’origine d’un texte ?</a></li>
+        <li><a class="fr-breadcrumb__link" aria-current="page">Alternatives textuelles</a></li>
+      </ol>
+    </div>
+  </nav>
+    <h1>Alternatives textuelles</h1>
+    <p class="fr-text--lead">Peut-on vérifier l’origine d’un texte ? - cas-a-origine-ia-opquast</p>
+      <section class="miweb-alt-section" id="alternative-slide-01">
+        <h2>Slide 1 - Peut-on vérifier l’origine d’un texte ?</h2>
+        <p><a class="fr-link" href="./#slide-01">Voir la slide 1 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Une fiche web sous une loupe ouvre l’étude de cas.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Une loupe est placée devant une fiche web stylisée. Le titre pose la question de l’origine du texte et ouvre l’étude de cas A de l’atelier Opquast V5.</p>
+        <h3>Message à retenir</h3>
+        <p>Transformer un doute sur l’origine d’un texte en une proposition vérifiable.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Peut-on vérifier l’origine d’un texte ?</li><li>ÉTUDE DE CAS A</li><li>Atelier Opquast V5</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS A</li><li>01 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Ouvrir le cas</h4>
+<ul><li>On part d’une situation que peut rencontrer <strong>une personne qui lit une fiche d’information</strong>.</li><li>Elle se demande si le texte a été produit par intelligence artificielle.</li></ul>
+<h4>Le résultat attendu</h4>
+<ul><li>En binôme, vous allez transformer ce besoin en une proposition que quelqu’un d’autre pourrait contrôler.</li><li>Vous pourrez justifier votre décision à partir de ce que vous aurez effectivement observé.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-02">
+        <h2>Slide 2 - La démarche</h2>
+        <p><a class="fr-link" href="./#slide-02">Voir la slide 2 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Quatre étapes pour construire et mettre à l’épreuve une proposition.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Quatre cartes en grille présentent la séquence de travail. En haut figurent la lecture du cas et la formulation de l’exigence. En bas se trouvent le test du contrôle et la décision.</p>
+        <h3>Message à retenir</h3>
+        <p>Formuler une exigence et essayer son contrôle avant de décider de son devenir.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>La démarche</li><li>Lire le cas</li><li>Formuler une exigence</li><li>Tester le contrôle</li><li>Décider</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS A</li><li>02 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Du besoin au contrôle</h4>
+<ul><li>Commencez par nommer <strong>le bénéfice pour la personne</strong> qui lit la fiche.</li><li>Écrivez ensuite en une phrase ce que le service devrait faire.</li><li>Précisez où une personne chargée du contrôle regarderait et quel résultat elle s’attendrait à trouver.</li></ul>
+<h4>L’essai en binôme</h4>
+<ul><li>Une personne défend la proposition et l’autre tente d’appliquer le contrôle avec les mêmes informations.</li><li>Vous déciderez de la suite après avoir éprouvé votre méthode sur deux fiches.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-03">
+        <h2>Slide 3 - À lire</h2>
+        <p><a class="fr-link" href="./#slide-03">Voir la slide 3 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Une lectrice cherche à connaître l’origine d’une fiche d’information.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Le récit de la personne figure dans un grand cartouche. Une illustration la montre en train de lire une fiche sur un ordinateur.</p>
+        <h3>Message à retenir</h3>
+        <p>La personne cherche à savoir si le texte qu’elle lit a été généré par IA.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>À lire</li><li>Je lis une fiche d’information. J’aimerais savoir si elle a été générée par IA, mais la page ne me renseigne pas sur son origine.</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS A</li><li>03 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Lire la situation</h4>
+<ul><li>Quelle information la personne cherche-t-elle au moment de lire la fiche ?</li><li>Quel bénéfice lui apporterait <strong>une information claire sur l’origine</strong> du texte ?</li></ul>
+<h4>Écrire une première proposition</h4>
+<ul><li>Formulez ce que le service devrait indiquer et dans quels cas.</li><li>Décrivez ensuite le premier geste du contrôle avec les informations dont dispose une personne extérieure.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-04">
+        <h2>Slide 4 - Relance</h2>
+        <p><a class="fr-link" href="./#slide-04">Voir la slide 4 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Deux questions sur la vérification d’une mention et la preuve nécessaire.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>La relance demande ce qu’on peut vérifier lorsqu’une mention manque, puis interroge la preuve qu’il faudrait recueillir.</p>
+        <h3>Message à retenir</h3>
+        <p>Repérer les informations dont le contrôle a besoin pour conclure.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Relance</li><li>Si la mention manque, que peut-on vérifier ?</li><li>Quelle preuve faudrait-il ?</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS A</li><li>04 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Mettre la proposition à l’épreuve</h4>
+<ul><li>Imaginez que votre binôme contrôle une fiche et qu’il ne trouve aucune mention.</li><li><strong>Quel constat pouvez-vous consigner</strong> à partir de la page seule ?</li></ul>
+<h4>Si le groupe hésite</h4>
+<ul><li>Pour savoir si une mention était exigée, de quelle information auriez-vous besoin ?</li><li>Dites où vous iriez chercher cette information et ce que vous écririez si elle restait indisponible.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-05">
+        <h2>Slide 5 - Deux observations</h2>
+        <p><a class="fr-link" href="./#slide-05">Voir la slide 5 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>La fiche A affiche une mention d’IA. La fiche B n’affiche aucune mention.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux fiches fictives sont présentées côte à côte. La fiche A affiche la mention « Texte généré par IA ». Sur la fiche B, aucune mention d’origine n’est visible. Une question invite à tirer une conclusion pour chaque fiche.</p>
+        <h3>Message à retenir</h3>
+        <p>Appliquer le même contrôle aux deux fiches et justifier chaque constat.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Deux observations</li><li>Fiche A</li><li>Texte généré par IA</li><li>Fiche B</li><li>Aucune mention visible</li><li>Que pouvez-vous conclure ?</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS A</li><li>05 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Faire les deux essais</h4>
+<ul><li>Les deux fiches sont fictives et servent à éprouver <strong>le contrôle que vous avez écrit</strong>.</li><li>Pour chaque fiche, dites ce que vous voyez et ce que votre contrôle permet de conclure.</li></ul>
+<h4>Rendre le résultat reproductible</h4>
+<ul><li>La personne qui contrôle doit pouvoir montrer où elle a trouvé son indice ou où elle l’a cherché.</li><li>Si votre contrôle ne permet pas de trancher sur une fiche, notez l’information manquante pour le débrief.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-06">
+        <h2>Slide 6 - Débrief de l’atelier V5</h2>
+        <p><a class="fr-link" href="./#slide-06">Voir la slide 6 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Le débrief distingue la présence de la mention et l’origine effective du texte.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Trois cartes résument le résultat. Une mention est observable, l’origine du texte reste à établir et la discussion du 10 avril 2025 propose de traiter l’exigence en recommandation.</p>
+        <h3>Message à retenir</h3>
+        <p>Une condition d’application doit pouvoir être vérifiée pour rendre le contrôle reproductible.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Débrief de l’atelier V5</li><li>10 avril 2025</li><li>Mention observable</li><li>Origine à établir</li><li>Recommandation proposée</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS A</li><li>06 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Corriger les deux essais</h4>
+<ul><li>Sur la fiche A, on peut constater la présence d’une <strong>déclaration d’origine</strong> faite par le service.</li><li>L’origine effective du texte demanderait une preuve indépendante de cette déclaration.</li><li>Sur la fiche B, l’absence de mention est observable et l’origine du texte reste indéterminée.</li><li>Pour conclure à un manquement à une exigence qui ne s’appliquerait qu’aux textes générés par IA, il faudrait établir que cette fiche entre dans son champ.</li></ul>
+<h4>Revenir à l’atelier V5</h4>
+<ul><li>La proposition figure dans la liste des refus de l’atelier V5.</li><li>Le commentaire du 10 avril 2025 suggère de la traiter en recommandation faute de vérifiabilité.</li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/criterion/54556/">Discussion de la proposition dans l’atelier V5</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-07">
+        <h2>Slide 7 - Pour conclure le travail d’un binôme</h2>
+        <p><a class="fr-link" href="./#slide-07">Voir la slide 7 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Une phrase à compléter et quatre suites possibles pour la proposition.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>La phrase de restitution comporte trois blancs pour la proposition, le cas contrôlé et le constat. Quatre options sont inscrites sous la phrase.</p>
+        <h3>Message à retenir</h3>
+        <p>Restituer une proposition, la justifier par un constat et décider de la suite.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Pour conclure le travail d’un binôme</li><li>Nous proposons de ___, parce qu’en appliquant notre contrôle à ___, nous avons constaté ___</li><li>Garder pour examen</li><li>Préciser</li><li>Enrichir une règle</li><li>Faire une recommandation</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS A</li><li>07 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Restituer en une phrase</h4>
+<ul><li>Complétez « Nous proposons de ___, parce qu’en appliquant notre contrôle à ___, nous avons constaté ___ ».</li><li>Votre restitution doit associer <strong>la proposition, le cas testé et le constat</strong> que quelqu’un d’autre pourrait reproduire.</li></ul>
+<h4>Choisir une suite</h4>
+<ul><li>Gardez la proposition pour examen si le contrôle paraît solide et mérite d’être testé sur d’autres sites.</li><li>Précisez la proposition si son périmètre ou sa méthode de contrôle restent ambigus.</li><li>Enrichissez une règle existante si elle couvre déjà le même risque.</li><li>Faites-en une recommandation si le bénéfice est clair et que le contrôle reste incertain.</li></ul>
+<h4>Poursuivre la recherche</h4>
+<ul><li>Ouvrez la discussion individuelle d’une proposition pour confirmer le motif indiqué dans les listes publiques.</li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/">Atelier V5 et ses six exigences</a></li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/denied/">Liste des refus</a></li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/recommend/">Liste des recommandations</a></li></ul>
+      </section>
+  </main>
+  <footer role="contentinfo" class="fr-footer" id="footer">
+    <div class="fr-container">
+      <div class="fr-footer__body">
+        <div class="fr-footer__brand">
+          <p class="fr-logo">République<br>Française</p>
+        </div>
+        <div class="fr-footer__content">
+          <p class="fr-footer__content-desc">Peut-on vérifier l’origine d’un texte ? - Jeu de slides généré.</p>
+          <ul class="fr-footer__content-list">
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="./?projection=1#slide-01" data-projection-link>Présentation plein écran</a></li>
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="./?slides=all#diaporama" data-show-all-link>Afficher toutes les slides</a></li>
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="alternatives.html">Alternatives textuelles</a></li>
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="accessibilite.html">Accessibilité</a></li>
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="assets/downloads/cas-a-origine-ia-opquast-slides.zip">Télécharger les slides (ZIP, 6 Mo)</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/dsfr/dsfr.module.min.js"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/dsfr/dsfr.nomodule.min.js"></script>
+</body>
+</html>

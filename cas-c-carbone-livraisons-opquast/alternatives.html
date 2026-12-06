@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net 'sha256-GEJVMU+JTuArlXQ6XXxWSJLMt3fZN9ATuo4Meu9Pqzw=' 'sha256-qy1pcbIkh2Z/oSBTJFtK3pVwXJVmA5JummPu4oxFKRM='; img-src 'self' data: https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net data:; connect-src 'self' https://cdn.jsdelivr.net; form-action 'self'; upgrade-insecure-requests">
+  <meta name="description" content="Version web accessible du jeu de slides « Comparer deux livraisons ».">
+  <link rel="icon" href="assets/favicons/favicon.ico" type="image/vnd.microsoft.icon">
+  <title>Alternatives textuelles - Comparer deux livraisons</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/dsfr/dsfr.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/utility/utility.min.css">
+  <style>
+.miweb-page-header {
+  margin-bottom: 2rem;
+}
+
+.miweb-version {
+  color: var(--text-mention-grey);
+}
+
+.miweb-summary-zone {
+  margin-bottom: 2rem;
+}
+
+.miweb-slide-controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.miweb-projection-controls {
+  display: none;
+}
+
+.miweb-slide-status {
+  font-weight: 700;
+  margin: 0;
+}
+
+.miweb-slide-section {
+  margin-bottom: 2.5rem;
+}
+
+.miweb-slide-section[hidden] {
+  display: none;
+}
+
+.miweb-slide-title {
+  margin-bottom: 1rem;
+}
+
+.miweb-slide-frame {
+  margin: 0 auto 1rem;
+  max-width: 1120px;
+  width: 100%;
+}
+
+.miweb-slide-frame img {
+  border: 1px solid var(--border-default-grey);
+  display: block;
+  height: auto;
+  touch-action: pan-y pinch-zoom;
+  width: 100%;
+}
+
+.miweb-slide-caption {
+  color: var(--text-mention-grey);
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.miweb-text-page {
+  max-width: 48rem;
+}
+
+.miweb-download-link {
+  margin-top: 0.75rem;
+}
+
+#footer {
+  background-color: #ffffff;
+  box-shadow: inset 0 2px 0 0 var(--border-action-high-blue-france);
+  color: #3a3a3a;
+}
+
+#footer .fr-footer__content-link {
+  background-color: #ffffff;
+  color: #3a3a3a;
+}
+
+#diaporama:fullscreen {
+  background: var(--background-default-grey);
+  box-sizing: border-box;
+  overflow: auto;
+  padding: clamp(0.75rem, 2vw, 2rem);
+}
+
+#diaporama:fullscreen .miweb-slide-controls {
+  display: none;
+}
+
+#diaporama:fullscreen .miweb-projection-controls {
+  align-items: center;
+  background: var(--background-default-grey);
+  border: 1px solid var(--border-default-grey);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  max-width: min(100%, 56rem);
+  padding: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+#diaporama:fullscreen #diaporama-title,
+#diaporama:fullscreen .miweb-slide-title {
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+#diaporama:fullscreen .miweb-slide-section {
+  margin-bottom: 0;
+}
+
+#diaporama:fullscreen .miweb-slide-frame {
+  max-width: min(96vw, 1600px);
+}
+
+#diaporama:fullscreen .fr-accordions-group {
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: min(96vw, 1600px);
+  width: 100%;
+}
+
+@media (max-width: 36em) {
+  #diaporama:fullscreen .miweb-projection-controls {
+    align-items: stretch;
+  }
+
+  #diaporama:fullscreen .miweb-projection-controls .fr-btn {
+    flex: 1 1 9rem;
+    justify-content: center;
+  }
+}
+
+@media print {
+  .fr-skiplinks,
+  .fr-header,
+  .fr-summary,
+  .miweb-slide-controls,
+  .fr-footer {
+    display: none !important;
+  }
+
+  .miweb-slide-section[hidden] {
+    display: block !important;
+  }
+
+  .miweb-slide-section,
+  .miweb-alt-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+}
+</style>
+  <noscript><style>
+.fr-collapse { visibility: visible !important; max-height: none !important; height: auto !important; overflow: visible !important; }
+.miweb-slide-controls, .miweb-projection-controls, [data-slide-accordions-toggle], [data-header-fullscreen] { display: none !important; }
+</style></noscript>
+</head>
+<body>
+  <div class="fr-skiplinks">
+    <nav aria-label="Accès rapide" class="fr-container">
+      <ul class="fr-skiplinks__list">
+        <li><a class="fr-link" href="#contenu">Accéder au contenu</a></li>
+        <li><a class="fr-link" href="#footer">Accéder au pied de page</a></li>
+      </ul>
+    </nav>
+  </div>
+  <header role="banner" class="fr-header">
+    <div class="fr-header__body">
+      <div class="fr-container">
+        <div class="fr-header__body-row">
+          <div class="fr-header__brand fr-enlarge-link">
+            <div class="fr-header__brand-top">
+              <div class="fr-header__logo">
+                <p class="fr-logo">République<br>Française</p>
+              </div>
+              <div class="fr-header__navbar">
+                <button data-fr-opened="false" aria-controls="modal-menu" title="Menu" type="button" id="button-menu" class="fr-btn--menu fr-btn">Menu</button>
+              </div>
+            </div>
+            <div class="fr-header__service">
+              <a href="./" title="Accueil - Comparer deux livraisons">
+                <p class="fr-header__service-title">Comparer deux livraisons</p>
+              </a>
+              <p class="fr-header__service-tagline">Jeu de slides généré</p>
+            </div>
+          </div>
+          <div class="fr-header__tools">
+            <div class="fr-header__tools-links">
+              <ul class="fr-btns-group">
+                <li>
+                  <a href="./?projection=1#slide-01" class="fr-btn fr-icon-expand-left-right-line fr-btn--icon-left">Présentation plein écran</a>
+                </li>
+                <li>
+                  <a href="alternatives.html" class="fr-btn fr-icon-accessibility-line fr-btn--icon-left">Alternatives textuelles</a>
+                </li>
+                <li><a href="assets/downloads/cas-c-carbone-livraisons-opquast-slides.zip" class="fr-btn fr-icon-download-line fr-btn--icon-left" download>Télécharger les slides (ZIP, 6 Mo)</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fr-header__menu fr-modal" id="modal-menu" role="dialog" aria-label="Menu principal">
+      <div class="fr-container">
+        <button aria-controls="modal-menu" title="Fermer" type="button" class="fr-btn--close fr-btn">Fermer</button>
+        <div class="fr-header__menu-links"></div>
+      </div>
+    </div>
+  </header>
+  <main id="contenu" class="fr-container fr-py-4w miweb-text-page">
+    <nav class="fr-breadcrumb" aria-label="vous êtes ici :">
+    <button type="button" class="fr-breadcrumb__button" aria-expanded="false" aria-controls="breadcrumb">Voir le fil d’Ariane</button>
+    <div class="fr-collapse" id="breadcrumb">
+      <ol class="fr-breadcrumb__list">
+        <li><a class="fr-breadcrumb__link" href="../">Versions</a></li>
+        <li><a class="fr-breadcrumb__link" href="./">Comparer deux livraisons</a></li>
+        <li><a class="fr-breadcrumb__link" aria-current="page">Alternatives textuelles</a></li>
+      </ol>
+    </div>
+  </nav>
+    <h1>Alternatives textuelles</h1>
+    <p class="fr-text--lead">Comparer deux livraisons - cas-c-carbone-livraisons-opquast</p>
+      <section class="miweb-alt-section" id="alternative-slide-01">
+        <h2>Slide 1 - Comparer deux livraisons</h2>
+        <p><a class="fr-link" href="./#slide-01">Voir la slide 1 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Le cas invite à comparer les estimations carbone de deux livraisons.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux colis placés côte à côte évoquent le choix d’une option de livraison.</p>
+        <h3>Message à retenir</h3>
+        <p>Partir d’un besoin de comparaison à la commande pour construire une exigence.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Comparer deux livraisons</li><li>ÉTUDE DE CAS C</li><li>Estimations carbone</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS C</li><li>01 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Situer le cas</h4>
+<ul><li>Une personne doit choisir entre deux livraisons et veut tenir compte de <strong>leur impact carbone</strong>.</li><li>Elle cherche une information utilisable au moment de prendre sa décision.</li></ul>
+<h4>Fixer le résultat attendu</h4>
+<ul><li>En binôme, formulez l’information que le service devrait rendre disponible.</li><li>Vous testerez ensuite ce que la personne peut vérifier depuis sa commande.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-02">
+        <h2>Slide 2 - La démarche</h2>
+        <p><a class="fr-link" href="./#slide-02">Voir la slide 2 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Quatre étapes permettent de tester une proposition sur deux commandes fictives.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Quatre cartes en grille présentent la lecture, la formulation, le test de la comparaison et la décision.</p>
+        <h3>Message à retenir</h3>
+        <p>Écrire un résultat attendu et une manière de vérifier que la comparaison est utilisable.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>La démarche</li><li>Lire le cas</li><li>Formuler une exigence</li><li>Tester la comparaison</li><li>Décider</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS C</li><li>02 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Du besoin au contrôle</h4>
+<ul><li>Commencez par écrire <strong>ce que la personne veut pouvoir comparer</strong> avant de choisir.</li><li>Formulez ensuite le résultat attendu sur l’écran de commande.</li></ul>
+<h4>L’essai en binôme</h4>
+<ul><li>Une personne précise les informations à chercher et l’autre propose une manière de les vérifier.</li><li>Vous justifierez votre décision à partir de ce que vous aurez relevé sur les deux pages.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-03">
+        <h2>Slide 3 - À lire</h2>
+        <p><a class="fr-link" href="./#slide-03">Voir la slide 3 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>La personne cherche à comparer l’impact de deux options de livraison.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Le témoignage est placé à côté d’une personne qui examine des options de livraison sur un ordinateur.</p>
+        <h3>Message à retenir</h3>
+        <p>Décrire la difficulté au moment précis du choix.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>À lire</li><li>Deux options de livraison me sont proposées. Je voudrais comparer leur impact, mais je ne sais pas sur quoi me fonder.</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS C</li><li>03 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Lire le cas</h4>
+<ul><li>À quel moment du parcours l’information ferait-elle une différence pour la personne ?</li><li>Quel <strong>bénéfice</strong> attend-elle d’une estimation ?</li></ul>
+<h4>Écrire une proposition</h4>
+<ul><li>Formulez une phrase décrivant ce que la page de commande devrait donner à voir.</li><li>Indiquez quelle observation permettrait de contrôler votre proposition.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-04">
+        <h2>Slide 4 - Relance</h2>
+        <p><a class="fr-link" href="./#slide-04">Voir la slide 4 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>La relance porte sur la comparabilité et ce qui est vérifiable à la commande.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux questions invitent à définir des conditions de comparaison et un test réalisable depuis le parcours de commande.</p>
+        <h3>Message à retenir</h3>
+        <p>Distinguer ce que le service devrait produire et ce qu’un contrôle externe pourrait constater.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Relance</li><li>Que faut-il pour comparer deux estimations ?</li><li>Que peut-on vérifier depuis la commande ?</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS C</li><li>04 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Si le groupe hésite</h4>
+<ul><li>Si les deux estimations couvrent des étapes différentes de la livraison, peut-on les comparer ?</li><li>Quelles <strong>informations sur le calcul</strong> faudrait-il retrouver pour se prononcer ?</li></ul>
+<h4>Définir le contrôle</h4>
+<ul><li>Dites où vous chercheriez ces explications dans le parcours de commande.</li><li>Précisez l’information qu’il vous faudrait obtenir du service si elle manque sur la page.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-05">
+        <h2>Slide 5 - Deux observations</h2>
+        <p><a class="fr-link" href="./#slide-05">Voir la slide 5 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>A explique une méthode commune. B affiche deux estimations sans périmètre connu.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux cartes bleues présentent des pages fictives. La page A affiche deux estimations et explique leur méthode commune. La page B affiche deux estimations dont on ignore le périmètre de calcul.</p>
+        <h3>Message à retenir</h3>
+        <p>Conclure séparément sur l’affichage des estimations et sur leur comparabilité.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Deux observations</li><li>Page A</li><li>Deux estimations</li><li>Même méthode expliquée</li><li>Page B</li><li>Deux estimations</li><li>Périmètre de calcul inconnu</li><li>Que pouvez-vous conclure ?</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS C</li><li>05 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Appliquer le contrôle</h4>
+<ul><li>Chaque page fictive affiche deux estimations et <strong>le même contrôle</strong> doit être essayé sur les deux.</li><li>Sur la première page, dites ce que l’explication de la méthode permet de constater.</li></ul>
+<h4>Relever l’information manquante</h4>
+<ul><li>Sur la seconde page, indiquez ce que vous savez et ce qu’il faudrait vérifier avant de comparer.</li><li>Précisez si le contrôle porte sur l’information affichée, sur la méthode de calcul ou sur les deux.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-06">
+        <h2>Slide 6 - Débrief de l’atelier V5</h2>
+        <p><a class="fr-link" href="./#slide-06">Voir la slide 6 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Comparabilité des estimations et faisabilité de la proposition.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>La date du 10 avril 2025 précède trois cartes sur la comparabilité, la difficulté de mise en œuvre et le passage en recommandation.</p>
+        <h3>Message à retenir</h3>
+        <p>Une estimation affichée devient exploitable si la personne dispose de repères suffisants pour la comparer.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Débrief de l’atelier V5</li><li>10 avril 2025</li><li>Comparabilité des estimations</li><li>Mise en œuvre jugée irréaliste à ce stade</li><li>Passage en recommandation</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS C</li><li>06 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Ce que montrent les deux pages</h4>
+<ul><li>Sur la page A, on peut constater que le service explique une <strong>méthode commune</strong> et examiner ce qu’elle couvre.</li><li>Sur la page B, on peut constater l’affichage des valeurs et relever que leur périmètre de calcul reste inconnu.</li><li>Vérifier l’exactitude des estimations demanderait des données et des hypothèses auxquelles la page ne donne pas forcément accès.</li></ul>
+<h4>La discussion de l’atelier</h4>
+<ul><li>Le 10 avril 2025, la proposition passe en recommandation parce que sa mise en œuvre est jugée irréaliste à ce stade.</li><li>Le fil soulève aussi la nécessité de donner à la personne des repères pour comprendre l’estimation.</li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/criterion/54573/">Discussion de la proposition dans l’atelier V5</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-07">
+        <h2>Slide 7 - Pour conclure le travail d’un binôme</h2>
+        <p><a class="fr-link" href="./#slide-07">Voir la slide 7 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Une phrase à compléter et quatre suites possibles pour la proposition.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>La phrase de restitution comporte trois blancs pour la proposition, le cas contrôlé et le constat. Quatre options sont inscrites sous la phrase.</p>
+        <h3>Message à retenir</h3>
+        <p>Restituer une proposition, la justifier par un constat et décider de la suite.</p>
+        <h3>Transcription</h3>
+        <h4>En-tête</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li></ul>
+<h4>Contenu</h4>
+<ul><li>Pour conclure le travail d’un binôme</li><li>Nous proposons de ___, parce qu’en appliquant notre contrôle à ___, nous avons constaté ___</li><li>Garder pour examen</li><li>Préciser</li><li>Enrichir une règle</li><li>Faire une recommandation</li></ul>
+<h4>Pied de page</h4>
+<ul><li>ATELIER OPQUAST · CAS C</li><li>07 / 07</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Restituer en une phrase</h4>
+<ul><li>Complétez « Nous proposons de ___, parce qu’en appliquant notre contrôle à ___, nous avons constaté ___ ».</li><li>Votre restitution doit associer <strong>la proposition, le cas testé et le constat</strong> que quelqu’un d’autre pourrait reproduire.</li></ul>
+<h4>Choisir une suite</h4>
+<ul><li>Gardez la proposition pour examen si le contrôle paraît solide et mérite d’être testé sur d’autres sites.</li><li>Précisez la proposition si son périmètre ou sa méthode de contrôle restent ambigus.</li><li>Enrichissez une règle existante si elle couvre déjà le même risque.</li><li>Faites-en une recommandation si le bénéfice est clair et que le contrôle reste incertain.</li></ul>
+<h4>Poursuivre la recherche</h4>
+<ul><li>Ouvrez la discussion individuelle d’une proposition pour confirmer le motif indiqué dans les listes publiques.</li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/">Atelier V5 et ses six exigences</a></li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/denied/">Liste des refus</a></li><li><a href="https://checklists.opquast.com/workshops/assurance-qualite-web/recommend/">Liste des recommandations</a></li></ul>
+      </section>
+  </main>
+  <footer role="contentinfo" class="fr-footer" id="footer">
+    <div class="fr-container">
+      <div class="fr-footer__body">
+        <div class="fr-footer__brand">
+          <p class="fr-logo">République<br>Française</p>
+        </div>
+        <div class="fr-footer__content">
+          <p class="fr-footer__content-desc">Comparer deux livraisons - Jeu de slides généré.</p>
+          <ul class="fr-footer__content-list">
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="./?projection=1#slide-01" data-projection-link>Présentation plein écran</a></li>
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="./?slides=all#diaporama" data-show-all-link>Afficher toutes les slides</a></li>
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="alternatives.html">Alternatives textuelles</a></li>
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="accessibilite.html">Accessibilité</a></li>
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="assets/downloads/cas-c-carbone-livraisons-opquast-slides.zip">Télécharger les slides (ZIP, 6 Mo)</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/dsfr/dsfr.module.min.js"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/dsfr/dsfr.nomodule.min.js"></script>
+</body>
+</html>
