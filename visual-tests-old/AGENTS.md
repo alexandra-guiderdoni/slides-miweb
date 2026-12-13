@@ -50,7 +50,7 @@ visual-tests/_results/shipguard-plan-test-reprise.md
 Changelog de recette :
 
 ```text
-visual-tests/SHIPGUARD-CHANGELOG.md
+visual-tests-old/SHIPGUARD-CHANGELOG.md
 ```
 
 ## Point Playwright à ne pas oublier
@@ -102,7 +102,7 @@ Correctif `df57f67` validé : le check GUI utilise un timeout par défaut de
 
 ## Si Loic revient avec un nouveau commit
 
-1. Noter le commit et le message dans `visual-tests/SHIPGUARD-CHANGELOG.md`.
+1. Noter le commit et le message dans `visual-tests-old/SHIPGUARD-CHANGELOG.md`.
 2. Mettre à jour les deux marketplaces locaux si les deux existent :
 
 ```bash
