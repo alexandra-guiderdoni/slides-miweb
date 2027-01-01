@@ -41,3 +41,5 @@ Aucune autre source métier n’a été utilisée pour compléter les notes.
 La transcription de la slide 3 indique que l’indicatif international pourrait être fourni globalement sans être répété devant chaque numéro. Le contrôle détaillé fourni par le MCP pour la règle 128 demande au contraire que chaque numéro soit précédé de l’indicatif du pays et que le premier zéro soit retiré.
 
 Conformément au périmètre de cette V2, la transcription est conservée sans modification. Les nouvelles notes orales suivent le contrôle détaillé du MCP.
+
+Décision du 1er janvier 2027, prise par Alex : retenir le contrôle détaillé de la règle 128, avec l’indicatif devant chaque numéro. La vulgarisation de la même fiche évoque une mention globale des indicatifs ; cette divergence est signalée dans la transcription de la slide 3, désormais cohérente avec l’image et les notes orales.
