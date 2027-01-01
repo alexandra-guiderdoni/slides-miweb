@@ -286,15 +286,15 @@ Confirmer le compte puis renforcer l’authentification réduit l’usurpation.
 
 #### Lecture du visuel
 
-Une progression en trois étapes montre la demande de création d’un compte, sa confirmation par un lien reçu par courriel, puis la proposition d’une authentification forte à l’aide d’une application, d’une clé de sécurité ou d’un code par SMS. Les règles 18 et 19 encadrent ces deux protections.
+Une progression en trois étapes montre la demande de création d’un compte, sa confirmation par un lien reçu par courriel, puis la proposition d’une authentification forte à l’aide d’une application, d’une clé de sécurité ou d’un code par SMS. Le badge de la règle 18 accompagne la confirmation ; celui de la règle 19, l’authentification forte.
 
 #### Textes visibles
 
 - Créer un compte, puis vérifier qui agit
 - Demande
 - Confirmation
-- Authentification forte proposée
 - 18
+- Authentification forte proposée
 - 19
 - Confirmer la création, réduire le risque d'usurpation.
 
@@ -398,16 +398,18 @@ Télécharger ses contenus permet de quitter le service sans les perdre.
 
 #### Lecture du visuel
 
-Une utilisatrice quitte le service avec un carton contenant ses fichiers. Le panneau de gauche propose de télécharger les données créées ou partagées dans un format exploitable ; celui de droite permet de fermer le compte en ligne. Les badges 20 et 21 accompagnent ces deux actions.
+Une utilisatrice quitte le service avec un carton contenant ses fichiers. Le panneau de gauche propose de télécharger les données créées ou partagées dans un format exploitable ; celui de droite permet de fermer le compte en ligne. Le badge 21 accompagne le téléchargement des contenus ; le badge 20, la fermeture du compte.
 
 #### Textes visibles
 
 - Sortir sans perdre ses contenus
+- Récupérer mes contenus
+- 21
 - Télécharger
 - Format exploitable
-- Fermer en ligne
+- Quitter le service
 - 20
-- 21
+- Fermer en ligne
 - Je peux partir sans abandonner mes contenus.
 
 #### Message à retenir
@@ -1067,27 +1069,30 @@ L’inscription est confirmée et la désinscription reste simple.
 
 #### Lecture du visuel
 
-Un parcours relie quatre règles : l’inscription et sa confirmation, l’envoi de la newsletter, puis la désinscription. La sortie est proposée par un lien dans chaque message et depuis le site. Une alerte précise qu’aucun courriel de confirmation supplémentaire ne doit être demandé.
+Un parcours va de l’inscription à la désinscription. La confirmation de l’inscription, par exemple par un lien reçu par e-mail, porte le badge 173. La sortie est proposée par un lien dans chaque newsletter, badge 174, et depuis le site, badge 176. Une alerte, badge 175, précise que la désinscription ne demande pas de confirmation par e-mail.
 
 #### Textes visibles
 
 - Newsletter : confirmer pour entrer, sortir simplement
-- 173
 - Inscription
 - Informer clairement et recueillir un consentement éclairé.
 - Je souhaite recevoir la newsletter
 - S’inscrire
-- 174
+- 173
 - Confirmation
-- L’utilisateur confirme son inscription (ex. via un lien sur le site).
+- L’utilisateur confirme son inscription (ex. via un lien reçu par e-mail).
 - Inscription confirmée !
-- 175
 - Newsletter
 - Envoyer uniquement la newsletter demandée.
+- 174
 - Se désinscrire
+- Un lien de désinscription visible et fonctionnel dans chaque newsletter.
 - 176
 - Depuis le site
-- Pas d’e-mail de confirmation supplémentaire.
+- Une option simple depuis l’espace compte ou les préférences.
+- 175
+- Pas d’e-mail pour confirmer la désinscription.
+- Une confirmation en ligne suffit.
 - Confirmer l’entrée. Faciliter la sortie.
 - ANNEXE 1 · PRIVACY AU-DELÀ DE LA RUBRIQUE
 
@@ -1127,9 +1132,9 @@ Depuis le lien présent dans la newsletter, le service peut demander une confirm
 
 Cette étape supplémentaire serait inutile : elle retarde la sortie, ajoute un message à traiter et augmente inutilement l’impact du service.
 
-#### Point de vigilance sur le visuel
+#### Repères sur le visuel
 
-Les quatre numéros affichés jalonnent le parcours, mais leur correspondance officielle est la suivante : 173 pour la confirmation de l’inscription, 174 pour le lien dans chaque newsletter, 175 pour l’absence de confirmation par courriel lors de la désinscription et 176 pour la désinscription depuis le site.
+Chaque numéro est placé sur l’étape qu’il concerne : 173 pour la confirmation de l’inscription, 174 pour le lien dans chaque newsletter, 175 pour l’absence de confirmation par e-mail lors de la désinscription et 176 pour la désinscription depuis le site.
 
 #### Message à retenir
 

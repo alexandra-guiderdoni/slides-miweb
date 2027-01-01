@@ -79,7 +79,8 @@
   {
     "slug": "donnees-personnelles-opquast-v5",
     "label": "Données personnelles selon Opquast V5",
-    "date_publication": "2026-09-15"
+    "date_publication": "2026-09-15",
+    "date_maj": "2027-01-01"
   },
   {
     "slug": "nouveautes-opquast-v5",

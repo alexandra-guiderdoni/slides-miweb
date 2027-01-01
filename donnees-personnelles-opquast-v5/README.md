@@ -19,6 +19,7 @@ Le script lit `slides.json` et génère `index.html`, `alternatives.html`, `acce
 
 ## Sources du jeu de slides
 
+- `source/edition.md` : source conservée pour traçabilité.
 - `source/storyboard.md` : storyboard utilisé pour générer la variante.
 - `slides.json` : titres, alternatives textuelles, transcriptions descriptives, discours oraux et références associés aux images publiées.
 
