@@ -38,8 +38,8 @@ Nous allons suivre l’expérience de l’abonné dans l’ordre : ce qu’il sa
 
 La qualité numérique est une continuité. Le cycle de vie d’un abonné doit être sécurisé à chaque étape du parcours utilisateur pour maintenir une relation de confiance durable.
 
-1. **Collecte (abonnement)** - l’exigence est celle de la transparence totale. Le consentement doit résulter d’une action volontaire, excluant tout artifice technique.
-2. **Confirmation** - cette étape de réassurance doit valider l’action et informer immédiatement sur la fréquence et la nature des envois.
+1. **Collecte (abonnement)** - la fréquence d’envoi est consultable avant l’abonnement. Le consentement doit résulter d’une action volontaire, excluant tout artifice technique.
+2. **Confirmation** - cette étape vérifie l’adresse saisie et évite une inscription faite par un tiers.
 3. **Réception et consultation** - l’utilisateur doit identifier l’expéditeur sans ouvrir le message. Le contenu doit respecter l’économie de données pour limiter l’impact environnemental invisible.
 4. **Rupture de service (désabonnement)** - la simplicité de sortie est le garant de la qualité de service. Elle doit être immédiate, sans obstacle cognitif ou technique.
 
@@ -662,9 +662,9 @@ La newsletter sous le prisme du modèle VPTCS
 
 Il permet de décomposer l’expérience utilisateur en cinq exigences fondamentales, garantissant que la newsletter remplit sa mission sans générer de friction ou de dette technique.
 
-1. **Visibilité** - accès au service : au-delà du trafic direct, la newsletter sécurise l’indépendance de l’organisation face aux algorithmes tiers et nourrit la crédibilité nécessaire au GEO (Generative Engine Optimization).
+1. **Visibilité** - accès au service : l’utilisateur trouve la newsletter et la page qui permet de s’y abonner.
 2. **Perception** - compréhension : l’interface d’abonnement et les messages doivent garantir une lisibilité parfaite et une accessibilité universelle (inclusion), permettant à tout utilisateur, quelle que soit sa situation, de percevoir l’information.
-3. **Technique** - fonctionnement et fiabilité : ce pilier exige l’interopérabilité entre clients de messagerie et une vigilance stricte contre la surenchère de données. Le fonctionnement des liens et des formats d’envoi doit être irréprochable.
+3. **Technique** - fonctionnement et fiabilité : les messages restent utilisables dans différents clients de messagerie. Le fonctionnement des liens et des formats d’envoi doit être irréprochable.
 4. **Contenus** - consultation et recherche : la valeur ajoutée repose sur la pertinence de l’information. Un contenu mal structuré ou non daté dégrade immédiatement l’autorité de l’émetteur.
 5. **Services** - gestion de l’abonnement et possibilité d’en sortir : la qualité d’une newsletter se juge principalement après le clic. Elle doit accompagner l’usager via des confirmations explicites et une gestion granulaire des préférences.
 
@@ -715,7 +715,7 @@ Repérer les anomalies sur plusieurs surfaces avant de les relier aux règles et
 
 ### Discours oral
 
-Laissez quelques instants au groupe pour examiner le dossier sans afficher de numéros de règle. On peut guider le regard du formulaire vers le courriel reçu, puis vers la page du site.
+Le dossier se lit dans l’ordre du parcours : le formulaire, le courriel reçu, puis la page du site. Chaque anomalie se repère d’abord par son effet sur l’abonné, avant de chercher la règle.
 
 **Exemple public : la newsletter Opquast**
 
@@ -827,11 +827,9 @@ Reprenons les neuf numéros dans l’ordre du parcours. Avant d’entrer, l’ab
 
 Après l’envoi, il peut consulter la dernière édition et retrouver les précédentes. Les groupes servent de repère ; ils ne remplacent pas le libellé complet des règles.
 
-**Trois bénéfices stratégiques**
+**La délivrabilité, un objectif de la règle 217**
 
-1. **Sécurité juridique et industrielle** : réduire les risques de sanctions liées au RGPD et protéger la réputation technique de l’infrastructure d’envoi.
-2. **Délivrabilité** : la réduction des signalements de spam et l’allègement des messages favorisent l’arrivée des contenus dans la boîte de réception.
-3. **Capital confiance et E-E-A-T** : une relation transparente et respectueuse peut renforcer la fidélité des usagers et la crédibilité de l’organisation face aux moteurs de réponse fondés sur l’IA.
+Authentifier le domaine d’envoi améliore la délivrabilité des messages légitimes et réduit le risque qu’ils soient classés comme spam. Ce bénéfice relève de la règle 217, pas des neuf règles ; il ne garantit pas l’arrivée en boîte principale.
 
 **Construire des services plus solides, plus responsables et plus performants**
 

@@ -31,3 +31,10 @@ PDG-BINARY-ASSET-JUSTIFICATION: les 18 JPEG sont les visuels du support
 sélectionné. Le ZIP les duplique pour la consultation hors ligne et inclut
 les transcriptions ainsi que le discours oral. Aucun prompt ni reçu de
 génération n’est publié.
+
+Le 1er janvier 2027, sur décision d’Alex, les notes orales des slides 1, 14, 15
+et 17 ont été corrigées en place. La fréquence est annoncée avant l’abonnement
+(règle 179). Les promesses absentes des sources Opquast sont retirées :
+indépendance face aux algorithmes, GEO, réduction des sanctions RGPD et E-E-A-T.
+La délivrabilité est rattachée à la seule règle 217. La consigne adressée à
+l’animateur est supprimée. Visuels et transcriptions inchangés.
