@@ -1177,7 +1177,7 @@ def render_precision(slide: dict) -> str:
         for source in sources
     )
     return (
-        '<p class="fr-callout"><strong>Précision du 8 septembre 2026.</strong> '
+        '<p class="fr-callout"><strong>Précision.</strong> '
         f"{esc(precision['texte'])} "
         f"{links}.</p>"
     )
@@ -1310,6 +1310,14 @@ def markdown_transcription(blocks: list[dict], level: int = 3) -> list[str]:
     return parts
 
 
+def image_size(relative_path: str) -> str:
+    """Dimensions réelles lues dans l’en-tête du PNG."""
+    header = (ROOT / relative_path).read_bytes()[16:24]
+    width = int.from_bytes(header[:4], "big")
+    height = int.from_bytes(header[4:], "big")
+    return f'width="{width}" height="{height}"'
+
+
 def render_slide(slide: dict, total: int) -> str:
     number = slide["numero"]
     sid = slide_id(slide)
@@ -1319,7 +1327,7 @@ def render_slide(slide: dict, total: int) -> str:
     return f"""      <section class="miweb-slide-section" id="{sid}" data-slide-section aria-labelledby="{sid}-title">
         <h3 class="miweb-slide-title" id="{sid}-title" data-slide-title tabindex="-1">Slide {number} - {esc(slide["titre"])}</h3>
         <figure class="miweb-slide-frame" role="figure" aria-label="{esc(caption)}">
-          <img src="{esc(slide["image"])}" alt="{esc(slide["alt"])}" width="1672" height="941" loading="{"eager" if number == 1 else "lazy"}" decoding="async">
+          <img src="{esc(slide["image"])}" alt="{esc(slide["alt"])}" {image_size(slide["image"])} loading="{"eager" if number == 1 else "lazy"}" decoding="async">
           <figcaption class="miweb-slide-caption">{esc(caption)}</figcaption>
         </figure>
 {render_precision(slide)}
@@ -1452,7 +1460,7 @@ def render_markdown(slides: list[dict]) -> str:
         if precision := slide.get("precision"):
             parts.extend(
                 [
-                    "### Précision du 8 septembre 2026",
+                    "### Précision",
                     "",
                     precision["texte"],
                     "",
@@ -1484,7 +1492,7 @@ def describe_source_file(path: Path) -> str:
 def render_source_entries() -> str:
     if not SOURCE_DIR.is_dir():
         return "- Aucun fichier source local n’est présent."
-    source_files = sorted(path for path in SOURCE_DIR.iterdir() if path.is_file())
+    source_files = sorted(path for path in SOURCE_DIR.iterdir() if path.is_file() and not path.name.startswith("."))
     if not source_files:
         return "- Aucun fichier source local n’est présent."
     return "\n".join(

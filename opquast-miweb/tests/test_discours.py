@@ -31,9 +31,9 @@ class DiscoursTest(unittest.TestCase):
             first_line = first_line.removeprefix("- ")
             self.assertIn(first_line, alternatives)
 
-    def test_price_update_keeps_visible_source_text(self):
+    def test_price_matches_in_visual_notes_and_exports(self):
         slide = self.slides[-1]
-        self.assertIn("Prix public : 450 euros HT", slide["textes_visibles"])
+        self.assertIn("Prix public : 485 euros HT", slide["textes_visibles"])
         self.assertIn("485 euros hors taxes", slide["notes_orateur"])
         self.assertNotIn("450 euros hors taxes", slide["notes_orateur"])
         for output in (
@@ -42,6 +42,7 @@ class DiscoursTest(unittest.TestCase):
             self.build.render_markdown(self.slides),
         ):
             self.assertIn("485 € HT", output)
+            self.assertNotIn("450 euros", output)
             self.assertIn("https://www.opquast.com/certification/", output)
 
     def test_quote_and_code_markers_are_rendered_without_injecting_html(self):
@@ -93,18 +94,15 @@ class DiscoursTest(unittest.TestCase):
                         "\n\nAutres formules mnémotechniques :\n\n", 1
                     )
                     self.assertEqual(10, len(formulas.splitlines()))
-                if slide["numero"] == 44:
-                    notes = notes.replace(
-                        "485 euros hors taxes (tarif vérifié le 8 septembre 2026)",
-                        "450 euros hors taxes",
-                    )
                 self.assertEqual(
                     hashlib.sha256(notes.encode()).hexdigest(),
-                    source["original_notes_sha256"],
+                    source.get(
+                        "published_notes_sha256", source["original_notes_sha256"]
+                    ),
                 )
 
     def test_editorial_precisions_remain_visible_with_accordions_closed(self):
-        for number in (39, 42, 44):
+        for number in (39, 40, 41, 42, 44):
             slide = self.slides[number - 1]
             rendered = self.build.render_slide(slide, len(self.slides))
             self.assertEqual(1, rendered.count('class="fr-callout"'))
@@ -126,6 +124,18 @@ class DiscoursTest(unittest.TestCase):
         invalid["precision"]["source_complementaire"]["url"] = "javascript:alert(1)"
         with self.assertRaises(ValueError):
             self.build.validate_slide_contract(invalid, 42)
+
+    def test_declared_image_size_matches_each_file(self):
+        root = Path(__file__).resolve().parents[1]
+        for slide in self.slides:
+            with self.subTest(slide=slide["numero"]):
+                header = (root / slide["image"]).read_bytes()[16:24]
+                width = int.from_bytes(header[:4], "big")
+                height = int.from_bytes(header[4:], "big")
+                self.assertIn(
+                    f'width="{width}" height="{height}"',
+                    self.build.render_slide(slide, len(self.slides)),
+                )
 
     def test_notes_are_required_and_escaped(self):
         slide = copy.deepcopy(self.slides[0])

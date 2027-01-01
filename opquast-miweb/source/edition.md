@@ -6,6 +6,18 @@ La version web reprend les 44 slides du PowerPoint `opquast-presentation-miweb-2
 
 Les textes visibles ont été relus sur les 44 images. Ils conservent les chiffres et les formulations du visuel, avec normalisation des sauts de ligne et de la typographie des apostrophes. Les descriptions expliquent les relations représentées. Les discours sont distincts de ces transcriptions.
 
+## Mise à jour du 1er janvier 2027
+
+Les slides 40, 41, 42 et 44 ont été retouchées localement, sans nouvelle génération, et publiées en place avec l’autorisation d’Alex. Les sections datées du 8 septembre 2026 décrivent l’état antérieur de ces quatre slides.
+
+- Slides 40 et 44 : 14 heures, durée indicative, au lieu de 12 à 14 heures. Source : [page Certification](https://www.opquast.com/certification/).
+- Slide 40 : les 15 quiz sont confirmés par le programme de la même page, hors test récapitulatif et examen blanc.
+- Slide 41 : au moins 80 % de la formation au lieu de plus de 80 %. Source : [conditions de passage de l’examen](https://www.opquast.com/conditions-de-passage-de-lexamen/). Les 50 % par quiz viennent de l’[article sur la nouvelle version](https://www.opquast.com/certification-opquast-nouvelle-version/). Les 500 points à un examen blanc viennent de la transcription de la vidéo de présentation de la formation et n’ont pas été retrouvés sur le site public.
+- Slide 42 : 120 ou 125 questions. La [FAQ](https://www.opquast.com/a-propos/faq/) annonce 120 ; la [page écoles](https://www.opquast.com/metiers/ecoles-et-centres-de-formation/) et l’[article sur l’accessibilité des examens](https://www.opquast.com/accessibilite-de-nos-formations-et-examens-en-ligne/) annoncent 125. La divergence n’est pas tranchée.
+- Slide 44 : 485 euros HT au lieu de 450. Source : page Certification.
+
+Les empreintes des images et des notes modifiées sont dans `provenance.json`, avec celles d’origine. Le générateur déclare maintenant les dimensions réelles de chaque image (1671 pixels de large pour les slides 15, 23 et 25) et ignore les fichiers cachés de `source/`.
+
 ## Structuration des transcriptions
 
 À la demande de l’utilisateur, les 44 transcriptions sont organisées par idées, avec des sous-titres et, si nécessaire, un second niveau de titres. Les correspondances simples réunissent le libellé et sa valeur sur une même ligne : « Liens : 17 », « V : Visibilité ». Seule la comparaison à trois colonnes de la slide 26 conserve un tableau. Les étapes restent dans leur ordre. Les mots qui forment une même idée sont réunis en phrases, notamment pour les responsabilités, les modalités de formation et les consignes d’examen.

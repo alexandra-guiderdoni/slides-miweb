@@ -1365,9 +1365,9 @@ Vérification : parcourir tous les éléments interactifs à la touche de tabula
 
 ## Slide 39 - La certification, ce qu’elle est
 
-### Précision du 8 septembre 2026
+### Précision
 
-Le discours conservé reprend l’ancien intitulé « Maîtrise de la qualité en projet web ». L’intitulé présenté aujourd’hui par Opquast est « Mobiliser un Référentiel Qualité Numérique ».
+Le discours conservé reprend l’ancien intitulé « Maîtrise de la qualité en projet web ». Au 1er janvier 2027, l’intitulé présenté par Opquast est « Mobiliser un Référentiel Qualité Numérique ».
 
 [Intitulé actuel sur le site officiel Opquast](https://www.opquast.com/certification/).
 
@@ -1403,7 +1403,13 @@ Opquast revendique plus de 20 000 personnes certifiées et plus de 250 partenair
 
 Le point « elle certifie des personnes » évite un malentendu fréquent : on ne peut pas afficher un site certifié Opquast.
 
-## Slide 40 - La formation, 12 à 14 heures en ligne
+## Slide 40 - La formation, 14 heures en ligne
+
+### Précision
+
+La durée de 14 heures est indicative. Elle a été vérifiée le 1er janvier 2027, comme le nombre de quiz : 15 dans le programme, hors test récapitulatif et examen blanc.
+
+[Durée et programme sur le site officiel Opquast](https://www.opquast.com/certification/).
 
 ### Lecture du visuel
 
@@ -1411,7 +1417,7 @@ Une ligne relie une horloge, un ordinateur, une personne et un trophée. Un écr
 
 ### Durée de formation annoncée
 
-12-14 heures
+14 heures
 
 ### Modalités de suivi
 
@@ -1427,7 +1433,7 @@ Chacun avance quand il peut.
 
 ### Discours oral
 
-Le parcours se fait sur la plateforme officielle, à son rythme, et représente entre 12 et 14 heures de travail.
+Le parcours se fait sur la plateforme officielle, à son rythme, et représente 14 heures de travail, à titre indicatif.
 
 Il combine des contenus, quinze quiz auto-correctifs et des examens blancs, qui servent à la fois d'entraînement et de conditions d'accès à l'examen.
 
@@ -1435,13 +1441,21 @@ Insister sur le format asynchrone : chacun avance quand il peut, seule façon r�
 
 ## Slide 41 - Les trois conditions pour accéder à l’examen
 
+### Précision
+
+Le seuil de 80 % et les 50 % par quiz figurent dans deux articles d’Opquast, relus le 1er janvier 2027. Le seuil de 500 points à un examen blanc vient de la vidéo de présentation de la formation ; il n’a pas été retrouvé sur le site public. Pour les conditions exactes, consultez la plateforme de formation.
+
+[Conditions de passage de l’examen : au minimum 80 % de la formation](https://www.opquast.com/conditions-de-passage-de-lexamen/).
+
+[Nouvelle version de la certification : au moins 50 % aux quiz](https://www.opquast.com/certification-opquast-nouvelle-version/).
+
 ### Lecture du visuel
 
 Trois disques reliés conduisent à un cadenas ouvert. Chaque disque porte un seuil à atteindre avant l’accès à l’examen.
 
 ### Les trois seuils affichés
 
-- Formation : >80 %
+- Formation : ≥80 %
 - Quiz : ≥50 %
 - Examen blanc : ≥500
 
@@ -1457,7 +1471,7 @@ On ne passe pas l’examen sans avoir travaillé le parcours.
 
 L'examen ne s'ouvre pas tant que ces trois seuils ne sont pas atteints :
 
-- avoir réalisé plus de 80 % de la formation ;
+- avoir réalisé au moins 80 % de la formation ;
 - avoir obtenu au moins 50 % à chacun des quinze quiz ;
 - avoir obtenu au moins 500 points à l'un des examens blancs.
 
@@ -1465,9 +1479,9 @@ Personne ne passe l'examen sans avoir travaillé le parcours. Conséquence prati
 
 ## Slide 42 - Le jour de l’examen
 
-### Précision du 8 septembre 2026
+### Précision
 
-Le visuel et les notes conservent les indications du support d’origine. Au 8 septembre 2026, la FAQ Opquast annonce 120 questions, tandis que la page destinée aux écoles en annonce 125. La durée indiquée dans les deux sources est de 1 h 30. Pour le nombre exact de questions et les conditions matérielles, consultez les consignes de votre session.
+Au 1er janvier 2027, la FAQ Opquast annonce 120 questions, tandis que la page destinée aux écoles en annonce 125. La durée indiquée dans les deux sources est de 1 h 30. Pour le nombre exact de questions et les conditions matérielles, consultez les consignes de votre session.
 
 [FAQ officielle Opquast : 120 questions](https://www.opquast.com/a-propos/faq/).
 
@@ -1475,7 +1489,7 @@ Le visuel et les notes conservent les indications du support d’origine. Au 8 s
 
 ### Lecture du visuel
 
-Un bureau présente l’ordinateur, la webcam et le minuteur de l’examen. Un encart rouge signale une incertitude sur le nombre de questions.
+Un bureau présente l’ordinateur, la webcam et le minuteur de l’examen. Un encart rouge annonce 120 ou 125 questions et un bandeau invite à vérifier ce nombre avant l’examen.
 
 ### Durée annoncée
 
@@ -1493,9 +1507,9 @@ Répondre à tout.
 
 L’écran porte le titre « Questionnaire » et un bouton « Suivant ».
 
-### Avertissement présent sur le visuel
+### Nombre de questions
 
-120 ou 125 ? - À confirmer
+120 ou 125 questions. Vérifier le nombre de questions avant l’examen.
 
 ### Message à retenir
 
@@ -1504,7 +1518,7 @@ Préparer ses conditions matérielles et suivre les consignes communiquées pour
 ### Discours oral
 
 - Durée : 1 h 30.
-- Format : 120 questions à choix multiples, en ligne, depuis son propre poste.
+- Format : 120 ou 125 questions selon les pages officielles, à choix unique ou multiple, en ligne, depuis son propre poste.
 - Pas de points négatifs : il faut répondre à tout, y compris au jugé.
 - Surveillance à distance par la plateforme Smowl, webcam obligatoire.
 - Navigateur Chrome ou Firefox, pas Safari.
@@ -1543,23 +1557,23 @@ Désamorcer l'angoisse de l'examen : 600 sur 1000 est un seuil de maîtrise, pas
 
 ## Slide 44 - Ce que cela représente
 
-### Précision du 8 septembre 2026
+### Précision
 
-Le tarif public vérifié le 8 septembre 2026 est de 485 € HT. Le visuel d’origine est conservé et affiche encore 450 euros HT.
+Le tarif public vérifié le 1er janvier 2027 est de 485 € HT.
 
 [Tarif et modalités sur le site officiel Opquast](https://www.opquast.com/certification/).
 
 ### Lecture du visuel
 
-Le visuel rapproche le prix public, les durées de formation et d’examen, puis la prise en charge. Le prix historique visible est distingué du tarif corrigé dans la précision ci-dessus.
+Le visuel rapproche le prix public, les durées de formation et d’examen, puis la prise en charge.
 
 ### Prix public affiché sur le visuel
 
-450 euros HT
+485 euros HT
 
 ### Investissement en temps
 
-- Formation : 12-14 heures
+- Formation : 14 heures
 - Examen : 1 h 30
 
 ### Prise en charge
@@ -1568,10 +1582,10 @@ Adapter au cadre de prise en charge.
 
 ### Message à retenir
 
-Prévoir le temps de formation et d’examen, avec un tarif public de 485 € HT vérifié le 8 septembre 2026.
+Prévoir le temps de formation et d’examen, avec un tarif public de 485 € HT vérifié le 1er janvier 2027.
 
 ### Discours oral
 
-Prix public de la certification : 485 euros hors taxes (tarif vérifié le 8 septembre 2026).
+Prix public de la certification : 485 euros hors taxes (tarif vérifié le 1er janvier 2027).
 
-Investissement en temps : 12 à 14 heures de formation, puis 1 h 30 d'examen.
+Investissement en temps : 14 heures de formation, à titre indicatif, puis 1 h 30 d'examen.

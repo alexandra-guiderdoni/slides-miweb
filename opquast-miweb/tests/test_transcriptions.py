@@ -64,7 +64,7 @@ class TranscriptionsTest(unittest.TestCase):
         self.assertIn("### UX - Parcours\n\n#### Avant", markdown)
         self.assertIn("- V : Va", markdown)
         self.assertIn("### T - Technique", markdown)
-        self.assertIn("450 euros HT", markdown)
+        self.assertIn("485 euros HT", markdown)
         self.assertIn("485 € HT", markdown)
         with zipfile.ZipFile(root / "assets/downloads/opquast-miweb-slides.zip") as archive:
             self.assertEqual(markdown, archive.read("alternatives.md").decode())

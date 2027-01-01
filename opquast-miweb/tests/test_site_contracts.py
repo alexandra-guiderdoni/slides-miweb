@@ -157,7 +157,7 @@ class SiteContractsTest(unittest.TestCase):
         ]
         self.assertEqual(len(self.slides), len(slide_images))
         self.assertEqual(
-            {("1672", "941")},
+            {("1671", "941"), ("1672", "941")},
             {(image.get("width"), image.get("height")) for image in slide_images},
         )
         for image in slide_images:

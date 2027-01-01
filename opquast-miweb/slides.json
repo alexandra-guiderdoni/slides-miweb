@@ -1534,20 +1534,20 @@
       }
     ],
     "precision": {
-      "texte": "Le discours conservé reprend l’ancien intitulé « Maîtrise de la qualité en projet web ». L’intitulé présenté aujourd’hui par Opquast est « Mobiliser un Référentiel Qualité Numérique ».",
+      "texte": "Le discours conservé reprend l’ancien intitulé « Maîtrise de la qualité en projet web ». Au 1er janvier 2027, l’intitulé présenté par Opquast est « Mobiliser un Référentiel Qualité Numérique ».",
       "url": "https://www.opquast.com/certification/",
       "label": "Intitulé actuel sur le site officiel Opquast"
     }
   },
   {
     "numero": 40,
-    "titre": "La formation, 12 à 14 heures en ligne",
+    "titre": "La formation, 14 heures en ligne",
     "image": "assets/slides/slide-40.png",
     "alt": "La formation présentée se suit en ligne à son rythme.",
     "description": "Une ligne relie une horloge, un ordinateur, une personne et un trophée. Un écran illustre une question à choix multiples.",
     "textes_visibles": [
-      "La formation, 12 à 14 heures en ligne",
-      "12-14 heures",
+      "La formation, 14 heures en ligne",
+      "14 heures",
       "En ligne",
       "À son rythme",
       "15 quiz",
@@ -1556,12 +1556,12 @@
       "Opquast - présentation Miweb"
     ],
     "message": "Chacun avance quand il peut.",
-    "notes_orateur": "Le parcours se fait sur la plateforme officielle, à son rythme, et représente entre 12 et 14 heures de travail.\n\nIl combine des contenus, quinze quiz auto-correctifs et des examens blancs, qui servent à la fois d'entraînement et de conditions d'accès à l'examen.\n\nInsister sur le format asynchrone : chacun avance quand il peut, seule façon réaliste de dégager 14 heures.",
+    "notes_orateur": "Le parcours se fait sur la plateforme officielle, à son rythme, et représente 14 heures de travail, à titre indicatif.\n\nIl combine des contenus, quinze quiz auto-correctifs et des examens blancs, qui servent à la fois d'entraînement et de conditions d'accès à l'examen.\n\nInsister sur le format asynchrone : chacun avance quand il peut, seule façon réaliste de dégager 14 heures.",
     "transcription": [
       {
         "titre": "Durée de formation annoncée",
         "paragraphes": [
-          "12-14 heures"
+          "14 heures"
         ]
       },
       {
@@ -1576,7 +1576,12 @@
           "15 quiz et des examens blancs."
         ]
       }
-    ]
+    ],
+    "precision": {
+      "texte": "La durée de 14 heures est indicative. Elle a été vérifiée le 1er janvier 2027, comme le nombre de quiz : 15 dans le programme, hors test récapitulatif et examen blanc.",
+      "url": "https://www.opquast.com/certification/",
+      "label": "Durée et programme sur le site officiel Opquast"
+    }
   },
   {
     "numero": 41,
@@ -1586,7 +1591,7 @@
     "description": "Trois disques reliés conduisent à un cadenas ouvert. Chaque disque porte un seuil à atteindre avant l’accès à l’examen.",
     "textes_visibles": [
       "Les trois conditions pour accéder à l’examen",
-      "Formation : >80 %",
+      "Formation : ≥80 %",
       "Quiz : ≥50 %",
       "Examen blanc : ≥500",
       "Accès examen",
@@ -1594,12 +1599,12 @@
       "Opquast - présentation Miweb"
     ],
     "message": "On ne passe pas l’examen sans avoir travaillé le parcours.",
-    "notes_orateur": "L'examen ne s'ouvre pas tant que ces trois seuils ne sont pas atteints :\n\n- avoir réalisé plus de 80 % de la formation ;\n- avoir obtenu au moins 50 % à chacun des quinze quiz ;\n- avoir obtenu au moins 500 points à l'un des examens blancs.\n\nPersonne ne passe l'examen sans avoir travaillé le parcours. Conséquence pratique : planifier les 14 heures, pas les improviser la veille.",
+    "notes_orateur": "L'examen ne s'ouvre pas tant que ces trois seuils ne sont pas atteints :\n\n- avoir réalisé au moins 80 % de la formation ;\n- avoir obtenu au moins 50 % à chacun des quinze quiz ;\n- avoir obtenu au moins 500 points à l'un des examens blancs.\n\nPersonne ne passe l'examen sans avoir travaillé le parcours. Conséquence pratique : planifier les 14 heures, pas les improviser la veille.",
     "transcription": [
       {
         "titre": "Les trois seuils affichés",
         "liste": [
-          "Formation : >80 %",
+          "Formation : ≥80 %",
           "Quiz : ≥50 %",
           "Examen blanc : ≥500"
         ]
@@ -1610,14 +1615,23 @@
           "Accès examen"
         ]
       }
-    ]
+    ],
+    "precision": {
+      "texte": "Le seuil de 80 % et les 50 % par quiz figurent dans deux articles d’Opquast, relus le 1er janvier 2027. Le seuil de 500 points à un examen blanc vient de la vidéo de présentation de la formation ; il n’a pas été retrouvé sur le site public. Pour les conditions exactes, consultez la plateforme de formation.",
+      "url": "https://www.opquast.com/conditions-de-passage-de-lexamen/",
+      "label": "Conditions de passage de l’examen : au minimum 80 % de la formation",
+      "source_complementaire": {
+        "url": "https://www.opquast.com/certification-opquast-nouvelle-version/",
+        "label": "Nouvelle version de la certification : au moins 50 % aux quiz"
+      }
+    }
   },
   {
     "numero": 42,
     "titre": "Le jour de l’examen",
     "image": "assets/slides/slide-42.png",
     "alt": "Le support présente les conditions matérielles de l’examen.",
-    "description": "Un bureau présente l’ordinateur, la webcam et le minuteur de l’examen. Un encart rouge signale une incertitude sur le nombre de questions.",
+    "description": "Un bureau présente l’ordinateur, la webcam et le minuteur de l’examen. Un encart rouge annonce 120 ou 125 questions et un bandeau invite à vérifier ce nombre avant l’examen.",
     "textes_visibles": [
       "Le jour de l’examen",
       "Questionnaire",
@@ -1628,13 +1642,12 @@
       "Webcam",
       "Chrome ou Firefox",
       "Répondre à tout",
-      "120 ou 125 ?",
-      "À confirmer",
-      "Vérifier le nombre de questions avant diffusion.",
+      "120 ou 125 questions",
+      "Vérifier le nombre de questions avant l’examen.",
       "Opquast - présentation Miweb"
     ],
     "message": "Préparer ses conditions matérielles et suivre les consignes communiquées pour sa session d’examen.",
-    "notes_orateur": "- Durée : 1 h 30.\n- Format : 120 questions à choix multiples, en ligne, depuis son propre poste.\n- Pas de points négatifs : il faut répondre à tout, y compris au jugé.\n- Surveillance à distance par la plateforme Smowl, webcam obligatoire.\n- Navigateur Chrome ou Firefox, pas Safari.\n- Pièce d'identité à portée de main.\n- Les réponses s'enregistrent au fil de l'eau : une coupure ne fait pas perdre la session.\n\nConseil pratique : réserver 1 h 30 au calme, porte fermée, téléphone silencieux.",
+    "notes_orateur": "- Durée : 1 h 30.\n- Format : 120 ou 125 questions selon les pages officielles, à choix unique ou multiple, en ligne, depuis son propre poste.\n- Pas de points négatifs : il faut répondre à tout, y compris au jugé.\n- Surveillance à distance par la plateforme Smowl, webcam obligatoire.\n- Navigateur Chrome ou Firefox, pas Safari.\n- Pièce d'identité à portée de main.\n- Les réponses s'enregistrent au fil de l'eau : une coupure ne fait pas perdre la session.\n\nConseil pratique : réserver 1 h 30 au calme, porte fermée, téléphone silencieux.",
     "transcription": [
       {
         "titre": "Durée annoncée",
@@ -1661,14 +1674,14 @@
         ]
       },
       {
-        "titre": "Avertissement présent sur le visuel",
+        "titre": "Nombre de questions",
         "paragraphes": [
-          "120 ou 125 ? - À confirmer"
+          "120 ou 125 questions. Vérifier le nombre de questions avant l’examen."
         ]
       }
     ],
     "precision": {
-      "texte": "Le visuel et les notes conservent les indications du support d’origine. Au 8 septembre 2026, la FAQ Opquast annonce 120 questions, tandis que la page destinée aux écoles en annonce 125. La durée indiquée dans les deux sources est de 1 h 30. Pour le nombre exact de questions et les conditions matérielles, consultez les consignes de votre session.",
+      "texte": "Au 1er janvier 2027, la FAQ Opquast annonce 120 questions, tandis que la page destinée aux écoles en annonce 125. La durée indiquée dans les deux sources est de 1 h 30. Pour le nombre exact de questions et les conditions matérielles, consultez les consignes de votre session.",
       "url": "https://www.opquast.com/a-propos/faq/",
       "label": "FAQ officielle Opquast : 120 questions",
       "source_complementaire": {
@@ -1714,20 +1727,20 @@
     "titre": "Ce que cela représente",
     "image": "assets/slides/slide-44.png",
     "alt": "Le support chiffre le temps et le coût de la formation.",
-    "description": "Le visuel rapproche le prix public, les durées de formation et d’examen, puis la prise en charge. Le prix historique visible est distingué du tarif corrigé dans la précision ci-dessus.",
+    "description": "Le visuel rapproche le prix public, les durées de formation et d’examen, puis la prise en charge.",
     "textes_visibles": [
       "Ce que cela représente",
-      "Prix public : 450 euros HT",
-      "12-14 heures",
+      "Prix public : 485 euros HT",
+      "14 heures",
       "1 h 30",
       "Prise en charge",
       "Adapter au cadre de prise en charge.",
       "Opquast - présentation Miweb"
     ],
-    "message": "Prévoir le temps de formation et d’examen, avec un tarif public de 485 € HT vérifié le 8 septembre 2026.",
-    "notes_orateur": "Prix public de la certification : 485 euros hors taxes (tarif vérifié le 8 septembre 2026).\n\nInvestissement en temps : 12 à 14 heures de formation, puis 1 h 30 d'examen.",
+    "message": "Prévoir le temps de formation et d’examen, avec un tarif public de 485 € HT vérifié le 1er janvier 2027.",
+    "notes_orateur": "Prix public de la certification : 485 euros hors taxes (tarif vérifié le 1er janvier 2027).\n\nInvestissement en temps : 14 heures de formation, à titre indicatif, puis 1 h 30 d'examen.",
     "precision": {
-      "texte": "Le tarif public vérifié le 8 septembre 2026 est de 485 € HT. Le visuel d’origine est conservé et affiche encore 450 euros HT.",
+      "texte": "Le tarif public vérifié le 1er janvier 2027 est de 485 € HT.",
       "url": "https://www.opquast.com/certification/",
       "label": "Tarif et modalités sur le site officiel Opquast"
     },
@@ -1735,13 +1748,13 @@
       {
         "titre": "Prix public affiché sur le visuel",
         "paragraphes": [
-          "450 euros HT"
+          "485 euros HT"
         ]
       },
       {
         "titre": "Investissement en temps",
         "liste": [
-          "Formation : 12-14 heures",
+          "Formation : 14 heures",
           "Examen : 1 h 30"
         ]
       },
