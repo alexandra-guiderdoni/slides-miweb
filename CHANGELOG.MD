@@ -2,6 +2,7 @@
 
 ## 2027-01-01
 
+- Validateur HTML `vnu-jar` mis à jour de 26.6.24 à 26.12.22 : cette version corrige la faille CVE-2026-161211, qui touche le validateur lancé comme service web. Ce dépôt l’utilise en ligne de commande, mode non touché. Contrôles identiques avant et après sur les 40 jeux et les 121 pages.
 - « Navigation 360 » (`navigation-opquast-v5-360`), corrigée en place : conséquences absentes des règles 153, 155, 169 et 170 retirées des slides 3, 4 et 9 (image comprise), titres de notes trop vagues remplacés sur dix slides. La slide 25 garde le risque d’abandon, cité par les règles 89 à 91. Publication autorisée par Alex (#9).
 - « Nouveautés d’Opquast V5 », notes des slides 6 et 7 corrigées en place : la garantie des règles 96 et 97 se limite à leur contrôle officiel, et les conseils de la fiche sont présentés à part comme des conseils. Images inchangées. Publication autorisée par Alex (#7).
 - « Opquast - la qualité web qui se vérifie » (`opquast-miweb`), slides 40, 41, 42 et 44 retouchées en place d’après le site officiel d’Opquast : 14 heures de formation au lieu de 12 à 14, au moins 80 % au lieu de plus de 80 %, 120 ou 125 questions sans mention de brouillon, 485 euros HT au lieu de 450. Textes, notes et précisions sourcées ajustés ; dimensions réelles des images déclarées et fichiers cachés exclus de l’inventaire des sources. Publication autorisée par Alex (#3).
