@@ -218,6 +218,21 @@ sous-titre n'a été ajouté là où le texte ne l'appelait pas.
 La hiérarchie rendue va du titre de slide au sous-titre de discours sans saut de niveau,
 contrôle fait sur les 210 titres de la présentation et les 225 de la page d'alternatives.
 
+### Contrôle et conseils des règles 96 et 97
+
+Le 1er janvier 2027, les discours des slides 6 et 7 ont été corrigés en place, avec
+l’autorisation d’Alex. La section de garantie y reprend uniquement le champ `control` de
+la fiche officielle, relu le même jour dans l’API Opquast. Les conseils sont regroupés
+sous un titre « Conseils complémentaires » ou « Conseil complémentaire » :
+
+- règle 96 : limiter les tentatives, invalider les anciens codes et tracer les actions
+  viennent de la vulgarisation ; proposer deux moyens d’authentification vient de la
+  solution, qui le présente comme allant au-delà de la règle ;
+- règle 97 : réserver `autocomplete="off"` aux champs sensibles vient de la vulgarisation.
+
+Aucun conseil n’a été retiré et les images n’ont pas été modifiées. Cette organisation
+remplace, pour ces deux slides, les sous-titres décrits plus haut.
+
 ### Sections de mise en œuvre
 
 Les neuf slides qui portent une règle, soit les slides 3 à 10 et la slide 12, ferment leur

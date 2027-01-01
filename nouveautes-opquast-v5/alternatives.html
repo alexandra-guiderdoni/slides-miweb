@@ -393,13 +393,15 @@
 <h4>Relier la règle à son impact</h4>
 <p>L’utilisateur se retrouve devant un formulaire qu’il ne peut plus valider, sans moyen de reprendre. Le parcours ne ralentit pas, il s’arrête : frustration, perte de confiance, et souvent abandon du service, alors que la personne était légitime et à deux doigts d’être connectée.</p>
 <h4>Ce que garantit la règle</h4>
-<p>La possibilité de relancer la procédure. Elle ne demande pas d’affaiblir la sécurité : la relance s’accompagne normalement d’un nombre d’essais limité et de l’invalidation des codes précédents.</p>
+<p>La possibilité de relancer la procédure. Le contrôle porte sur un seul point : depuis le formulaire de connexion, on peut relancer l’envoi du code de double authentification.</p>
 <h4>Mise en œuvre</h4>
 <h5>Le mécanisme attendu</h5>
 <p>Prévoir un mécanisme de régénération et de renvoi du code, activable par un bouton ou un<br>lien explicite du type « Renvoyer le code », par SMS, par courriel ou via une application<br>d’authentification.</p>
-<h5>Les précautions de sécurité</h5>
-<p>Concevoir cette relance avec précaution : limiter le nombre de tentatives, invalider les<br>codes précédents et tracer les actions, faute de quoi le mécanisme devient lui-même une<br>faiblesse.</p>
-<h5>Au-delà de la règle</h5>
+<h4>Conseils complémentaires</h4>
+<p>Ces conseils viennent de la fiche Opquast. Ils sont utiles, mais le contrôle de la règle 96<br>ne les vérifie pas.</p>
+<h5>Sécuriser la relance</h5>
+<p>Limiter le nombre de tentatives, invalider les codes précédents et tracer les actions, pour<br>prévenir les abus.</p>
+<h5>Proposer deux moyens d’authentification</h5>
 <p>Opquast recommande de proposer au moins deux moyens<br>d’authentification différents, pour renforcer la résilience du dispositif et<br>l’accessibilité pour l’ensemble des utilisateurs.</p>
 <h4>Mémo oral</h4>
 <p>Reprendre sans contourner.</p>
@@ -422,12 +424,13 @@
 <h4>Relier la règle à son impact</h4>
 <p>Sans ce signal, le navigateur ne sait pas ce qu’on attend dans le champ et ne propose rien. La saisie devient plus longue et plus fautive pour tout le monde, et l’effort est nettement plus lourd pour les personnes qui utilisent une aide technique ou saisissent difficilement. Dans un tunnel d’achat, cette friction se paie en abandons.</p>
 <h4>Ce que garantit la règle</h4>
-<p>Un champ dont la nature est déclarée dans le code, avec la valeur normalisée qui convient, par exemple <code>autocomplete=&quot;email&quot;</code> pour une adresse. Elle n’impose pas l’autocomplétion partout : sur les champs sensibles, mot de passe ou code à usage unique, la désactiver reste justifié.</p>
+<p>Un champ dont la nature est déclarée dans le code. Le contrôle vérifie, pour chaque champ concerné, la présence de l’attribut <code>autocomplete</code> avec la valeur normalisée qui correspond à son contenu, par exemple <code>autocomplete=&quot;email&quot;</code> pour une adresse de courriel.</p>
 <h4>Mise en œuvre</h4>
 <h5>Les valeurs normalisées</h5>
 <p>Renseigner l’attribut <code>autocomplete</code> du champ avec la valeur normalisée qui correspond à<br>son contenu. Les exemples donnés par la règle :</p>
 <ul><li><code>username</code> pour un identifiant de connexion ;</li><li><code>email</code> pour une adresse de courriel ;</li><li><code>tel</code> pour un numéro de téléphone ;</li><li><code>country-name</code> pour un nom de pays ;</li><li><code>cc-name</code> et <code>cc-number</code> pour le nom et le numéro d’une carte bancaire.</li></ul>
-<h5>Quand désactiver l’autocomplétion</h5>
+<h4>Conseil complémentaire : les champs sensibles</h4>
+<p>Ce conseil vient de la fiche Opquast. Le contrôle de la règle 97 ne le vérifie pas.</p>
 <p>Réserver <code>autocomplete=&quot;off&quot;</code> aux champs réellement sensibles, mot de passe ou code à usage<br>unique. L’utiliser partout prive l’utilisateur d’un confort attendu sans rien sécuriser.</p>
 <h4>Mémo oral</h4>
 <p>Donner le bon signal au navigateur.</p>

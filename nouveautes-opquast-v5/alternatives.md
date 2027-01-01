@@ -264,7 +264,7 @@ L’utilisateur se retrouve devant un formulaire qu’il ne peut plus valider, s
 
 #### Ce que garantit la règle
 
-La possibilité de relancer la procédure. Elle ne demande pas d’affaiblir la sécurité : la relance s’accompagne normalement d’un nombre d’essais limité et de l’invalidation des codes précédents.
+La possibilité de relancer la procédure. Le contrôle porte sur un seul point : depuis le formulaire de connexion, on peut relancer l’envoi du code de double authentification.
 
 #### Mise en œuvre
 
@@ -274,13 +274,17 @@ Prévoir un mécanisme de régénération et de renvoi du code, activable par un
 lien explicite du type « Renvoyer le code », par SMS, par courriel ou via une application
 d’authentification.
 
-##### Les précautions de sécurité
+#### Conseils complémentaires
 
-Concevoir cette relance avec précaution : limiter le nombre de tentatives, invalider les
-codes précédents et tracer les actions, faute de quoi le mécanisme devient lui-même une
-faiblesse.
+Ces conseils viennent de la fiche Opquast. Ils sont utiles, mais le contrôle de la règle 96
+ne les vérifie pas.
 
-##### Au-delà de la règle
+##### Sécuriser la relance
+
+Limiter le nombre de tentatives, invalider les codes précédents et tracer les actions, pour
+prévenir les abus.
+
+##### Proposer deux moyens d’authentification
 
 Opquast recommande de proposer au moins deux moyens
 d’authentification différents, pour renforcer la résilience du dispositif et
@@ -324,7 +328,7 @@ Sans ce signal, le navigateur ne sait pas ce qu’on attend dans le champ et ne 
 
 #### Ce que garantit la règle
 
-Un champ dont la nature est déclarée dans le code, avec la valeur normalisée qui convient, par exemple `autocomplete="email"` pour une adresse. Elle n’impose pas l’autocomplétion partout : sur les champs sensibles, mot de passe ou code à usage unique, la désactiver reste justifié.
+Un champ dont la nature est déclarée dans le code. Le contrôle vérifie, pour chaque champ concerné, la présence de l’attribut `autocomplete` avec la valeur normalisée qui correspond à son contenu, par exemple `autocomplete="email"` pour une adresse de courriel.
 
 #### Mise en œuvre
 
@@ -339,7 +343,9 @@ son contenu. Les exemples donnés par la règle :
 - `country-name` pour un nom de pays ;
 - `cc-name` et `cc-number` pour le nom et le numéro d’une carte bancaire.
 
-##### Quand désactiver l’autocomplétion
+#### Conseil complémentaire : les champs sensibles
+
+Ce conseil vient de la fiche Opquast. Le contrôle de la règle 97 ne le vérifie pas.
 
 Réserver `autocomplete="off"` aux champs réellement sensibles, mot de passe ou code à usage
 unique. L’utiliser partout prive l’utilisateur d’un confort attendu sans rien sécuriser.
