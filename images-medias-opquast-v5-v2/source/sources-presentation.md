@@ -15,8 +15,8 @@ Les regroupements « Accès », « Sobriété » et « Contrôle » sont pédago
 
 ## Repères d’accessibilité
 
-- [WCAG 2.2 — contenu non textuel, critère 1.1.1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) : rôle des alternatives textuelles.
-- [WCAG 2.2 — contrôle du son, critère 1.4.2](https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html) : explication W3C/WAI du contrôle des sons lancés automatiquement.
-- [WCAG 2.2 — pause, arrêt ou masquage, critère 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) : explication W3C/WAI des contenus animés ou mobiles.
+- [WCAG 2.2 - contenu non textuel, critère 1.1.1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html) : rôle des alternatives textuelles.
+- [WCAG 2.2 - contrôle du son, critère 1.4.2](https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html) : explication W3C/WAI du contrôle des sons lancés automatiquement.
+- [WCAG 2.2 - pause, arrêt ou masquage, critère 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) : explication W3C/WAI des contenus animés ou mobiles.
 
 Les pages « Understanding » de W3C/WAI sont des ressources explicatives. Elles aident à interpréter les critères et ne remplacent pas le texte normatif WCAG ni un audit de conformité.

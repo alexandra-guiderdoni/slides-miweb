@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net 'sha256-GEJVMU+JTuArlXQ6XXxWSJLMt3fZN9ATuo4Meu9Pqzw=' 'sha256-qy1pcbIkh2Z/oSBTJFtK3pVwXJVmA5JummPu4oxFKRM='; img-src 'self' data: https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net data:; connect-src 'self' https://cdn.jsdelivr.net; form-action 'self'; upgrade-insecure-requests">
+  <meta name="description" content="Support de formation sur la rubrique Opquast V5 « Images et médias », avec des exemples d’accès, de sobriété et de contrôle des médias.">
+  <link rel="icon" href="assets/favicons/favicon.ico" type="image/vnd.microsoft.icon">
+  <title>Alternatives textuelles - Images et médias selon Opquast V5 - V2</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/dsfr/dsfr.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/utility/utility.min.css">
+  <style>
+.miweb-page-header {
+  margin-bottom: 2rem;
+}
+
+.miweb-version {
+  color: var(--text-mention-grey);
+}
+
+.miweb-summary-zone {
+  margin-bottom: 2rem;
+}
+
+.miweb-slide-controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.miweb-projection-controls {
+  display: none;
+}
+
+.miweb-slide-status {
+  font-weight: 700;
+  margin: 0;
+}
+
+.miweb-slide-section {
+  margin-bottom: 2.5rem;
+}
+
+.miweb-slide-section[hidden] {
+  display: none;
+}
+
+.miweb-slide-title {
+  margin-bottom: 1rem;
+}
+
+.miweb-slide-frame {
+  margin: 0 auto 1rem;
+  max-width: 1120px;
+  width: 100%;
+}
+
+.miweb-slide-frame img {
+  border: 1px solid var(--border-default-grey);
+  display: block;
+  height: auto;
+  touch-action: pan-y pinch-zoom;
+  width: 100%;
+}
+
+.miweb-slide-caption {
+  color: var(--text-mention-grey);
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.miweb-text-page {
+  max-width: 48rem;
+}
+
+.miweb-download-link {
+  margin-top: 0.75rem;
+}
+
+#footer {
+  background-color: #ffffff;
+  box-shadow: inset 0 2px 0 0 var(--border-action-high-blue-france);
+  color: #3a3a3a;
+}
+
+#footer .fr-footer__content-link {
+  background-color: #ffffff;
+  color: #3a3a3a;
+}
+
+#diaporama:fullscreen {
+  background: var(--background-default-grey);
+  box-sizing: border-box;
+  overflow: auto;
+  padding: clamp(0.75rem, 2vw, 2rem);
+}
+
+#diaporama:fullscreen .miweb-slide-controls {
+  display: none;
+}
+
+#diaporama:fullscreen .miweb-projection-controls {
+  align-items: center;
+  background: var(--background-default-grey);
+  border: 1px solid var(--border-default-grey);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  max-width: min(100%, 56rem);
+  padding: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+#diaporama:fullscreen #diaporama-title,
+#diaporama:fullscreen .miweb-slide-title {
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+#diaporama:fullscreen .miweb-slide-section {
+  margin-bottom: 0;
+}
+
+#diaporama:fullscreen .miweb-slide-frame {
+  max-width: min(96vw, 1600px);
+}
+
+#diaporama:fullscreen .fr-accordions-group {
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: min(96vw, 1600px);
+  width: 100%;
+}
+
+@media (max-width: 36em) {
+  #diaporama:fullscreen .miweb-projection-controls {
+    align-items: stretch;
+  }
+
+  #diaporama:fullscreen .miweb-projection-controls .fr-btn {
+    flex: 1 1 9rem;
+    justify-content: center;
+  }
+}
+
+@media print {
+  .fr-skiplinks,
+  .fr-header,
+  .fr-summary,
+  .miweb-slide-controls,
+  .fr-footer {
+    display: none !important;
+  }
+
+  .miweb-slide-section[hidden] {
+    display: block !important;
+  }
+
+  .miweb-slide-section,
+  .miweb-alt-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+}
+</style>
+  <noscript><style>
+.fr-collapse { visibility: visible !important; max-height: none !important; height: auto !important; overflow: visible !important; }
+.miweb-slide-controls, .miweb-projection-controls, [data-slide-accordions-toggle], [data-header-fullscreen] { display: none !important; }
+</style></noscript>
+</head>
+<body>
+  <div class="fr-skiplinks">
+    <nav aria-label="Accès rapide" class="fr-container">
+      <ul class="fr-skiplinks__list">
+        <li><a class="fr-link" href="#contenu">Accéder au contenu</a></li>
+        <li><a class="fr-link" href="#footer">Accéder au pied de page</a></li>
+      </ul>
+    </nav>
+  </div>
+  <header role="banner" class="fr-header">
+    <div class="fr-header__body">
+      <div class="fr-container">
+        <div class="fr-header__body-row">
+          <div class="fr-header__brand fr-enlarge-link">
+            <div class="fr-header__brand-top">
+              <div class="fr-header__logo">
+                <p class="fr-logo">République<br>Française</p>
+              </div>
+              <div class="fr-header__navbar">
+                <button data-fr-opened="false" aria-controls="modal-menu" title="Menu" type="button" id="button-menu" class="fr-btn--menu fr-btn">Menu</button>
+              </div>
+            </div>
+            <div class="fr-header__service">
+              <a href="./" title="Accueil - Images et médias selon Opquast V5 - V2">
+                <p class="fr-header__service-title">Images et médias selon Opquast V5 - V2</p>
+              </a>
+              <p class="fr-header__service-tagline">Formation MiWeb</p>
+            </div>
+          </div>
+          <div class="fr-header__tools">
+            <div class="fr-header__tools-links">
+              <ul class="fr-btns-group">
+                <li>
+                  <a href="./?projection=1#slide-01" class="fr-btn fr-icon-expand-left-right-line fr-btn--icon-left">Présentation plein écran</a>
+                </li>
+                <li>
+                  <a href="alternatives.html" class="fr-btn fr-icon-accessibility-line fr-btn--icon-left">Alternatives textuelles</a>
+                </li>
+                <li><a href="assets/downloads/images-medias-opquast-v5-v2-slides.zip" class="fr-btn fr-icon-download-line fr-btn--icon-left" download>Télécharger les slides (ZIP, 17 Mo)</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fr-header__menu fr-modal" id="modal-menu" role="dialog" aria-label="Menu principal">
+      <div class="fr-container">
+        <button aria-controls="modal-menu" title="Fermer" type="button" class="fr-btn--close fr-btn">Fermer</button>
+        <div class="fr-header__menu-links"></div>
+      </div>
+    </div>
+  </header>
+  <main id="contenu" class="fr-container fr-py-4w miweb-text-page">
+    <nav class="fr-breadcrumb" aria-label="vous êtes ici :">
+    <button type="button" class="fr-breadcrumb__button" aria-expanded="false" aria-controls="breadcrumb">Voir le fil d’Ariane</button>
+    <div class="fr-collapse" id="breadcrumb">
+      <ol class="fr-breadcrumb__list">
+        <li><a class="fr-breadcrumb__link" href="../">Versions</a></li>
+        <li><a class="fr-breadcrumb__link" href="./">Images et médias selon Opquast V5 - V2</a></li>
+        <li><a class="fr-breadcrumb__link" aria-current="page">Alternatives textuelles</a></li>
+      </ol>
+    </div>
+  </nav>
+    <h1>Alternatives textuelles</h1>
+    <p class="fr-text--lead">Images et médias selon Opquast V5 - V2 - Version 2 - 15 slides, règles 116 à 127</p>
+      <section class="miweb-alt-section" id="alternative-slide-01">
+        <h2>Slide 1 - Images et médias</h2>
+        <p><a class="fr-link" href="./#slide-01">Voir la slide 1 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Accès, sobriété et contrôle : trois repères pour les médias d’une page.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Au centre, une page web réunit une photo de lac portant le repère ALT, un graphique en barres, une vidéo, un lecteur audio et une plante qui pousse en trois étapes. Accès est placé à gauche, Sobriété et Contrôle à droite ; chacun est relié à la page par un trait pointillé. Le message principal occupe un bandeau en bas.</p>
+        <h3>Message à retenir</h3>
+        <p>Les médias doivent enrichir l’expérience sans rendre l’information inaccessible, alourdir inutilement le service ou retirer le contrôle à l’utilisateur.</p>
+        <h3>Transcription</h3>
+        <h4>Lecture du visuel</h4>
+<p>Une page web réunit cinq médias : image, graphique, vidéo, audio et animation. Trois repères l’entourent, chacun avec une courte explication : accès, sobriété et contrôle.</p>
+<h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>Images et médias</li><li>Accès : Sobriété : Contrôle</li><li>ALT</li><li>0:00 / 2:14</li><li>0:00 / 3:28</li><li>Accès</li><li>Des médias perceptibles et compréhensibles par tous</li><li>Sobriété</li><li>Des médias utiles et optimisés, au service du contenu</li><li>Contrôle</li><li>L’utilisateur garde la maîtrise de la lecture et de l’affichage</li><li>Les médias doivent enrichir l’expérience sans rendre l’information inaccessible, alourdir inutilement le service ou retirer le contrôle à l’utilisateur.</li><li>RÈGLES OPQUAST · IMAGES ET MÉDIAS</li><li>1 / 15</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Ce qu’un média apporte, ce qu’il peut coûter</h4>
+<ul><li>Une image, une vidéo ou un son peut enrichir un service.</li><li>Le même média peut aussi faire perdre une information, alourdir la page ou s’imposer.</li><li>Trois questions guident la rubrique : <strong>l’accès, la sobriété et le contrôle</strong>.</li></ul>
+<h4>Mémo</h4>
+<ul><li><strong>Accéder, économiser, garder la main.</strong></li></ul>
+<h4>Transition</h4>
+<ul><li>Pour comprendre une règle, partons d’abord de ce qui arrive à l’utilisateur.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-02">
+        <h2>Slide 2 - Commencer par le problème utilisateur</h2>
+        <p><a class="fr-link" href="./#slide-02">Voir la slide 2 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Situation, risque, principe, règle, puis mise en œuvre.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Cinq cartes alignées se lisent de gauche à droite, reliées par des flèches pointillées. Chacune porte une icône : une personne, un panneau d’alerte, une ampoule, un document et un engrenage. Un bandeau en bas donne la conclusion.</p>
+        <h3>Message à retenir</h3>
+        <p>Avant de mémoriser une règle, comprendre ce qu’elle cherche à éviter.</p>
+        <h3>Transcription</h3>
+        <h4>Lecture du visuel</h4>
+<p>Une démarche avance en cinq étapes : situation, risque, principe, règle, mise en œuvre. Chaque étape est expliquée en une phrase.</p>
+<h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>Commencer par le problème utilisateur</li><li>Avant de mémoriser une règle, comprendre ce qu&#x27;elle cherche à éviter.</li><li>Situation</li><li>Un utilisateur est confronté à un besoin réel dans un contexte donné.</li><li>Risque</li><li>Sans solution adaptée, cela peut générer un problème pour l’utilisateur ou le service.</li><li>Principe</li><li>On identifie le principe général qui répond à ce risque.</li><li>Règle</li><li>Ce principe se traduit par une règle concrète, claire et applicable.</li><li>Mise en œuvre</li><li>On applique la règle dans les contenus, les outils et les processus du projet.</li><li>Comprendre le problème avant de retenir la règle.</li><li>RÈGLES OPQUAST · IMAGES ET MÉDIAS</li><li>2 / 15</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Partir de l’utilisateur, pas du numéro</h4>
+<ul><li>Un numéro de règle ne dit pas ce qui arrive à l’utilisateur quand elle n’est pas appliquée.</li><li>La première question est donc simple : <strong>quel préjudice peut-il subir ?</strong></li><li>La seconde la complète : que permet la règle à l’utilisateur, ou que lui évite-t-elle ?</li></ul>
+<h4>Mémo</h4>
+<ul><li><strong>Le risque d’abord, le principe ensuite, la règle enfin.</strong></li></ul>
+<h4>Transition</h4>
+<ul><li>Premier exemple avec une même image, utilisée pour trois raisons différentes.</li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-03">
+        <h2>Slide 3 - Une image n’a pas toujours le même rôle</h2>
+        <p><a class="fr-link" href="./#slide-03">Voir la slide 3 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>La même photo est décorative, sert de lien ou porte une information.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Trois cartes côte à côte reprennent la même photo de lac et de montagnes. La première la montre seule. La deuxième l’assombrit et y ajoute une icône et un texte de lien. La troisième y superpose un encadré avec un pourcentage. Un bandeau rouge nomme sous chaque carte le risque correspondant.</p>
+        <h3>Message à retenir</h3>
+        <p>L’alternative dépend de la fonction de l’image dans son contexte.</p>
+        <h3>Transcription</h3>
+        <h4>Lecture du visuel</h4>
+<p>La même photo est présentée dans trois contextes : décorative, image-lien et informative. Chaque carte précise le rôle de l’image, l’alternative attendue et le risque en cas d’erreur.</p>
+<h4>Règles citées</h4>
+<ul><li>Règle 116 : Chaque image décorative est dotée d’une alternative textuelle appropriée.</li><li>Règle 117 : Chaque image-lien est dotée d’une alternative textuelle appropriée.</li><li>Règle 118 : Chaque image porteuse d’information est dotée d’une alternative textuelle appropriée.</li></ul>
+<h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>Une image n&#x27;a pas toujours le même rôle</li><li>L’alternative dépend de la fonction de l’image dans son contexte.</li><li>Décorative — 116</li><li>L’image embellit la page, sans apporter d’information essentielle.</li><li>Alternative : vide (alt=&quot;&quot;)</li><li>Image-lien — 117</li><li>Découvrir nos engagements pour un web plus durable</li><li>L’image est un lien et indique vers une autre ressource.</li><li>Alternative : décrit la destination (alt=&quot;Voir nos engagements...&quot;)</li><li>Informative — 118</li><li>+ 40 % de biodiversité préservée</li><li>L’image porte une information essentielle à la compréhension.</li><li>Alternative : restitue l’information (alt=&quot;+ 40 % de biodiversité préservée&quot;)</li><li>Infos inutiles</li><li>Lien incompréhensible</li><li>Perte d’information</li><li>RÈGLES OPQUAST · IMAGES ET MÉDIAS</li><li>3 / 15</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Quel rôle joue cette image ici ?</h4>
+<ul><li>Une image décorative n’apporte rien à comprendre ; la décrire ajoute du bruit.</li><li>Une image qui est le seul contenu d’un lien doit dire où il mène ou à quoi il sert.</li><li>Quand une image informative ne s’affiche pas, son information doit rester disponible.</li></ul>
+<h5>Impact du non-respect</h5>
+<ul><li>L’utilisateur entend une information inutile, ne comprend pas un lien ou perd une donnée nécessaire.</li></ul>
+<h5>Ce que garantissent les règles</h5>
+<ul><li>Une restitution adaptée au <strong>rôle réel de l’image</strong>, et non à son apparence.</li></ul>
+<h4>Mémo</h4>
+<ul><li><strong>Décor : silence ; lien : fonction ; information : contenu.</strong></li></ul>
+<h4>Transition</h4>
+<ul><li>Reste à savoir quoi écrire dans chacun de ces trois cas.</li></ul>
+        <h3>Règles Opquast de la slide</h3>
+        <ul><li><a href="https://checklists.opquast.com/fr/qualite-numerique/116">Règle Opquast 116</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/117">Règle Opquast 117</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/118">Règle Opquast 118</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-04">
+        <h2>Slide 4 - Que doit restituer l’alternative ?</h2>
+        <p><a class="fr-link" href="./#slide-04">Voir la slide 4 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Décor : rien ; lien : sa fonction ; information : son contenu.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Un tableau de trois lignes associe chaque rôle d’image à une question et à sa réponse. En dessous, trois blocs donnent un exemple de code par rôle, dans le même ordre. Un encadré rouge énumère les risques liés aux règles 116, 117 et 118.</p>
+        <h3>Message à retenir</h3>
+        <p>Une alternative utile répond à la perte réelle créée par l’absence de l’image.</p>
+        <h3>Transcription</h3>
+        <h4>Lecture du visuel</h4>
+<p>Un tableau donne la question à se poser pour chaque rôle, puis un exemple de code et le risque associé.</p>
+<h4>Le tableau, ligne par ligne</h4>
+<ul><li>Décorative : que perd-on sans l’image ? Rien. L’alternative est vide.</li><li>Image-lien : que fait ce lien ? Donner sa fonction ou sa destination, par exemple « Accueil ».</li><li>Informative : quelle information disparaît ? Restituer cette information, par exemple « Livraison gratuite dès 50 € ».</li></ul>
+<h4>Règles citées</h4>
+<ul><li>Règle 116 : Chaque image décorative est dotée d’une alternative textuelle appropriée.</li><li>Règle 117 : Chaque image-lien est dotée d’une alternative textuelle appropriée.</li><li>Règle 118 : Chaque image porteuse d’information est dotée d’une alternative textuelle appropriée.</li></ul>
+<h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>Que doit restituer l&#x27;alternative ?</li><li>Rôle</li><li>Question</li><li>Réponse</li><li>Décorative</li><li>Que perd-on sans l&#x27;image ?</li><li>Rien</li><li>Image-lien</li><li>Que fait ce lien ?</li><li>Fonction ou destination</li><li>Informative</li><li>Quelle information disparaît ?</li><li>Cette information</li><li>Exemples de code</li><li>Décorative : alt=&quot;&quot;</li><li>Image-lien : alt=&quot;Accueil&quot;</li><li>Informative : alt=&quot;Livraison gratuite dès 50 €&quot;</li><li>Risques</li><li>Des alternatives inadaptées peuvent :</li><li>116 : pollution de la restitution</li><li>117 : lien incompréhensible</li><li>118 : perte d&#x27;information</li><li>RÈGLES OPQUAST · IMAGES ET MÉDIAS</li><li>4 / 15</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Retirer l’image par la pensée</h4>
+<ul><li>S’il ne manque rien, l’image est décorative et son alternative reste vide.</li><li>Si l’action ou la destination d’un lien disparaît, l’alternative la restitue.</li><li>Si une information disparaît, l’alternative la reprend.</li><li>Une image qui est le seul contenu d’un lien n’est <strong>jamais décorative</strong>.</li></ul>
+<h5>Impact du non-respect</h5>
+<ul><li>Une mauvaise alternative ajoute du bruit ou supprime une information utile.</li></ul>
+<h5>Ce que garantissent les règles</h5>
+<ul><li>L’alternative donne ce qui est nécessaire dans le contexte, sans information parasite.</li></ul>
+<h4>Mémo</h4>
+<ul><li><strong>Enlevez l’image : qu’est-ce qui manque ?</strong></li></ul>
+<h4>Transition</h4>
+<ul><li>Parfois, ce qui manque ne tient pas en une phrase.</li></ul>
+        <h3>Règles Opquast de la slide</h3>
+        <ul><li><a href="https://checklists.opquast.com/fr/qualite-numerique/116">Règle Opquast 116</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/117">Règle Opquast 117</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/118">Règle Opquast 118</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-05">
+        <h2>Slide 5 - Quand une alternative courte ne suffit plus</h2>
+        <p><a class="fr-link" href="./#slide-05">Voir la slide 5 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Indicateur en hausse continue de 2023 à 2026, de 100 à 180.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Une courbe intitulée « Évolution d’un indicateur » monte sur un axe gradué de 0 à 200. Ses quatre points valent 100 en 2023, 125 en 2024, 145 en 2025 et 180 en 2026. Un tableau voisin, signalé comme illustratif, reprend ces valeurs. À droite, trois repères numérotés présentent l’alternative courte, la description étendue et les données numériques.</p>
+        <h3>Message à retenir</h3>
+        <p>Une image complexe peut nécessiter plusieurs niveaux d’accès.</p>
+        <h3>Transcription</h3>
+        <h4>Lecture du visuel</h4>
+<p>Une courbe montre la hausse continue d’un indicateur entre 2023 et 2026. Un tableau donne les mêmes valeurs. Trois niveaux d’accès sont ensuite expliqués : alternative courte, description étendue et données numériques.</p>
+<h4>Données du graphique</h4>
+<p>Valeurs illustratives de l’indicateur, par année :</p>
+<ul><li>2023 : 100</li><li>2024 : 125</li><li>2025 : 145</li><li>2026 : 180</li></ul>
+<h4>Règles citées</h4>
+<ul><li>Règle 118 : Chaque image porteuse d’information est dotée d’une alternative textuelle appropriée.</li><li>Règle 12 : Chaque graphique est accompagné de ses données numériques.</li></ul>
+<h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>Quand une alternative courte ne suffit plus</li><li>Une image complexe peut nécessiter plusieurs niveaux d’accès.</li><li>Évolution d’un indicateur</li><li>Croissance continue</li><li>2023 : 100</li><li>2024 : 125</li><li>2025 : 145</li><li>2026 : 180</li><li>0, 50, 100, 150, 200</li><li>Données associées</li><li>Année</li><li>Valeur</li><li>Données illustratives</li><li>1. Alternative courte</li><li>Donne une idée générale de l’image.</li><li>2. Description étendue</li><li>Apporte le contexte, les éléments importants et les relations.</li><li>3. Données numériques</li><li>Fournit les valeurs précises dans un format exploitable (p. ex. tableau).</li><li>Multiplier les formats permet à chacun de trouver l’information dont il a besoin.</li><li>118</li><li>Règle connexe 12</li><li>RÈGLES OPQUAST · IMAGES ET MÉDIAS</li><li>5 / 15</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Une phrase ne contient pas tout un graphique</h4>
+<ul><li>L’alternative courte annonce le sujet du graphique, pas chacune de ses valeurs.</li><li>La description étendue apporte le contexte et la tendance.</li><li>Les données numériques donnent les valeurs exactes, par exemple dans un tableau.</li></ul>
+<h4>Quatre valeurs, et pas seulement une courbe qui monte</h4>
+<ul><li>L’indicateur vaut <strong>100 en 2023</strong>, 125 en 2024, 145 en 2025 et <strong>180 en 2026</strong>.</li><li>Ces valeurs sont fictives et servent d’exemple.</li></ul>
+<h5>Impact du non-respect</h5>
+<ul><li>Sans alternative, une personne qui ne voit pas la courbe ignore même qu’elle monte.</li><li>Sans les données, elle ne sait pas de combien.</li></ul>
+<h5>Ce que garantissent les règles</h5>
+<ul><li>Le sens du graphique et ses données restent accessibles sans l’image.</li></ul>
+<h4>Mémo</h4>
+<ul><li><strong>Le graphique montre, les données donnent le détail.</strong></li></ul>
+<h4>Transition</h4>
+<ul><li>Une image accessible peut encore être trop lourde à télécharger.</li></ul>
+        <h3>Règles Opquast de la slide</h3>
+        <ul><li><a href="https://checklists.opquast.com/fr/qualite-numerique/118">Règle Opquast 118</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/12">Règle Opquast 12</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-06">
+        <h2>Slide 6 - Petit à l’écran ne veut pas dire petit à télécharger</h2>
+        <p><a class="fr-link" href="./#slide-06">Voir la slide 6 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Une vignette doit être un petit fichier, pas une grande image réduite.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux encadrés s’opposent. À gauche, en rouge, une image de 5000 × 5000 pixels est téléchargée puis affichée en 100 × 100. À droite, en vert, l’image téléchargée mesure déjà 100 × 100 pixels. Les poids affichés, 5,2 Mo et 12 Ko, servent d’exemple et ne sont pas des mesures sourcées. Deux rangées en bas donnent le risque, le principe, la règle et la mise en œuvre.</p>
+        <h3>Message à retenir</h3>
+        <p>Ne pas télécharger une grande image pour l’afficher en petit.</p>
+        <h3>Transcription</h3>
+        <h4>Lecture du visuel</h4>
+<p>Deux téléchargements aboutissent à la même vignette de 100 × 100 pixels. Le mauvais exemple charge une image de 5000 × 5000 pixels ; le bon exemple charge une image déjà réduite. Les poids indiqués sont des exemples.</p>
+<h4>Règles citées</h4>
+<ul><li>Règle 119 : Les vignettes et aperçus ne sont pas des images de taille supérieure redimensionnées côté client.</li></ul>
+<h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>Petit à l’écran ne veut pas dire petit à télécharger</li><li>Mauvais exemple</li><li>Une très grande image pour un petit affichage</li><li>5000 × 5000 px</li><li>Taille du fichier : 5,2 Mo</li><li>Téléchargement lourd</li><li>5,2 Mo</li><li>Affichée très petite à l’écran</li><li>100 × 100 px</li><li>Taille d’affichage</li><li>Bon exemple</li><li>Une image adaptée à l’affichage</li><li>Taille du fichier : 12 Ko</li><li>Téléchargement efficace</li><li>12 Ko</li><li>Affichée à la bonne taille</li><li>Risque : ressource inutilement lourde</li><li>Principe : ne pas télécharger une grande image pour l’afficher en petit</li><li>Règle : 119</li><li>Mise en œuvre :</li><li>variantes réellement réduites</li><li>dimensions adaptées</li><li>srcset lorsque pertinent</li><li>RÈGLES OPQUAST · IMAGES ET MÉDIAS</li><li>6 / 15</li></ul>
+        <h3>Discours oral</h3>
+        <h4>La taille affichée ne change pas le fichier</h4>
+<ul><li>Une image de 5000 pixels de côté affichée en 100 pixels n’est petite qu’à l’écran.</li><li>Le navigateur télécharge toujours le fichier d’origine, en entier.</li><li>Une vraie vignette est une version réduite du fichier, pas un affichage réduit.</li><li>L’attribut srcset aide le navigateur à choisir une taille adaptée, quand plusieurs versions existent.</li></ul>
+<h5>Impact du non-respect</h5>
+<ul><li>L’utilisateur télécharge plus de données que nécessaire, et l’affichage peut ralentir.</li></ul>
+<h5>Ce que garantit la règle</h5>
+<ul><li><strong>Une ressource adaptée à l’usage</strong>, donc moins de données inutiles.</li></ul>
+<h4>Mémo</h4>
+<ul><li><strong>Petite à l’écran, petite à télécharger.</strong></li></ul>
+<h4>Transition</h4>
+<ul><li>Un média peut aussi ne pas s’afficher du tout.</li></ul>
+        <h3>Règles Opquast de la slide</h3>
+        <ul><li><a href="https://checklists.opquast.com/fr/qualite-numerique/119">Règle Opquast 119</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-07">
+        <h2>Slide 7 - Si l’objet intégré ne fonctionne pas, que reste-t-il ?</h2>
+        <p><a class="fr-link" href="./#slide-07">Voir la slide 7 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Objet bloqué : prévoir HTML, texte, transcription ou lien alternatif.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Au centre, une page affiche un cadre gris à la place de l’objet intégré, avec une pièce de puzzle barrée et un message d’erreur. Quatre flèches en partent vers quatre solutions de repli, chacune illustrée par un petit aperçu. Situation et règle sont à gauche, risque et principe à droite.</p>
+        <h3>Message à retenir</h3>
+        <p>Un objet inclus doit avoir une alternative exploitable.</p>
+        <h3>Transcription</h3>
+        <h4>Lecture du visuel</h4>
+<p>Un contenu intégré ne s’affiche pas dans la page. Quatre solutions de remplacement sont proposées : HTML équivalent, texte, transcription et lien alternatif.</p>
+<h4>Règles citées</h4>
+<ul><li>Règle 120 : Les objets inclus sont dotés d’une alternative textuelle appropriée.</li></ul>
+<h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>Si l’objet intégré ne fonctionne pas, que reste-t-il ?</li><li>Situation : contenu intégré via object ou embed</li><li>Règle : 120</li><li>Fournir des alternatives aux contenus non textuels</li><li>Risque : perte d’information ou de service</li><li>Principe : prévoir une alternative</li><li>Ce contenu ne peut pas être affiché.</li><li>Le plug-in n’est pas pris en charge.</li><li>HTML équivalent</li><li>Une version en HTML qui offre le même service</li><li>Texte</li><li>Une description textuelle qui reprend l’information essentielle</li><li>Transcription</li><li>00:00 Introduction</li><li>00:15 Présentation du sujet</li><li>01:30 Conclusion</li><li>La transcription complète du contenu audio ou vidéo</li><li>Lien alternatif</li><li>Accéder au contenu dans une nouvelle page</li><li>Un lien vers une ressource alternative</li><li>RÈGLES OPQUAST · IMAGES ET MÉDIAS</li><li>7 / 15</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Ce qui reste quand l’objet disparaît</h4>
+<ul><li>Un objet intégré peut ne pas être pris en charge par le navigateur.</li><li>Sans solution de repli, l’information ou le service disparaît avec lui.</li><li>L’alternative peut être un contenu dans la page, un lien ou un service équivalent.</li><li>Elle est placée <strong>tout près de l’objet</strong>, pour être repérée au bon moment.</li></ul>
+<h5>Impact du non-respect</h5>
+<ul><li>L’utilisateur perd l’accès à une information ou à une fonctionnalité.</li></ul>
+<h5>Ce que garantit la règle</h5>
+<ul><li>Une autre voie existe quand l’objet n’est pas utilisable.</li></ul>
+<h4>Mémo</h4>
+<ul><li><strong>L’objet peut disparaître, pas l’information.</strong></li></ul>
+<h4>Transition</h4>
+<ul><li>Une vidéo peut s’afficher parfaitement et rester hors de portée.</li></ul>
+        <h3>Règles Opquast de la slide</h3>
+        <ul><li><a href="https://checklists.opquast.com/fr/qualite-numerique/120">Règle Opquast 120</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-08">
+        <h2>Slide 8 - Plusieurs chemins vers le même contenu</h2>
+        <p><a class="fr-link" href="./#slide-08">Voir la slide 8 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Une vidéo avec sa transcription, ses sous-titres et sa durée.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Au centre, une femme parle dans une vidéo sous-titrée, avec la durée affichée dans un angle. Un panneau de transcription horodatée et un champ de recherche occupent la droite de la page. Autour, trois icônes signalent ce qui manque parfois. Un bandeau en bas associe les règles 121, 122 et 123 à leur réponse.</p>
+        <h3>Message à retenir</h3>
+        <p>Une vidéo seule ne suffit pas toujours à donner accès à l’information.</p>
+        <h3>Transcription</h3>
+        <h4>Lecture du visuel</h4>
+<p>Une interview vidéo dispose de sous-titres, d’une durée annoncée et d’une transcription consultable à côté. Trois manques possibles sont décrits : absence de sous-titres, absence de transcription et durée inconnue.</p>
+<h4>Règles citées</h4>
+<ul><li>Règle 121 : Chaque contenu audio et vidéo est accompagné de sa transcription textuelle.</li><li>Règle 122 : Les vidéos comportent des sous-titres synchronisés.</li><li>Règle 123 : La durée des contenus vidéo ou audio est indiquée.</li></ul>
+<h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>Plusieurs chemins vers le même contenu</li><li>absence de sous-titres</li><li>Des utilisateurs ne peuvent pas suivre la vidéo.</li><li>durée inconnue</li><li>L’utilisateur ne peut pas anticiper le temps de consultation.</li><li>absence de transcription</li><li>Des utilisateurs ne peuvent pas accéder au contenu texte.</li><li>12 min</li><li>0:42 / 12:00</li><li>Des sites meilleurs pour tous</li><li>L’accessibilité profite à tous et améliore l’expérience utilisateur.</li><li>Transcription</li><li>Rechercher dans la transcription...</li><li>00:00 Bonjour, et merci d’être parmi nous aujourd’hui.</li><li>00:15 L’accessibilité, c’est permettre à chacun d’accéder au même contenu, quel que soit son contexte.</li><li>00:42 Cela profite à tous les utilisateurs et améliore l’expérience globale.</li><li>01:20 Voyons maintenant quelques exemples concrets...</li><li>121 : transcription</li><li>Fournir une transcription textuelle des contenus audio et vidéo.</li><li>122 : sous-titres</li><li>Proposer des sous-titres synchronisés pour les contenus vidéo.</li><li>123 : durée</li><li>Indiquer la durée des contenus audio et vidéo.</li><li>RÈGLES OPQUAST · IMAGES ET MÉDIAS</li><li>8 / 15</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Trois besoins, trois réponses</h4>
+<ul><li>La transcription donne un accès au contenu par le texte, sans lancer le média.</li><li>Les sous-titres permettent de suivre la vidéo quand le son n’est pas accessible.</li><li>La durée, annoncée <strong>avant la lecture</strong>, aide à choisir le bon moment.</li><li>La transcription et la durée concernent aussi les contenus uniquement sonores.</li></ul>
+<h5>Impact du non-respect</h5>
+<ul><li>L’utilisateur perd le contenu, ne suit pas la vidéo sans son ou s’engage sans savoir pour combien de temps.</li></ul>
+<h5>Ce que garantissent les règles</h5>
+<ul><li>Un accès par le texte, un suivi synchronisé et un choix éclairé.</li></ul>
+<h4>Mémo</h4>
+<ul><li><strong>Lire, suivre, choisir.</strong></li></ul>
+<h4>Transition</h4>
+<ul><li>Deux de ces réponses sont souvent confondues.</li></ul>
+        <h3>Règles Opquast de la slide</h3>
+        <ul><li><a href="https://checklists.opquast.com/fr/qualite-numerique/121">Règle Opquast 121</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/122">Règle Opquast 122</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/123">Règle Opquast 123</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-09">
+        <h2>Slide 9 - Transcription ≠ sous-titres</h2>
+        <p><a class="fr-link" href="./#slide-09">Voir la slide 9 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>La transcription se lit seule, les sous-titres suivent la vidéo.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>L’image est partagée en deux, avec un grand signe « différent de » au centre. À gauche, une fenêtre contient une interview écrite et horodatée. À droite, un homme parle devant un lac dans une vidéo dont le sous-titre est affiché au bas de l’image. Un bandeau en bas rappelle les deux règles.</p>
+        <h3>Message à retenir</h3>
+        <p>Ces deux aides ne rendent pas le même service.</p>
+        <h3>Transcription</h3>
+        <h4>Lecture du visuel</h4>
+<p>Deux formes de texte sont comparées. La transcription est un texte indépendant du média ; les sous-titres sont un texte synchronisé avec la vidéo.</p>
+<h4>Règles citées</h4>
+<ul><li>Règle 121 : Chaque contenu audio et vidéo est accompagné de sa transcription textuelle.</li><li>Règle 122 : Les vidéos comportent des sous-titres synchronisés.</li></ul>
+<h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>Transcription ≠ sous-titres</li><li>Transcription</li><li>Texte indépendant du média</li><li>Interview – La sobriété numérique</li><li>[00:00] Bonjour à toutes et à tous. Aujourd’hui, nous allons parler de la sobriété numérique et de ses enjeux.</li><li>[00:15] La sobriété numérique, c’est d’abord une question d’usage, mais aussi de conception des services.</li><li>[00:32] En réduisant notre empreinte, nous agissons pour un web plus durable et plus inclusif.</li><li>[00:48] Merci de votre attention.</li><li>Sous-titres</li><li>Texte synchronisé avec la vidéo</li><li>Aujourd’hui, nous allons parler de la sobriété numérique et de ses enjeux.</li><li>0:07 / 2:14</li><li>Règle : un média vidéo doit proposer une transcription (texte complet) et des sous-titres (texte synchronisé).</li><li>121 / 122</li><li>RÈGLES OPQUAST · IMAGES ET MÉDIAS</li><li>9 / 15</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Deux textes, deux usages</h4>
+<ul><li>La transcription se consulte seule, à son rythme, sans ouvrir le média.</li><li>Elle est complète par l’information, pas forcément mot à mot.</li><li>Les sous-titres suivent la vidéo et reprennent <strong>au moins ce que dit la parole</strong>.</li><li>L’une ne remplace donc pas les autres.</li></ul>
+<h5>Impact du non-respect</h5>
+<ul><li>Sans transcription, il manque un texte consultable hors du média.</li><li>Sans sous-titres, la vidéo devient difficile à suivre quand le son n’est pas accessible.</li></ul>
+<h5>Ce que garantissent les règles</h5>
+<ul><li>Deux accès complémentaires : autonome et synchronisé.</li></ul>
+<h4>Mémo</h4>
+<ul><li><strong>Transcription : autonome ; sous-titres : synchronisés.</strong></li></ul>
+<h4>Transition</h4>
+<ul><li>Comprendre un média ne suffit pas ; encore faut-il avoir choisi de le lancer.</li></ul>
+        <h3>Règles Opquast de la slide</h3>
+        <ul><li><a href="https://checklists.opquast.com/fr/qualite-numerique/121">Règle Opquast 121</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/122">Règle Opquast 122</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-10">
+        <h2>Slide 10 - C’est l’utilisateur qui décide</h2>
+        <p><a class="fr-link" href="./#slide-10">Voir la slide 10 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Vidéo, son et animation : l’utilisateur les lance et peut les arrêter.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Au centre, une page présente une vidéo avec des commandes de lecture, pause, muet et volume, et une animation avec deux boutons, Démarrer et Arrêter. Quatre risques sont listés à gauche. À droite, trois pointillés mènent aux règles 124, 125 et 126, suivies de deux repères de durée. Deux bandeaux en bas résument le principe.</p>
+        <h3>Message à retenir</h3>
+        <p>Le service propose. L’utilisateur déclenche et contrôle.</p>
+        <h3>Transcription</h3>
+        <h4>Lecture du visuel</h4>
+<p>Une vidéo, un son et une animation disposent de commandes. Quatre risques sont nommés à gauche. Les règles et les deux durées à retenir figurent à droite.</p>
+<h4>Ce que demande chaque règle</h4>
+<ul><li>Règle 124 : une vidéo démarre seulement si l’utilisateur la lance, quelle que soit sa durée.</li><li>Règle 125 : un son démarre seulement si l’utilisateur le lance, quelle que soit sa durée.</li><li>Règle 126 : une animation visuelle de plus de 5 secondes, ou un son de plus de 3 secondes, doit pouvoir être arrêté.</li></ul>
+<h4>Règles citées</h4>
+<ul><li>Règle 124 : Les vidéos sont déclenchées par l’utilisateur.</li><li>Règle 125 : Les sons sont déclenchés par l’utilisateur.</li><li>Règle 126 : Les animations, sons et clignotements peuvent être mis en pause.</li></ul>
+<h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>C&#x27;est l’utilisateur qui décide</li><li>Risques</li><li>démarrage inattendu</li><li>perturbation</li><li>consommation non demandée</li><li>distraction persistante</li><li>0:00 / 2:14</li><li>Démarrer</li><li>Arrêter</li><li>Règles</li><li>124 : vidéo</li><li>125 : son</li><li>126 : pause / contrôle</li><li>Repères</li><li>animation &gt; 5 s</li><li>son &gt; 3 s</li><li>L&#x27;utilisateur déclenche et contrôle</li><li>Le service propose. L&#x27;utilisateur décide.</li><li>RÈGLES OPQUAST · IMAGES ET MÉDIAS</li><li>10 / 15</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Avant le média, l’utilisateur déclenche</h4>
+<ul><li>Une vidéo ou un son ne démarre pas au chargement de la page, ni par surprise après une autre action.</li><li>Cette exigence vaut <strong>quelle que soit la durée</strong>, et une vidéo automatique sans son reste automatique.</li></ul>
+<h4>Pendant le média, l’utilisateur garde la main</h4>
+<ul><li>Une animation visuelle de <strong>plus de 5 secondes</strong> doit pouvoir être arrêtée.</li><li>Un son de <strong>plus de 3 secondes</strong> doit pouvoir l’être aussi.</li><li>Ces durées concernent l’arrêt, pas le droit de démarrer seul.</li></ul>
+<h5>Impact du non-respect</h5>
+<ul><li>L’utilisateur est surpris, distrait, ou consomme des données qu’il n’a pas demandées.</li><li>Un son automatique peut couvrir la voix d’un lecteur d’écran.</li></ul>
+<h5>Ce que garantissent les règles</h5>
+<ul><li>L’initiative du déclenchement, puis la possibilité d’interrompre.</li></ul>
+<h4>Mémo</h4>
+<ul><li><strong>Avant, je déclenche ; pendant, je peux arrêter.</strong></li></ul>
+<h4>Transition</h4>
+<ul><li>Une animation peut aussi retarder l’accès au contenu lui-même.</li></ul>
+        <h3>Règles Opquast de la slide</h3>
+        <ul><li><a href="https://checklists.opquast.com/fr/qualite-numerique/124">Règle Opquast 124</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/125">Règle Opquast 125</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/126">Règle Opquast 126</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-11">
+        <h2>Slide 11 - Une animation ne doit jamais faire barrage</h2>
+        <p><a class="fr-link" href="./#slide-11">Voir la slide 11 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>L’animation d’introduction peut être passée pour accéder au contenu.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Deux parcours fléchés sont comparés. À gauche, en rouge, quatre étapes obligent à attendre la fin de l’animation. À droite, en vert, trois étapes permettent de la passer. Chaque parcours porte sa conséquence dans un encadré. Un bandeau en bas donne la situation, le principe et la règle.</p>
+        <h3>Message à retenir</h3>
+        <p>Une animation ne doit pas devenir un passage obligatoire.</p>
+        <h3>Transcription</h3>
+        <h4>Lecture du visuel</h4>
+<p>Le mauvais parcours enchaîne arrivée, animation, attente et contenu. Le parcours adapté enchaîne arrivée, passer et contenu.</p>
+<h4>Règles citées</h4>
+<ul><li>Règle 127 : Le déroulement des animations ne bloque pas la navigation ou l’accès aux contenus.</li></ul>
+<h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>Une animation ne doit jamais faire barrage</li><li>Une animation ne doit pas devenir un passage obligatoire.</li><li>Mauvais parcours</li><li>Arrivée</li><li>Animation</li><li>Vidéo ou animation d’introduction</li><li>Attente</li><li>L’utilisateur doit patienter</li><li>Contenu</li><li>Accès au contenu souhaité</li><li>Risque : attente imposée</li><li>Parcours adapté</li><li>Passer</li><li>Possibilité de passer l’animation immédiatement</li><li>L’utilisateur peut passer l’animation et accéder directement au contenu.</li><li>Situation</li><li>Animation d’introduction avant le contenu.</li><li>Principe</li><li>Règle : 127</li><li>RÈGLES OPQUAST · IMAGES ET MÉDIAS</li><li>11 / 15</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Proposer sans imposer</h4>
+<ul><li>Une animation peut accueillir l’utilisateur, mais pas le retenir.</li><li>Quand elle précède la page, un lien ou une commande permet de la passer.</li><li>Cette commande fonctionne <strong>sans attendre la fin</strong>.</li><li>La règle vise souvent la page d’accueil, mais aussi les pages internes.</li></ul>
+<h5>Impact du non-respect</h5>
+<ul><li>L’utilisateur est retardé ou bloqué alors qu’il cherche seulement le contenu.</li></ul>
+<h5>Ce que garantit la règle</h5>
+<ul><li>Un accès direct et immédiat au contenu.</li></ul>
+<h4>Mémo</h4>
+<ul><li><strong>Proposer, jamais barrer.</strong></li></ul>
+<h4>Transition</h4>
+<ul><li>Ces questions ne s’arrêtent pas aux règles de la rubrique.</li></ul>
+        <h3>Règles Opquast de la slide</h3>
+        <ul><li><a href="https://checklists.opquast.com/fr/qualite-numerique/127">Règle Opquast 127</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-12">
+        <h2>Slide 12 - La thématique dépasse la rubrique</h2>
+        <p><a class="fr-link" href="./#slide-12">Voir la slide 12 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Graphiques, liens, téléchargements, présentation et PDF sont concernés.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Un cadre central, Images et médias, est relié par des pointillés à cinq cartes de couleur. Graphiques est au-dessus ; Liens et Présentation visuelle sont à gauche ; Téléchargements et PDF sont à droite. Un bandeau en bas explique le lien entre ces règles et la rubrique.</p>
+        <h3>Message à retenir</h3>
+        <p>La rubrique s’arrête à 127, mais les problématiques médias sont transversales.</p>
+        <h3>Transcription</h3>
+        <h4>Lecture du visuel</h4>
+<p>Images et médias est relié à cinq familles de règles situées hors de la rubrique officielle 116-127.</p>
+<h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>La thématique dépasse la rubrique</li><li>La rubrique s’arrête à 127, mais les problématiques médias sont transversales.</li><li>Images et médias</li><li>Graphiques</li><li>Règle : 12</li><li>Liens</li><li>Règles : 136–137</li><li>Téléchargements</li><li>Règles : 147–150</li><li>Présentation visuelle</li><li>Règles : 159 · 181 · 183 · 187–189</li><li>PDF</li><li>Règles : 240–241</li><li>Ces règles sont liées à la thématique des images et médias, mais se trouvent en dehors de la rubrique officielle 116–127.</li><li>RÈGLES OPQUAST · IMAGES ET MÉDIAS</li><li>12 / 15</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Le problème ne suit pas le sommaire</h4>
+<ul><li>Un graphique est une image, mais aussi un ensemble de données numériques.</li><li>Un fichier à télécharger ou un PDF pose encore d’autres questions.</li><li>Le bon réflexe consiste à suivre <strong>le problème de l’utilisateur</strong>, pas le nom d’une rubrique.</li></ul>
+<h4>Ce qu’une lecture trop étroite laisse passer</h4>
+<ul><li>Des risques liés au même média peuvent être oubliés.</li><li>Une lecture plus large couvre mieux le contenu réellement proposé.</li></ul>
+<h4>Mémo</h4>
+<ul><li><strong>Suivre le problème, pas la rubrique.</strong></li></ul>
+<h4>Transition</h4>
+<ul><li>Cinq situations concrètes permettent de s’exercer.</li></ul>
+        <h3>Règles Opquast de la slide</h3>
+        <ul><li><a href="https://checklists.opquast.com/fr/qualite-numerique/12">Règle Opquast 12</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/136">Règle Opquast 136</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/137">Règle Opquast 137</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/147">Règle Opquast 147</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/148">Règle Opquast 148</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/149">Règle Opquast 149</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/150">Règle Opquast 150</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/159">Règle Opquast 159</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/181">Règle Opquast 181</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/183">Règle Opquast 183</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/187">Règle Opquast 187</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/188">Règle Opquast 188</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/189">Règle Opquast 189</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/240">Règle Opquast 240</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/241">Règle Opquast 241</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-13">
+        <h2>Slide 13 - Cas pratiques</h2>
+        <p><a class="fr-link" href="./#slide-13">Voir la slide 13 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Cinq cas à analyser : situation, risque, principe, puis règle.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Cinq cartes nommées de A à E occupent deux rangées, trois en haut et deux en bas. Chacune présente une situation, puis le risque, le principe et la règle. Le cas C fait exception : il montre une bonne pratique, avec une coche verte. Un bandeau en bas rappelle les quatre étapes de l’analyse.</p>
+        <h3>Message à retenir</h3>
+        <p>Observer une situation, nommer le risque, formuler le principe, puis relier la règle.</p>
+        <h3>Transcription</h3>
+        <h4>Lecture du visuel</h4>
+<p>Cinq exercices originaux sont proposés. Les cas A, B, D et E montrent un problème ; le cas C montre une bonne pratique.</p>
+<h4>Règles citées</h4>
+<ul><li>Règle 116 : Chaque image décorative est dotée d’une alternative textuelle appropriée.</li><li>Règle 123 : La durée des contenus vidéo ou audio est indiquée.</li><li>Règle 12 : Chaque graphique est accompagné de ses données numériques.</li><li>Règle 125 : Les sons sont déclenchés par l’utilisateur.</li><li>Règle 124 : Les vidéos sont déclenchées par l’utilisateur.</li></ul>
+<h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>Cas pratiques</li><li>Exercices originaux de formation — pas des questions officielles de certification.</li><li>Cas A</li><li>Image décorative : alt=&quot;Jolie décoration bleue&quot;</li><li>Risque : pollution de la restitution</li><li>Principe : ne pas restituer une information inutile</li><li>Règle : 116</li><li>Cas B</li><li>Vidéo de 45 minutes sans durée</li><li>Risque : engagement inconnu avant lancement</li><li>Principe : informer avant consultation</li><li>Règle : 123</li><li>Cas C</li><li>Graphique accompagné de son tableau de données</li><li>Analyse : le risque de perdre les données est réduit</li><li>Règle connexe : 12</li><li>Cas D</li><li>Musique automatique à l’ouverture</li><li>Risque : surprise sonore et perte de contrôle</li><li>Principe : déclenchement volontaire</li><li>Règle : 125</li><li>Cas E</li><li>Vidéo automatique sans son</li><li>Risque : lecture et consommation de données sans demande</li><li>Principe : lancement volontaire</li><li>Règle : 124</li><li>Faire apparaître : 1 situation, 2 risque, 3 principe, 4 règle</li><li>RÈGLES OPQUAST · IMAGES ET MÉDIAS</li><li>13 / 15</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Ce que chaque cas fait gagner ou perdre</h4>
+<ul><li>Une image décorative décrite parasite la lecture.</li><li>Une vidéo de 45 minutes sans durée annoncée empêche de choisir en connaissance de cause.</li><li>Un graphique accompagné de ses données laisse retrouver l’information ; <strong>c’est le seul bon exemple</strong>.</li><li>Une musique automatique surprend.</li><li>Une vidéo automatique reste automatique, même sans son.</li></ul>
+<h4>Mémo</h4>
+<ul><li><strong>D’abord le préjudice, ensuite le numéro.</strong></li></ul>
+<h4>Transition</h4>
+<ul><li>Trois questions suffisent pour relier toutes ces situations.</li></ul>
+        <h3>Règles Opquast de la slide</h3>
+        <ul><li><a href="https://checklists.opquast.com/fr/qualite-numerique/116">Règle Opquast 116</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/123">Règle Opquast 123</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/12">Règle Opquast 12</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/125">Règle Opquast 125</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/124">Règle Opquast 124</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-14">
+        <h2>Slide 14 - Les 12 règles en trois questions</h2>
+        <p><a class="fr-link" href="./#slide-14">Voir la slide 14 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>12 règles groupées par accès, téléchargement et contrôle.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Trois colonnes portent chacune une icône, une question et des pastilles numérotées. La première, sur l’accès, contient sept règles ; la deuxième, sur le téléchargement, une seule ; la troisième, sur le contrôle, quatre. Un bandeau en bas précise la nature de ce classement.</p>
+        <h3>Message à retenir</h3>
+        <p>Un regroupement pédagogique pour mémoriser la rubrique Images et médias.</p>
+        <h3>Transcription</h3>
+        <h4>Lecture du visuel</h4>
+<p>Les douze règles de la rubrique sont regroupées autour de trois questions. Ce regroupement est pédagogique.</p>
+<h4>Répartition des règles</h4>
+<ul><li>Accès à l’information : 116, 117, 118, 120, 121, 122, 123</li><li>Sobriété du téléchargement : 119</li><li>Contrôle par l’utilisateur : 124, 125, 126, 127</li></ul>
+<h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>Les 12 règles en trois questions</li><li>Puis-je toujours accéder à l’information ?</li><li>116, 117, 118, 120, 121, 122, 123</li><li>Est-ce que je télécharge inutilement ?</li><li>119</li><li>Est-ce que je garde le contrôle ?</li><li>124, 125, 126, 127</li><li>Regroupement pédagogique, non classement officiel Opquast.</li><li>RÈGLES OPQUAST · IMAGES ET MÉDIAS</li><li>14 / 15</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Trois questions avant les numéros</h4>
+<ul><li>L’utilisateur accède-t-il toujours à l’information ?</li><li>Lui fait-on télécharger seulement ce qui est nécessaire ?</li><li>Garde-t-il la main sur le média ?</li></ul>
+<h4>Un classement pour retenir</h4>
+<ul><li>Ce regroupement aide la mémoire ; <strong>il n’est pas un classement officiel Opquast</strong>.</li><li>Les numéros viennent ensuite, quand le problème est identifié.</li></ul>
+<h4>Mémo</h4>
+<ul><li><strong>Je peux accéder, je télécharge le nécessaire, je garde la main.</strong></li></ul>
+<h4>Transition</h4>
+<ul><li>Ces trois questions mènent à une seule idée.</li></ul>
+        <h3>Règles Opquast de la slide</h3>
+        <ul><li><a href="https://checklists.opquast.com/fr/qualite-numerique/116">Règle Opquast 116</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/117">Règle Opquast 117</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/118">Règle Opquast 118</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/119">Règle Opquast 119</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/120">Règle Opquast 120</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/121">Règle Opquast 121</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/122">Règle Opquast 122</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/123">Règle Opquast 123</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/124">Règle Opquast 124</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/125">Règle Opquast 125</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/126">Règle Opquast 126</a></li><li><a href="https://checklists.opquast.com/fr/qualite-numerique/127">Règle Opquast 127</a></li></ul>
+      </section>
+      <section class="miweb-alt-section" id="alternative-slide-15">
+        <h2>Slide 15 - Le média doit rester au service de l’utilisateur</h2>
+        <p><a class="fr-link" href="./#slide-15">Voir la slide 15 dans le diaporama</a></p>
+        <h3>Alternative textuelle</h3>
+        <p>Information accessible, téléchargement utile, utilisateur qui décide.</p>
+        <h3>Description détaillée du visuel</h3>
+        <p>Trois cartes reprennent les trois axes, chacune avec une icône, une phrase et une illustration : une image portant le repère ALT, un fichier allégé et un lecteur avec ses commandes. Sur la deuxième, 12,5 Mo est barré au profit de 2,1 Mo, à titre d’exemple. Un bandeau en bas pose trois questions numérotées.</p>
+        <h3>Message à retenir</h3>
+        <p>Rendre accessible, télécharger le nécessaire, laisser décider.</p>
+        <h3>Transcription</h3>
+        <h4>Lecture du visuel</h4>
+<p>Trois principes concluent la série, puis trois questions permettent de vérifier un média. Les poids de fichier affichés sont des exemples.</p>
+<h4>Textes visibles</h4>
+<ul><li>QUALITÉ WEB</li><li>EXPÉRIENCES DURABLES</li><li>Opquast</li><li>DES SITES MEILLEURS POUR TOUS</li><li>Le média doit rester au service de l’utilisateur</li><li>Des contenus utiles, accessibles, sobres et sous contrôle.</li><li>Rendre l’information accessible.</li><li>Des médias perceptibles et compréhensibles par tous.</li><li>ALT</li><li>Télécharger seulement ce qui est nécessaire.</li><li>Des fichiers optimisés pour limiter le poids et l’impact environnemental.</li><li>2,1 Mo</li><li>12,5 Mo (barré)</li><li>Laisser l’utilisateur décider.</li><li>Des choix clairs et un contrôle sur la lecture et l’affichage.</li><li>Trois questions finales</li><li>1. Si le média disparaît, l’information reste-t-elle accessible ?</li><li>2. Est-ce que je fais télécharger plus que nécessaire ?</li><li>3. Est-ce que l’utilisateur garde la main ?</li><li>RÈGLES OPQUAST · IMAGES ET MÉDIAS</li><li>15 / 15</li></ul>
+        <h3>Discours oral</h3>
+        <h4>Le problème n’est pas le média</h4>
+<ul><li>Le problème apparaît quand le média fait perdre une information, gaspille des ressources ou décide à la place de l’utilisateur.</li><li>Cette logique aide à retrouver une règle, même quand son numéro est oublié.</li></ul>
+<h4>Trois vérifications à garder</h4>
+<ul><li>Si le média disparaît, l’information reste accessible.</li><li>Le téléchargement se limite à ce qui est nécessaire.</li><li>L’utilisateur déclenche le média, l’arrête et peut passer une animation.</li></ul>
+<h4>Conclusion</h4>
+<ul><li><strong>Ne rien perdre, ne rien charger pour rien, ne rien imposer.</strong></li></ul>
+      </section>
+  </main>
+  <footer role="contentinfo" class="fr-footer" id="footer">
+    <div class="fr-container">
+      <div class="fr-footer__body">
+        <div class="fr-footer__brand">
+          <p class="fr-logo">République<br>Française</p>
+        </div>
+        <div class="fr-footer__content">
+          <p class="fr-footer__content-desc">Images et médias selon Opquast V5 - V2 - Formation MiWeb.</p>
+          <ul class="fr-footer__content-list">
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="./?projection=1#slide-01" data-projection-link>Présentation plein écran</a></li>
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="./?slides=all#diaporama" data-show-all-link>Afficher toutes les slides</a></li>
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="alternatives.html">Alternatives textuelles</a></li>
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="accessibilite.html">Accessibilité</a></li>
+              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="assets/downloads/images-medias-opquast-v5-v2-slides.zip">Télécharger les slides (ZIP, 17 Mo)</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/dsfr/dsfr.module.min.js"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/@gouvfr/dsfr@1.14.4/dist/dsfr/dsfr.nomodule.min.js"></script>
+</body>
+</html>

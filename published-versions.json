@@ -77,11 +77,6 @@
     "date_maj": "2026-09-14"
   },
   {
-    "slug": "images-medias-opquast-v5",
-    "label": "Images et médias selon Opquast V5",
-    "date_publication": "2026-09-14"
-  },
-  {
     "slug": "donnees-personnelles-opquast-v5",
     "label": "Données personnelles selon Opquast V5",
     "date_publication": "2026-09-15"
@@ -193,5 +188,10 @@
     "slug": "dix-commandements-opquast-trois-cas",
     "label": "Atelier Opquast · Les dix commandements et trois cas de secours",
     "date_publication": "2026-12-06"
+  },
+  {
+    "slug": "images-medias-opquast-v5-v2",
+    "label": "Images et médias selon Opquast V5 - V2",
+    "date_publication": "2027-01-01"
   }
 ]

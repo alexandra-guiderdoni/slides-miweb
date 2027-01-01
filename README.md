@@ -136,7 +136,6 @@ Le HTML généré, le Markdown généré et le ZIP ne se corrigent pas à la mai
 - Sécurité selon Opquast V5 - version 4 : <https://alexandra-guiderdoni.github.io/slides-miweb/securite-opquast-v5-v4/>
 - Serveur et Performance selon Opquast - V2 : <https://alexandra-guiderdoni.github.io/slides-miweb/performance-opquast-v5-v2/>
 - Newsletter et qualité numérique selon Opquast V5 : <https://alexandra-guiderdoni.github.io/slides-miweb/newsletter-opquast-v5/>
-- Images et médias selon Opquast V5 : <https://alexandra-guiderdoni.github.io/slides-miweb/images-medias-opquast-v5/>
 - Données personnelles selon Opquast V5 : <https://alexandra-guiderdoni.github.io/slides-miweb/donnees-personnelles-opquast-v5/>
 - Internationalisation selon Opquast V5 - V2 : <https://alexandra-guiderdoni.github.io/slides-miweb/internationalisation-opquast-v5-v2/>
 - Nouveautés d’Opquast V5 : <https://alexandra-guiderdoni.github.io/slides-miweb/nouveautes-opquast-v5/>
@@ -153,17 +152,18 @@ Le HTML généré, le Markdown généré et le ZIP ne se corrigent pas à la mai
 - Identification et contact selon Opquast V5 : <https://alexandra-guiderdoni.github.io/slides-miweb/identification-contact-opquast-v5/>
 - Présentation selon Opquast V5 : <https://alexandra-guiderdoni.github.io/slides-miweb/presentation-opquast-v5/>
 - Structure et code selon Opquast V5 : <https://alexandra-guiderdoni.github.io/slides-miweb/structure-code-opquast-v5/>
+- Images et médias selon Opquast V5 - V2 : <https://alexandra-guiderdoni.github.io/slides-miweb/images-medias-opquast-v5-v2/>
 
-Dernier jeu inscrit au catalogue : `structure-code-opquast-v5/`.
-Son storyboard, ses prompts et la planche de la série se trouvent dans `structure-code-opquast-v5/source/`.
+Dernier jeu inscrit au catalogue : `images-medias-opquast-v5-v2/`.
+Son storyboard, ses sources et sa relecture se trouvent dans `images-medias-opquast-v5-v2/source/`.
 Le storyboard, les prompts et les vérifications de la série Liens et PDF se trouvent dans `liens-et-pdf-opquast-v5/source/`.
 
 Accès directs :
 
-- présentation plein écran : <https://alexandra-guiderdoni.github.io/slides-miweb/structure-code-opquast-v5/?projection=1#slide-01>
-- toutes les slides : <https://alexandra-guiderdoni.github.io/slides-miweb/structure-code-opquast-v5/?slides=all#diaporama>
-- alternatives textuelles et discours oral : <https://alexandra-guiderdoni.github.io/slides-miweb/structure-code-opquast-v5/alternatives.html>
-- page accessibilité : <https://alexandra-guiderdoni.github.io/slides-miweb/structure-code-opquast-v5/accessibilite.html>
+- présentation plein écran : <https://alexandra-guiderdoni.github.io/slides-miweb/images-medias-opquast-v5-v2/?projection=1#slide-01>
+- toutes les slides : <https://alexandra-guiderdoni.github.io/slides-miweb/images-medias-opquast-v5-v2/?slides=all#diaporama>
+- alternatives textuelles et discours oral : <https://alexandra-guiderdoni.github.io/slides-miweb/images-medias-opquast-v5-v2/alternatives.html>
+- page accessibilité : <https://alexandra-guiderdoni.github.io/slides-miweb/images-medias-opquast-v5-v2/accessibilite.html>
 
 ## Documents utiles
 

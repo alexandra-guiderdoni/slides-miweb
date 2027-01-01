@@ -6,7 +6,11 @@ import base64
 import hashlib
 import html
 import json
+import os
+import tempfile
 import re
+import sys
+import unicodedata
 import zipfile
 from pathlib import Path
 
@@ -69,15 +73,107 @@ DEFAULT_VERSION_INFO = {
 }
 
 
-def load_version_info() -> dict[str, str]:
+def load_version_info(path: Path = VARIANT_METADATA_PATH) -> dict:
     metadata = dict(DEFAULT_VERSION_INFO)
     metadata.update(VERSION_METADATA.get(VERSION_SLUG, {}))
-    if VARIANT_METADATA_PATH.is_file():
-        metadata.update(json.loads(VARIANT_METADATA_PATH.read_text(encoding="utf-8")))
+    if path.is_file():
+        declared = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(declared, dict):
+            raise ValueError("variant.json doit contenir un objet.")
+        for key in DEFAULT_VERSION_INFO:
+            if key in declared and (
+                not isinstance(declared[key], str) or not declared[key].strip()
+            ):
+                raise ValueError(f"variant.json : {key} doit être une chaîne non vide.")
+        metadata.update(declared)
     return metadata
 
 
 VERSION_INFO = load_version_info()
+
+ZIP_MAX_BYTES = 100 * 1024 * 1024
+DEFAULT_SLIDE_DIMENSIONS = {"width": 1672, "height": 941}
+
+
+def slide_dimensions(metadata: dict | None = None) -> tuple[int, int]:
+    """Largeur et hauteur attendues, déclarées dans variant.json ou par défaut."""
+    metadata = VERSION_INFO if metadata is None else metadata
+    declared = metadata.get("slide_dimensions", DEFAULT_SLIDE_DIMENSIONS)
+    sides = (
+        [declared.get("width"), declared.get("height")]
+        if isinstance(declared, dict)
+        else []
+    )
+    if not sides or any(type(side) is not int or side <= 0 for side in sides):
+        raise ValueError(
+            "variant.json : slide_dimensions doit porter width et height, deux entiers positifs."
+        )
+    return sides[0], sides[1]
+
+
+def png_dimensions(path: Path) -> tuple[int, int]:
+    """Lit la largeur et la hauteur réelles dans l’en-tête IHDR du PNG."""
+    with path.open("rb") as stream:
+        header = stream.read(24)
+    if len(header) < 24 or header[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR":
+        raise ValueError(f"{path.name} n’est pas une image PNG lisible.")
+    return int.from_bytes(header[16:20], "big"), int.from_bytes(header[20:24], "big")
+
+
+def download_parts(metadata=None, slug=None, total=None):
+    """Valide les noms et une partition continue avant toute écriture."""
+    metadata = VERSION_INFO if metadata is None else metadata
+    slug = VERSION_SLUG if slug is None else slug
+    if not isinstance(metadata, dict):
+        raise ValueError("variant.json doit contenir un objet.")
+    raw = metadata.get("download_parts")
+    if raw is None or raw == []:
+        return [{"filename": f"{slug}-slides.zip", "label": "Télécharger les slides",
+                 "first": 1, "last": total}]
+    if not isinstance(raw, list):
+        raise ValueError("download_parts doit être une liste de parties.")
+    parts, names, expected = [], set(), 1
+    for part in raw:
+        if not isinstance(part, dict):
+            raise ValueError("Chaque partie ZIP doit être un objet.")
+        filename, label = part.get("filename"), part.get("label")
+        first, last = part.get("first"), part.get("last")
+        if not isinstance(filename, str) or not re.fullmatch(r"[a-z0-9][a-z0-9._-]*\.zip", filename):
+            raise ValueError(f"Nom d’archive invalide : {filename!r}")
+        if filename in names:
+            raise ValueError(f"Nom d’archive dupliqué : {filename}")
+        if not isinstance(label, str) or not label.strip():
+            raise ValueError("Chaque partie ZIP doit porter un libellé non vide.")
+        if type(first) is not int or type(last) is not int or first != expected or last < first:
+            raise ValueError("Les parties ZIP doivent couvrir les slides dans l’ordre, sans trou ni doublon.")
+        names.add(filename)
+        expected = last + 1
+        parts.append({"filename": filename, "label": label.strip(), "first": first, "last": last})
+    if total is not None and expected != total + 1:
+        raise ValueError("Les parties ZIP doivent couvrir exactement toutes les slides.")
+    if parts[0]["filename"] != f"{slug}-slides.zip":
+        raise ValueError(f"La première archive doit s’appeler {slug}-slides.zip.")
+    return parts
+
+
+def download_label(part: dict, variant_dir: Path = ROOT) -> str:
+    """Indique le format et, si l’archive existe, son poids arrondi au Mo."""
+    label = re.sub(r"\s*\(ZIP\)$", "", part["label"].strip())
+    archive = variant_dir / "assets" / "downloads" / part["filename"]
+    if archive.is_file():
+        size = max(1, round(archive.stat().st_size / (1024 * 1024)))
+        return f"{label} (ZIP, {size} Mo)"
+    return f"{label} (ZIP)"
+
+
+def download_links(css_class: str, list_items: bool = False) -> str:
+    links = []
+    for part in download_parts():
+        link = (f'<a href="assets/downloads/{html.escape(part["filename"], quote=True)}" '
+                f'class="{css_class}" download>{html.escape(download_label(part))}</a>')
+        links.append(f"<li>{link}</li>" if list_items else link)
+    return "\n".join(links)
+
 
 SITE_TITLE = VERSION_INFO["site_title"]
 BASELINE = VERSION_INFO["baseline"]
@@ -155,7 +251,7 @@ CUSTOM_CSS = """
   border: 1px solid var(--border-default-grey);
   display: block;
   height: auto;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   width: 100%;
 }
 
@@ -280,13 +376,19 @@ CUSTOM_CSS = """
 """
 
 
+NO_SCRIPT_CSS = """
+.fr-collapse { visibility: visible !important; max-height: none !important; height: auto !important; overflow: visible !important; }
+.miweb-slide-controls, .miweb-projection-controls, [data-slide-accordions-toggle], [data-header-fullscreen] { display: none !important; }
+"""
+
 MAIN_JS = """
 (() => {
   const slides = Array.from(document.querySelectorAll("[data-slide-section]"));
   const summaryLinks = Array.from(document.querySelectorAll("[data-slide-link]"));
   const projectionLinks = Array.from(document.querySelectorAll("[data-projection-link]"));
   const showAllLinks = Array.from(document.querySelectorAll("[data-show-all-link]"));
-  const alternativeButtons = Array.from(document.querySelectorAll("[data-alternative-button]"));
+  const descriptionButtons = Array.from(document.querySelectorAll("[data-description-button]"));
+  const accordionCommands = Array.from(document.querySelectorAll("[data-slide-accordions-toggle]"));
   const previousButton = document.querySelector("[data-slide-previous]");
   const nextButton = document.querySelector("[data-slide-next]");
   const allButton = document.querySelector("[data-slide-all]");
@@ -300,6 +402,9 @@ MAIN_JS = """
   const total = slides.length;
   let currentIndex = getIndexFromHash();
   let allMode = false;
+  let persistentAccordionsOpen = false;
+  let accordionInitializationReady = false;
+  let slideshowInitialized = false;
   let wasProjectionActive = false;
   const projectionRequested = isProjectionRequested();
   const allSlidesRequested = isAllSlidesRequested();
@@ -355,11 +460,11 @@ MAIN_JS = """
     return title.textContent.replace(/^Slide \\d+\\s+-\\s+/, "").trim();
   }
 
-  function updateAlternativeAnchor() {
-    alternativeButtons.forEach((button) => {
-      if (button.id === "alternative-active") button.removeAttribute("id");
+  function updateDescriptionAnchor() {
+    descriptionButtons.forEach((button) => {
+      if (button.id === "description-active") button.removeAttribute("id");
     });
-    if (alternativeButtons[currentIndex]) alternativeButtons[currentIndex].id = "alternative-active";
+    if (descriptionButtons[currentIndex]) descriptionButtons[currentIndex].id = "description-active";
   }
 
   function updateButtons() {
@@ -477,6 +582,82 @@ MAIN_JS = """
     });
   }
 
+  function panelsForCommand(command) {
+    return command.getAttribute("aria-controls").trim().split(/\\s+/)
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+  }
+
+  function buttonForPanel(panel) {
+    return panel.parentElement.querySelector(`.fr-accordion__btn[aria-controls="${panel.id}"]`);
+  }
+
+  function renderAccordionCommandContext(command) {
+    const context = command.querySelector("[data-slide-accordions-context]");
+    const slideNumber = command.getAttribute("data-slide-number");
+    if (context) {
+      context.textContent = allMode ? ", description et discours oral de toutes les slides"
+        : `, description et discours oral de la slide ${slideNumber}`;
+    }
+  }
+
+  function renderAccordionCommandState(command, open) {
+    const label = command.querySelector("[data-slide-accordions-label]");
+    if (label) label.textContent = open ? "Fermer les accordéons" : "Ouvrir les accordéons";
+    renderAccordionCommandContext(command);
+    command.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function syncAccordionCommand(command) {
+    const panels = panelsForCommand(command);
+    const open = panels.length === 2 && panels.every((panel) => {
+      const button = buttonForPanel(panel);
+      return button && button.getAttribute("aria-expanded") === "true";
+    });
+    renderAccordionCommandState(command, open);
+  }
+
+  function syncAllAccordionCommands() {
+    accordionCommands.forEach(syncAccordionCommand);
+  }
+
+  function setPanelOpen(panel, open) {
+    const proxy = window.dsfr && window.dsfr(panel);
+    const collapse = proxy && proxy.collapse;
+    if (collapse) {
+      if (open) collapse.disclose();
+      else collapse.conceal();
+      return true;
+    }
+
+    const button = buttonForPanel(panel);
+    if (button) button.setAttribute("aria-expanded", open ? "true" : "false");
+    panel.classList.toggle("fr-collapse--expanded", open);
+    return false;
+  }
+
+  function setAccordionCommandOpen(command, open) {
+    const panels = panelsForCommand(command);
+    const dsfrHandled = panels.map((panel) => setPanelOpen(panel, open));
+    if (dsfrHandled.length === 2 && dsfrHandled.every((handled) => !handled)) {
+      requestAnimationFrame(() => syncAccordionCommand(command));
+    }
+  }
+
+  function setAllAccordionCommandsOpen(open) {
+    accordionCommands.forEach((command) => setAccordionCommandOpen(command, open));
+  }
+
+  function applyPersistentAccordionState(slide) {
+    const command = slide.querySelector("[data-slide-accordions-toggle]");
+    if (command) setAccordionCommandOpen(command, persistentAccordionsOpen);
+  }
+
+  function initializeAccordionCommands() {
+    accordionInitializationReady = true;
+    requestAnimationFrame(syncAllAccordionCommands);
+  }
+
   function setUrl(index, replace) {
     const hash = slideHash(index);
     if (window.location.hash === hash && !hasSlidesQuery()) return;
@@ -491,21 +672,30 @@ MAIN_JS = """
   }
 
   function showSlide(index, options = {}) {
+    const focusWasInSlide = slides[currentIndex].contains(document.activeElement);
     currentIndex = Math.max(0, Math.min(total - 1, index));
     allMode = false;
     applyVisibility();
-    updateAlternativeAnchor();
+    renderAccordionCommandContext(slides[currentIndex].querySelector("[data-slide-accordions-toggle]"));
+    if (slideshowInitialized || persistentAccordionsOpen) {
+      applyPersistentAccordionState(slides[currentIndex]);
+    }
+    slideshowInitialized = true;
+    updateDescriptionAnchor();
     updateButtons();
     updateStatus();
     if (options.updateUrl !== false) setUrl(currentIndex, options.replace === true);
-    if (options.focus === true && !isProjectionActive()) focusCurrentTitle();
+    if ((options.focus === true || focusWasInSlide) && !isProjectionActive()) focusCurrentTitle();
     moveFocusFromUnavailableProjectionTarget();
   }
 
   function showAllSlides() {
     allMode = true;
     applyVisibility();
-    updateAlternativeAnchor();
+    accordionCommands.forEach(renderAccordionCommandContext);
+    setAllAccordionCommandsOpen(persistentAccordionsOpen);
+    requestAnimationFrame(syncAllAccordionCommands);
+    updateDescriptionAnchor();
     updateButtons();
     updateStatus();
   }
@@ -533,7 +723,8 @@ MAIN_JS = """
   }
 
   function trackSwipe(event) {
-    if (!touchTracking || event.touches.length !== 1) return;
+    if (event.touches.length !== 1) { touchTracking = false; return; }
+    if (!touchTracking) return;
     const touch = event.touches[0];
     touchLastX = touch.clientX;
     touchLastY = touch.clientY;
@@ -609,6 +800,37 @@ MAIN_JS = """
     });
   });
 
+  accordionCommands.forEach((command) => {
+    command.addEventListener("click", () => {
+      const open = command.getAttribute("aria-expanded") !== "true";
+      persistentAccordionsOpen = open;
+      if (allMode) setAllAccordionCommandsOpen(open);
+      else setAccordionCommandOpen(command, open);
+    });
+
+    panelsForCommand(command).forEach((panel) => {
+      const scheduleSync = () => {
+        if (!accordionInitializationReady) return;
+        requestAnimationFrame(() => syncAccordionCommand(command));
+      };
+      panel.addEventListener("dsfr.disclose", scheduleSync);
+      panel.addEventListener("dsfr.conceal", scheduleSync);
+
+      const panelButton = buttonForPanel(panel);
+      if (panelButton) {
+        panelButton.addEventListener("click", () => {
+          if (!allMode) persistentAccordionsOpen = false;
+        });
+      }
+    });
+  });
+
+  if (document.readyState === "complete") {
+    initializeAccordionCommands();
+  } else {
+    window.addEventListener("load", initializeAccordionCommands, { once: true });
+  }
+
   fullscreenTarget.addEventListener("touchstart", startSwipe, { passive: true });
   fullscreenTarget.addEventListener("touchmove", trackSwipe, { passive: true });
   fullscreenTarget.addEventListener("touchend", endSwipe);
@@ -637,7 +859,8 @@ MAIN_JS = """
 
   document.addEventListener("keydown", (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (["INPUT", "TEXTAREA", "SELECT"].includes(event.target.tagName)) return;
+    if (!isProjectionActive() && (allMode || !fullscreenTarget.contains(event.target))) return;
+    if (event.target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(event.target.tagName)) return;
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       showSlide(currentIndex - 1, { focus: true });
@@ -685,7 +908,7 @@ def content_security_policy(extra_script: str = "") -> str:
         ("base-uri", ["'self'"]),
         ("object-src", ["'none'"]),
         ("script-src", script_sources),
-        ("style-src", ["'self'", "https://cdn.jsdelivr.net", csp_hash(CUSTOM_CSS)]),
+        ("style-src", ["'self'", "https://cdn.jsdelivr.net", csp_hash(CUSTOM_CSS), csp_hash(NO_SCRIPT_CSS)]),
         ("img-src", ["'self'", "data:", "https://cdn.jsdelivr.net"]),
         ("font-src", ["'self'", "https://cdn.jsdelivr.net", "data:"]),
         ("connect-src", ["'self'", "https://cdn.jsdelivr.net"]),
@@ -740,18 +963,75 @@ def require_non_empty_string(
     return value
 
 
-def require_visible_texts(slide_number: object, value: object) -> list[str]:
+def require_string_list(
+    slide_number: object, field_name: str, value: object
+) -> list[str]:
     if not isinstance(value, list) or not value:
         raise ValueError(
-            f"slides.json slide {slide_number} : champ textes_visibles doit être une liste non vide."
+            f"slides.json slide {slide_number} : champ {field_name} doit être une liste non vide."
         )
     for index, item in enumerate(value, start=1):
         if not isinstance(item, str) or not item.strip():
             raise ValueError(
                 "slides.json slide "
-                f"{slide_number} : textes_visibles[{index}] doit être une chaîne non vide."
+                f"{slide_number} : {field_name}[{index}] doit être une chaîne non vide."
             )
     return value
+
+
+def normalize_text(value: str) -> str:
+    """Neutralise casse, Unicode (NFKC), espaces, apostrophes et gras Markdown.
+
+    Les milliers sont soudés (10 000 devient 10_000) pour rester une seule donnée.
+    """
+    normalized = unicodedata.normalize("NFKC", value).casefold()
+    normalized = normalized.replace("’", "'").replace("**", "")
+    normalized = re.sub(
+        r"(?<!\d)\d{1,3}(?: \d{3})+(?!\d)",
+        lambda match: match.group().replace(" ", "_"),
+        normalized,
+    )
+    return re.sub(r"\s+", " ", normalized).strip()
+
+
+def contains_data(transcription: str, value: str) -> bool:
+    """Cherche une donnée entière : 10 n’est trouvé ni dans 100, ni dans 10 000 ou 10,5."""
+    needle = normalize_text(value)
+    if not needle:
+        return False
+    before = r"(?<!\w)" if needle[0].isalnum() else ""
+    after = r"(?!\w)" if needle[-1].isalnum() else ""
+    if needle[0].isdigit():
+        before += r"(?<!\d[.,])"
+    if needle[-1].isdigit():
+        after += r"(?![.,]\d)"
+    return re.search(before + re.escape(needle) + after, normalize_text(transcription)) is not None
+
+
+def has_message_section(transcription: str) -> bool:
+    """Repère une ligne, hors liste, qui introduit un « Message à retenir »."""
+    for line in transcription.splitlines():
+        if re.match(r"\s*(?:[-*]|\d+[.)])\s", line):
+            continue
+        title = normalize_text(re.sub(r"[#*_>]", "", line))
+        if re.fullmatch(r"message à retenir(?: ?:.*)?", title):
+            return True
+    return False
+
+
+def validate_transcription(slide: dict) -> None:
+    number, transcription = slide["numero"], slide["transcription"]
+    if has_message_section(transcription):
+        raise ValueError(
+            f"slides.json slide {number} : retirer la section « Message à retenir » de "
+            "transcription, le champ message est déjà publié séparément."
+        )
+    for value in require_string_list(number, "donnees_a_transcrire", slide["donnees_a_transcrire"]):
+        if not contains_data(transcription, value):
+            raise ValueError(
+                f"slides.json slide {number} : donnees_a_transcrire, "
+                f"{value!r} est absent de la transcription."
+            )
 
 
 def validate_slide_contract(slide: object, expected_numero: int) -> dict:
@@ -765,6 +1045,7 @@ def validate_slide_contract(slide: object, expected_numero: int) -> dict:
         "description",
         "textes_visibles",
         "message",
+        "donnees_a_transcrire",
         "transcription",
         "notes_orateur",
     }
@@ -784,10 +1065,60 @@ def validate_slide_contract(slide: object, expected_numero: int) -> dict:
         )
     for field_name in ("titre", "image", "alt", "description", "message"):
         require_non_empty_string(slide["numero"], field_name, slide[field_name])
-    require_visible_texts(slide["numero"], slide["textes_visibles"])
+    require_string_list(slide["numero"], "textes_visibles", slide["textes_visibles"])
     require_non_empty_string(slide["numero"], "transcription", slide["transcription"])
     require_non_empty_string(slide["numero"], "notes_orateur", slide["notes_orateur"])
+    validate_transcription(slide)
+    validate_rules_and_sources(slide)
+    distinct = [re.sub(r"\s+", " ", slide[field]).strip() for field in ("description", "transcription", "notes_orateur")]
+    if len(set(distinct)) != 3:
+        raise ValueError(f"Slide {slide['numero']} : description, transcription et discours doivent être distincts.")
     return slide
+
+
+OPQUAST_SOURCE_PATTERN = re.compile(r"https://checklists\.opquast\.com/fr/qualite-numerique/(\d+)")
+
+
+def validate_rules_and_sources(slide: dict) -> None:
+    """Les champs facultatifs regles et sources vont par paires, dans le même ordre."""
+    if "regles" not in slide and "sources" not in slide:
+        return
+    regles, sources = slide.get("regles", []), slide.get("sources", [])
+    number = slide["numero"]
+    if not isinstance(regles, list) or not isinstance(sources, list):
+        raise ValueError(f"slides.json slide {number} : regles et sources doivent être des listes.")
+    if len(regles) != len(sources):
+        raise ValueError(f"slides.json slide {number} : regles et sources n’ont pas la même longueur.")
+    for regle, source in zip(regles, sources):
+        if type(regle) is not int:
+            raise ValueError(f"slides.json slide {number} : règle {regle!r} doit être un entier.")
+        match = OPQUAST_SOURCE_PATTERN.fullmatch(source) if isinstance(source, str) else None
+        if match is None or int(match.group(1)) != regle:
+            raise ValueError(
+                f"slides.json slide {number} : la source {source!r} ne correspond pas à la règle {regle}."
+            )
+    if len(set(regles)) != len(regles):
+        raise ValueError(f"slides.json slide {number} : une règle est déclarée deux fois.")
+
+
+def render_sources_html(slide: dict, heading: str, indent: str) -> str:
+    """Liens vers les fiches officielles, précédés d’un saut de ligne, ou chaîne vide."""
+    pairs = list(zip(slide.get("regles", []), slide.get("sources", [])))
+    if not pairs:
+        return ""
+    items = "".join(
+        f'<li><a href="{esc(source)}">Règle Opquast {regle}</a></li>' for regle, source in pairs
+    )
+    return f"\n{indent}<{heading}>Règles Opquast de la slide</{heading}>\n{indent}<ul>{items}</ul>"
+
+
+def render_sources_markdown(slide: dict) -> list[str]:
+    pairs = list(zip(slide.get("regles", []), slide.get("sources", [])))
+    if not pairs:
+        return []
+    return ["### Règles Opquast de la slide", ""] + [
+        f"- [Règle Opquast {regle}]({source})" for regle, source in pairs
+    ] + [""]
 
 
 def validate_slides_root(slides: object) -> list[dict]:
@@ -801,9 +1132,26 @@ def load_slides() -> list[dict]:
     require_image_files = slides_path == SLIDES_PATH
     slides = json.loads(slides_path.read_text(encoding="utf-8"))
     slides = validate_slides_root(slides)
+    expected = slide_dimensions()
+    seen_images: dict[str, object] = {}
     for expected_numero, slide in enumerate(slides, start=1):
         slide = validate_slide_contract(slide, expected_numero)
-        resolve_slide_image_path(slide["image"], require_exists=require_image_files)
+        image_path = resolve_slide_image_path(
+            slide["image"], require_exists=require_image_files
+        )
+        if require_image_files and (actual := png_dimensions(image_path)) != expected:
+            raise ValueError(
+                f"slides.json slide {slide['numero']} : {slide['image']} mesure "
+                f"{actual[0]} x {actual[1]} pixels, attendu {expected[0]} x {expected[1]} "
+                "(slide_dimensions dans variant.json)."
+            )
+        archive_name = Path(slide["image"]).name
+        if archive_name in seen_images:
+            raise ValueError(
+                f"slides.json slide {slide['numero']} : image {slide['image']} déjà utilisée "
+                f"par la slide {seen_images[archive_name]} (même nom dans l’archive)."
+            )
+        seen_images[archive_name] = slide["numero"]
     return slides
 
 
@@ -866,14 +1214,12 @@ def header(
                 <li>
                   <a href="alternatives.html" class="fr-btn fr-icon-accessibility-line fr-btn--icon-left">Alternatives textuelles</a>
                 </li>
-                <li>
-                  <a href="assets/downloads/{ZIP_NAME}" class="fr-btn fr-icon-download-line fr-btn--icon-left" download>Télécharger les slides</a>
-                </li>
+                {download_links("fr-btn fr-icon-download-line fr-btn--icon-left", list_items=True)}
               </ul>
             </div>
           </div>
 """
-        menu = """    <div class="fr-header__menu fr-modal" id="modal-menu">
+        menu = """    <div class="fr-header__menu fr-modal" id="modal-menu" role="dialog" aria-label="Menu principal">
       <div class="fr-container">
         <button aria-controls="modal-menu" title="Fermer" type="button" class="fr-btn--close fr-btn">Fermer</button>
         <div class="fr-header__menu-links"></div>
@@ -915,27 +1261,31 @@ def footer(
     footer_baseline = BASELINE if version_context else ROOT_BASELINE
     latest_slug = root_latest_slug or ROOT_CATALOG_FALLBACK_SLUG
     latest_zip_name = root_latest_zip_name or f"{latest_slug}-slides.zip"
-    links = {
-        "Présentation plein écran": "./?projection=1#slide-01"
-        if version_context
-        else f"{latest_slug}/?projection=1#slide-01",
-        "Afficher toutes les slides": "./?slides=all#diaporama"
-        if version_context
-        else f"{latest_slug}/?slides=all#diaporama",
-        "Alternatives textuelles": "alternatives.html"
-        if version_context
-        else f"{latest_slug}/alternatives.html",
-        "Télécharger les slides": f"assets/downloads/{ZIP_NAME}"
-        if version_context
-        else f"{latest_slug}/assets/downloads/{latest_zip_name}",
-    }
+    links = [
+        ("Présentation plein écran", "./?projection=1#slide-01" if version_context else f"{latest_slug}/?projection=1#slide-01"),
+        ("Afficher toutes les slides", "./?slides=all#diaporama" if version_context else f"{latest_slug}/?slides=all#diaporama"),
+        ("Alternatives textuelles", "alternatives.html" if version_context else f"{latest_slug}/alternatives.html"),
+        ("Accessibilité", "accessibilite.html" if version_context else f"{latest_slug}/accessibilite.html"),
+    ]
+    metadata = VERSION_INFO
+    if not version_context:
+        metadata_path = REPO_ROOT / latest_slug / "variant.json"
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8")) if metadata_path.is_file() else {}
+    prefix = "" if version_context else f"{latest_slug}/"
+    for part in download_parts(metadata, VERSION_SLUG if version_context else latest_slug):
+        filename = part["filename"]
+        if not version_context and root_latest_zip_name and not metadata.get("download_parts"):
+            filename = root_latest_zip_name
+        variant_dir = ROOT if version_context else REPO_ROOT / latest_slug
+        links.append((download_label(dict(part, filename=filename), variant_dir),
+                      f"{prefix}assets/downloads/{filename}"))
     items = "\n".join(
         (
             f'              <li class="fr-footer__content-item"><a class="fr-footer__content-link" href="{esc(href)}"'
             f"{' data-projection-link' if version_context and label == 'Présentation plein écran' else ''}"
             f"{' data-show-all-link' if version_context and label == 'Afficher toutes les slides' else ''}>{esc(label)}</a></li>"
         )
-        for label, href in links.items()
+        for label, href in links
     )
     return f"""<footer role="contentinfo" class="fr-footer" id="footer">
     <div class="fr-container">
@@ -994,6 +1344,7 @@ def page(
   <title>{esc(full_title)}</title>
   {dsfr_assets()}
   <style>{CUSTOM_CSS}</style>
+  <noscript><style>{NO_SCRIPT_CSS}</style></noscript>
 </head>
 <body>
   {skiplinks(skip_links)}
@@ -1016,6 +1367,72 @@ def normalized_published_versions(
     return published_versions
 
 
+MOIS_FR = (
+    "janvier",
+    "février",
+    "mars",
+    "avril",
+    "mai",
+    "juin",
+    "juillet",
+    "août",
+    "septembre",
+    "octobre",
+    "novembre",
+    "décembre",
+)
+
+
+def format_date_fr(valeur: object) -> str:
+    """Formate une date ISO en date française, par exemple 1er juillet 2026."""
+    if not isinstance(valeur, str):
+        return ""
+    match = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", valeur.strip())
+    if not match:
+        return ""
+    annee, mois, jour = (int(part) for part in match.groups())
+    if not 1 <= mois <= 12:
+        return ""
+    quantieme = "1er" if jour == 1 else str(jour)
+    return f"{quantieme} {MOIS_FR[mois - 1]} {annee}"
+
+
+def tile_description(version: dict[str, str]) -> str:
+    """Décrit une tuile de l'accueil par ses dates de publication."""
+    publie = format_date_fr(version.get("date_publication"))
+    if not publie:
+        return "Présentation."
+    maj = format_date_fr(version.get("date_maj"))
+    if maj and maj != publie:
+        return f"Publié le {publie}, mis à jour le {maj}"
+    return f"Publié le {publie}"
+
+
+def root_display_versions(versions: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Place les deux séries récentes avant les jeux IGPDE sur l'accueil."""
+    first_igpde_slug = "introduction-et-idees-recues"
+    featured_slugs = ("liens-et-pdf-opquast-v5", "accessibilite-web-octobre")
+    if not any(version["slug"] == first_igpde_slug for version in versions):
+        return versions
+    featured = [
+        version
+        for slug in featured_slugs
+        for version in versions
+        if version["slug"] == slug
+    ]
+    if not featured:
+        return versions
+    remaining = [
+        version for version in versions if version["slug"] not in featured_slugs
+    ]
+    insert_at = next(
+        index
+        for index, version in enumerate(remaining)
+        if version["slug"] == first_igpde_slug
+    )
+    return remaining[:insert_at] + featured + remaining[insert_at:]
+
+
 def render_root(published_versions: list[dict[str, str]] | None = None) -> str:
     versions = normalized_published_versions(published_versions)
     latest_slug = versions[-1]["slug"] if versions else ROOT_CATALOG_FALLBACK_SLUG
@@ -1025,11 +1442,11 @@ def render_root(published_versions: list[dict[str, str]] | None = None) -> str:
           <div class="fr-tile fr-enlarge-link">
             <div class="fr-tile__body">
               <h3 class="fr-tile__title"><a href="{esc(version["slug"])}/">{esc(version["label"])}</a></h3>
-              <p class="fr-tile__desc">Slides accessibles au format web.</p>
+              <p class="fr-tile__desc">{esc(tile_description(version))}</p>
             </div>
           </div>
         </div>"""
-        for version in versions
+        for version in root_display_versions(versions)
     )
     body = f"""<main id="contenu" class="fr-container fr-py-6w">
     <div class="miweb-page-header">
@@ -1071,10 +1488,11 @@ def render_slide(slide: dict, total: int) -> str:
     number = slide["numero"]
     sid = slide_id(slide)
     caption = f"Slide {number} sur {total}"
-    transcription_label = (
-        f"Lire la transcription de la slide {number} - {slide['titre']}"
+    width, height = slide_dimensions()
+    description_label = (
+        f"Lire la description détaillée de la slide {number} - {slide['titre']}"
     )
-    button_id = ' id="alternative-active"' if number == 1 else ""
+    button_id = ' id="description-active"' if number == 1 else ""
     discours = f"""<section class="fr-accordion">
             <h4 class="fr-accordion__title">
               <button type="button" class="fr-accordion__btn" aria-expanded="false" aria-controls="discours-{sid}">Lire le discours oral de la slide {number} - {esc(slide["titre"])}</button>
@@ -1086,16 +1504,21 @@ def render_slide(slide: dict, total: int) -> str:
     return f"""      <section class="miweb-slide-section" id="{sid}" data-slide-section aria-labelledby="{sid}-title">
         <h3 class="miweb-slide-title" id="{sid}-title" data-slide-title tabindex="-1">Slide {number} - {esc(slide["titre"])}</h3>
         <figure class="miweb-slide-frame" role="figure" aria-label="{esc(caption)}">
-          <img src="{esc(slide["image"])}" alt="{esc(slide["alt"])}" width="1672" height="941" loading="{"eager" if number == 1 else "lazy"}" decoding="async">
+          <img src="{esc(slide["image"])}" alt="{esc(slide["alt"])}" width="{width}" height="{height}" loading="{"eager" if number == 1 else "lazy"}" decoding="async">
           <figcaption class="miweb-slide-caption">{esc(caption)}</figcaption>
         </figure>
+        <button type="button" class="fr-btn fr-btn--secondary fr-mb-2w" aria-expanded="false" aria-controls="description-{sid} discours-{sid}" data-slide-number="{number}" data-slide-accordions-toggle><span data-slide-accordions-label>Ouvrir les accordéons</span><span class="fr-sr-only" data-slide-accordions-context>, description et discours oral de la slide {number}</span></button>
         <div class="fr-accordions-group" data-fr-group="false">
           <section class="fr-accordion">
             <h4 class="fr-accordion__title">
-              <button{button_id} type="button" class="fr-accordion__btn" aria-expanded="false" aria-controls="alternative-{sid}" data-alternative-button>{esc(transcription_label)}</button>
+              <button{button_id} type="button" class="fr-accordion__btn" aria-expanded="false" aria-controls="description-{sid}" data-description-button>{esc(description_label)}</button>
             </h4>
-            <div id="alternative-{sid}" class="fr-collapse">
-              {render_transcription(slide)}
+            <div id="description-{sid}" class="fr-collapse">
+              {render_description(slide)}
+              <h5>Message à retenir</h5>
+              <p>{esc(slide["message"])}</p>
+              <h5>Textes affichés dans l’image</h5>
+              <ul>{"".join(f"<li>{esc(text)}</li>" for text in slide["textes_visibles"])}</ul>{render_sources_html(slide, "h5", "              ")}
             </div>
           </section>
           {discours}
@@ -1128,10 +1551,12 @@ def render_markdown_content(content: str, heading_offset: int = 2) -> str:
         def bare_url(match: re.Match[str]) -> str:
             url = match.group(1)
             suffix = ""
-            while url and url[-1] in ".,;:!?":
+            while url and (
+                url[-1] in ".,;:!?" or (url[-1] == ")" and url.count(")") > url.count("("))
+            ):
                 suffix = url[-1] + suffix
                 url = url[:-1]
-            safe_url = esc(url)
+            safe_url = url
             return f'<a href="{safe_url}">{safe_url}</a>{suffix}'
 
         rendered = re.sub(r"(?<![=\"'])(https://[^\s<]+)", bare_url, rendered)
@@ -1216,6 +1641,10 @@ def render_transcription(slide: dict, heading_offset: int = 2) -> str:
     return render_markdown_content(slide["transcription"], heading_offset)
 
 
+def render_description(slide: dict) -> str:
+    return f"<p>{esc(slide['description'])}</p>"
+
+
 def render_discours(slide: dict, heading_offset: int = 2) -> str:
     return render_markdown_content(slide["notes_orateur"], heading_offset)
 
@@ -1237,7 +1666,7 @@ def render_v1_index(slides: list[dict]) -> str:
         <button type="button" class="fr-btn fr-icon-arrow-right-line fr-btn--icon-right" data-slide-next>Suivante</button>
         <button type="button" class="fr-btn fr-btn--secondary" aria-pressed="false" data-slide-fullscreen>Activer le plein écran</button>
         <button type="button" class="fr-btn fr-btn--secondary" aria-pressed="false" data-slide-all>Afficher toutes les slides</button>
-        <a class="fr-btn fr-btn--secondary fr-icon-download-line fr-btn--icon-left" href="assets/downloads/{ZIP_NAME}" download>Télécharger les slides au format ZIP</a>
+        {download_links("fr-btn fr-btn--secondary fr-icon-download-line fr-btn--icon-left")}
       </nav>
       <div class="miweb-projection-controls" role="group" aria-label="Contrôles de projection" data-projection-controls>
         <button type="button" class="fr-btn fr-btn--secondary fr-icon-arrow-left-line fr-btn--icon-left" aria-label="Slide précédente" data-projection-previous>Précédente</button>
@@ -1254,7 +1683,7 @@ def render_v1_index(slides: list[dict]) -> str:
         ("Accéder au contenu", "#contenu"),
         ("Accéder au sommaire", "#sommaire"),
         ("Accéder au diaporama", "#diaporama"),
-        ("Accéder aux alternatives", "#alternative-active"),
+        ("Accéder aux descriptions détaillées", "#description-active"),
         ("Accéder au pied de page", "#footer"),
     ]
     return page(SITE_TITLE, body, skip, True, MAIN_JS, slideshow_context=True)
@@ -1269,10 +1698,14 @@ def render_alternatives(slides: list[dict]) -> str:
         <p><a class="fr-link" href="./#{sid}">Voir la slide {slide["numero"]} dans le diaporama</a></p>
         <h3>Alternative textuelle</h3>
         <p>{esc(slide["alt"])}</p>
+        <h3>Description détaillée du visuel</h3>
+        {render_description(slide)}
+        <h3>Message à retenir</h3>
+        <p>{esc(slide["message"])}</p>
         <h3>Transcription</h3>
         {render_transcription(slide, heading_offset=1)}
         <h3>Discours oral</h3>
-        {render_discours(slide, heading_offset=1)}
+        {render_discours(slide, heading_offset=1)}{render_sources_html(slide, "h3", "        ")}
       </section>""")
     body = f"""<main id="contenu" class="fr-container fr-py-4w miweb-text-page">
     {breadcrumb("Alternatives textuelles")}
@@ -1294,8 +1727,6 @@ def render_accessibility() -> str:
     <h1>Accessibilité</h1>
     <p class="fr-badge fr-badge--warning">Accessibilité : non auditée</p>
     <dl>
-      <dt>Date</dt>
-      <dd>Juin 2026</dd>
       <dt>Périmètre</dt>
       <dd>{esc(VERSION_SLUG)}</dd>
     </dl>
@@ -1326,6 +1757,14 @@ def render_markdown(slides: list[dict]) -> str:
                 "",
                 slide["alt"],
                 "",
+                "### Description détaillée du visuel",
+                "",
+                slide["description"],
+                "",
+                "### Message à retenir",
+                "",
+                slide["message"],
+                "",
                 "### Transcription",
                 "",
             ]
@@ -1334,6 +1773,7 @@ def render_markdown(slides: list[dict]) -> str:
         parts.extend(["", "### Discours oral", ""])
         parts.extend(shift_markdown_headings(slide["notes_orateur"], 1).splitlines())
         parts.append("")
+        parts.extend(render_sources_markdown(slide))
     return "\n".join(parts)
 
 
@@ -1353,23 +1793,54 @@ SOURCE_DESCRIPTIONS = {
 }
 
 
+SOURCE_DIR_DESCRIPTIONS = {
+    "prompts": "prompts de génération des images, un par slide",
+}
+
+
 def describe_source_file(path: Path) -> str:
     return SOURCE_DESCRIPTIONS.get(path.name, "source conservée pour traçabilité.")
+
+
+def traceable_files(directory: Path) -> list[Path]:
+    """Fichiers sources utiles, sans fichiers cachés, caches ni artefacts locaux."""
+    return sorted(
+        path
+        for path in directory.rglob("*")
+        if path.is_file()
+        and path.suffix not in {".pyc", ".pyo"}
+        and path.name not in {"Thumbs.db", "desktop.ini"}
+        and not any(
+            part.startswith(".") or part == "__pycache__"
+            for part in path.relative_to(directory).parts
+        )
+    )
 
 
 def render_source_entries() -> str:
     if not SOURCE_DIR.is_dir():
         return "- Aucun fichier source local n’est présent."
-    source_files = sorted(path for path in SOURCE_DIR.iterdir() if path.is_file())
-    if not source_files:
-        return "- Aucun fichier source local n’est présent."
-    return "\n".join(
-        f"- `source/{path.name}` : {describe_source_file(path)}"
-        for path in source_files
+    files = traceable_files(SOURCE_DIR)
+    source_files = [path for path in files if path.parent == SOURCE_DIR]
+    source_dirs = sorted(
+        {SOURCE_DIR / path.relative_to(SOURCE_DIR).parts[0] for path in files} - set(source_files)
     )
+    if not files:
+        return "- Aucun fichier source local n’est présent."
+    entries = [f"- `source/{path.name}` : {describe_source_file(path)}" for path in source_files]
+    for directory in source_dirs:
+        count = len(traceable_files(directory))
+        description = SOURCE_DIR_DESCRIPTIONS.get(directory.name, "fichiers conservés pour traçabilité")
+        entries.append(f"- `source/{directory.name}/` : {description} ({count} fichiers).")
+    return "\n".join(entries)
 
 
 def render_readme() -> str:
+    archive_list = "; ".join(
+        f"`assets/downloads/{part['filename']}`" +
+        (f" (slides {part['first']} à {part['last']})" if part['last'] is not None else "")
+        for part in download_parts()
+    )
     return f"""# {VERSION_SLUG}
 
 Site statique GitHub Pages pour les slides accessibles « {SITE_TITLE} ».
@@ -1387,19 +1858,19 @@ Depuis ce répertoire :
 python3 build.py
 ```
 
-Le script lit `slides.json` et génère `index.html`, `alternatives.html`, `accessibilite.html`, `alternatives.md` et `assets/downloads/{ZIP_NAME}`. Chaque slide dispose d’une transcription descriptive et d’un discours oral distincts.
+Le script lit `slides.json` et génère `index.html`, `alternatives.html`, `accessibilite.html`, `alternatives.md` et les archives suivantes : {archive_list}. Chaque archive contient aussi `alternatives.md` et reste sous 100 Mio pour GitHub Pages. Le découpage éventuel est défini dans `variant.json`. Chaque slide dispose d’une alternative courte, d’une description détaillée du visuel, d’une transcription descriptive et d’un discours oral distincts. La présentation affiche deux accordéons : description détaillée, complétée par le message à retenir et les textes affichés dans l’image, et discours oral ; la transcription descriptive reste aussi disponible dans les alternatives.
 
 ## {SOURCE_LABEL}
 
 {render_source_entries()}
-- `slides.json` : titres, alternatives textuelles, transcriptions descriptives, discours oraux et références associés aux images publiées.
+- `slides.json` : titres, alternatives textuelles, descriptions détaillées, transcriptions descriptives, discours oraux et références associés aux images publiées.
 
 ## Vérifications attendues
 
 - les images listées dans `slides.json` sont présentes dans `assets/slides/` ;
 - aucun lien `href="#"` n’est généré ;
 - la page principale reste lisible sans JavaScript ;
-- les alternatives textuelles, transcriptions et discours oraux sont aussi disponibles dans `alternatives.html` et `alternatives.md`.
+- les alternatives textuelles, descriptions détaillées, transcriptions et discours oraux sont aussi disponibles dans `alternatives.html` et `alternatives.md`.
 """
 
 
@@ -1413,27 +1884,91 @@ def write_zip_entry(
     archive.writestr(info, source_path.read_bytes())
 
 
-def write_zip(slides: list[dict]) -> None:
+def write_zip(slides: list[dict], alternatives_text: str | None = None) -> None:
+    parts = download_parts(total=len(slides))
+    if alternatives_text is None:
+        alternatives_text = (ROOT / "alternatives.md").read_text(encoding="utf-8")
     DOWNLOADS_DIR.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(ZIP_PATH, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        for slide in slides:
-            image_path = resolve_slide_image_path(slide["image"])
-            write_zip_entry(archive, image_path, image_path.name)
-        write_zip_entry(archive, ROOT / "alternatives.md", "alternatives.md")
+    with tempfile.TemporaryDirectory(prefix=".archives-", dir=DOWNLOADS_DIR) as temporary:
+        prepared = []
+        for part in parts:
+            staged = Path(temporary) / part["filename"]
+            with zipfile.ZipFile(staged, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+                for slide in slides:
+                    if part["first"] <= slide["numero"] <= part["last"]:
+                        image_path = resolve_slide_image_path(slide["image"])
+                        write_zip_entry(archive, image_path, image_path.name)
+                info = zipfile.ZipInfo("alternatives.md", ZIP_TIMESTAMP)
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.create_system = 3
+                info.external_attr = 0o644 << 16
+                archive.writestr(info, alternatives_text.encode("utf-8"))
+            if staged.stat().st_size >= ZIP_MAX_BYTES:
+                raise ValueError(f"Archive trop volumineuse pour GitHub : {staged.name}")
+            prepared.append(staged)
+        for staged in prepared:
+            os.replace(staged, DOWNLOADS_DIR / staged.name)
+    remove_stale_archives(DOWNLOADS_DIR, VERSION_SLUG, {part["filename"] for part in parts})
+
+
+def remove_stale_archives(directory: Path, slug: str, keep: set[str]) -> list[str]:
+    """Supprime les archives du jeu qui ne font plus partie du découpage courant."""
+    removed = []
+    for path in sorted(directory.glob(f"{slug}-slides*.zip")):
+        if path.name not in keep:
+            path.unlink()
+            removed.append(path.name)
+    return removed
+
+
+def write_text_atomic(path: Path, content: str) -> None:
+    temporary = path.with_name(f".{path.name}.tmp")
+    try:
+        temporary.write_text(content, encoding="utf-8")
+        os.replace(temporary, path)
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
+
+
+def warn_if_generator_changed() -> None:
+    """Signale, sans bloquer, un générateur modifié depuis la création du jeu."""
+    provenance = VERSION_INFO.get("generator_provenance")
+    if not isinstance(provenance, dict):
+        return
+    actual = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    if provenance.get("build_sha256") != actual:
+        print(
+            "Avertissement : build.py diffère de l’empreinte build_sha256 enregistrée "
+            "à la création du jeu (variant.json).",
+            file=sys.stderr,
+        )
 
 
 def main() -> None:
+    warn_if_generator_changed()
     slides = load_slides()
+    download_parts(total=len(slides))
+    alternatives_md = render_markdown(slides)
+    # L’archive contient alternatives.md ; les pages annoncent ensuite son poids réel.
+    write_zip(slides, alternatives_md)
+    outputs = {
+        "index.html": render_v1_index(slides),
+        "alternatives.html": render_alternatives(slides),
+        "accessibilite.html": render_accessibility(),
+        "alternatives.md": alternatives_md,
+        "README.md": render_readme(),
+    }
+    for name, content in outputs.items():
+        write_text_atomic(ROOT / name, content)
 
-    (ROOT / "index.html").write_text(render_v1_index(slides), encoding="utf-8")
-    (ROOT / "alternatives.html").write_text(
-        render_alternatives(slides), encoding="utf-8"
-    )
-    (ROOT / "accessibilite.html").write_text(render_accessibility(), encoding="utf-8")
-    (ROOT / "alternatives.md").write_text(render_markdown(slides), encoding="utf-8")
-    (ROOT / "README.md").write_text(render_readme(), encoding="utf-8")
-    write_zip(slides)
+
+def cli() -> None:
+    try:
+        main()
+    except (ValueError, OSError, TypeError, KeyError) as error:
+        raise SystemExit(f"Erreur : {error}")
 
 
 if __name__ == "__main__":
-    main()
+    cli()

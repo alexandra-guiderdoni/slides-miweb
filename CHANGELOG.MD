@@ -2,6 +2,7 @@
 
 ## 2027-01-01
 
+- Publication de « Images et médias selon Opquast V5 - V2 » : 15 slides, mêmes images que la première version. Les valeurs du graphique (100, 125, 145 et 180) et les seuils de la règle 126 (animation de plus de 5 secondes, son de plus de 3 secondes) figurent désormais dans les transcriptions et les notes ; notes orales réécrites, alternatives revues et liens vers les fiches officielles ajoutés. Quatre défauts d’image conservés sont consignés dans `source/relecture.md`. La première version est retirée du site et du catalogue, à la demande d’Alex ; elle reste consultable dans l’historique Git. Ce jeu devient le dernier inscrit au catalogue (#5).
 - Matrice, pour les futurs jeux seulement : le message à retenir est aussi publié dans la présentation, et le build refuse sa répétition dans la transcription ; la taille réelle de chaque PNG est contrôlée face à `slide_dimensions` ; le nouveau champ obligatoire `donnees_a_transcrire` doit se retrouver dans la transcription ; les fichiers cachés et les caches ne figurent plus dans le README généré ; `variant.json` garde l’empreinte du générateur copié. Les jeux déjà publiés conservent leur générateur (#11).
 
 ## 2026-11-08

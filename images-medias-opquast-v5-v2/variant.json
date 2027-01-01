@@ -1,0 +1,17 @@
+{
+  "site_title": "Images et médias selon Opquast V5 - V2",
+  "baseline": "Formation MiWeb",
+  "version_label": "Version 2 - 15 slides, règles 116 à 127",
+  "diaporama_title": "Images et médias selon Opquast V5",
+  "site_description": "Support de formation sur la rubrique Opquast V5 « Images et médias », avec des exemples d’accès, de sobriété et de contrôle des médias.",
+  "source_label": "Sources du support",
+  "slide_dimensions": {
+    "width": 1672,
+    "height": 941
+  },
+  "generator_provenance": {
+    "source": "matrice-slide-ai",
+    "schema_version": 1,
+    "build_sha256": "7d248e90822d17a8a09bc248b7417ce46d446c1dbe11a8958b99961095636795"
+  }
+}
