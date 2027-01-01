@@ -20,6 +20,7 @@ Le script lit `slides.json` et génère `index.html`, `alternatives.html`, `acce
 ## Sources de la série Navigation 360
 
 - `source/contact-sheet-navigation-360.png` : source conservée pour traçabilité.
+- `source/edition.md` : source conservée pour traçabilité.
 - `source/imagegen-receipt.tsv` : source conservée pour traçabilité.
 - `source/storyboard.md` : storyboard utilisé pour générer la variante.
 - `slides.json` : titres, alternatives textuelles, transcriptions descriptives, discours oraux et références associés aux images publiées.

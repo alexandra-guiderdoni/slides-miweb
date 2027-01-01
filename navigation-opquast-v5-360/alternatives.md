@@ -30,7 +30,7 @@ Se situer. Accéder. Retrouver. Agir. Garder la main.
 
 ### Discours oral
 
-#### Enjeu
+#### Naviguer, c'est plus qu'utiliser un menu
 
 - Naviguer ne se réduit pas à utiliser un menu.
 - L'utilisateur doit pouvoir comprendre sa position, atteindre l'information, accomplir son action et conserver la maîtrise de l'interface.
@@ -108,7 +108,7 @@ Pas de porte inutile.
 
 ### Discours oral
 
-#### Situation
+#### Accéder directement au contenu demandé
 
 - Un lien vers un contenu public doit conduire directement à cette ressource.
 - Un écran d'accueil temporaire, un avertissement injustifié ou une étape sans utilité retarde le parcours.
@@ -116,7 +116,6 @@ Pas de porte inutile.
 ##### Impact du non-respect
 
 - L'utilisateur subit un clic et une attente avant d'atteindre ce qu'il a demandé.
-- Cette rupture augmente le risque d'abandon.
 
 ##### Ce que garantit la règle
 
@@ -152,14 +151,14 @@ L'accueil reste un point de réorientation.
 
 ### Discours oral
 
-#### Situation
+#### Revenir à l'accueil depuis une page intérieure
 
 - Une personne arrive souvent par un moteur de recherche, un message ou un favori, sans passer par l'accueil.
 - Depuis cette page intérieure, elle doit disposer d'un moyen explicite de revenir au point de départ du service.
 
 ##### Impact du non-respect
 
-- En cas de désorientation, la personne doit chercher un autre moyen de revenir et risque de quitter le site.
+- En cas de désorientation, la personne doit chercher un autre moyen de revenir à l'accueil.
 
 ##### Ce que garantit la règle
 
@@ -292,7 +291,7 @@ Les zones utiles sont atteintes directement.
 
 ### Discours oral
 
-#### Situation
+#### Éviter de retraverser les blocs répétés
 
 - Une navigation linéaire rencontre d'abord l'en-tête, le menu et les autres blocs répétés.
 - Sans raccourci, ce trajet recommence à chaque changement de page.
@@ -379,7 +378,7 @@ Il est possible de relancer une recherche depuis sa page de résultats.
 
 #### Impact
 
-Il faut refaire ou abandonner la recherche.
+Il faut refaire la recherche.
 
 #### Garantie
 
@@ -436,7 +435,7 @@ Le focus est le pointeur du clavier.
 
 ### Discours oral
 
-#### Situation
+#### Savoir quel élément est actif
 
 - Au clavier, le focus indique quel lien, bouton ou champ recevra la prochaine action.
 - S'il est supprimé ou masqué, le déplacement continue mais sa position n'est plus perceptible.
@@ -483,7 +482,7 @@ Atteindre ne suffit pas.
 
 ### Discours oral
 
-#### Situation
+#### Agir au clavier, pas seulement se déplacer
 
 - Recevoir le focus n'est que la première étape.
 - Le composant doit aussi pouvoir être ouvert, modifié, validé ou fermé avec les commandes clavier adaptées.
@@ -526,7 +525,7 @@ Prévisible du début à la fin.
 
 ### Discours oral
 
-#### Situation
+#### Un déplacement logique avec la touche Tab
 
 - Chaque appui sur Tab déplace le focus vers un nouvel élément interactif.
 - La progression doit rester compréhensible par rapport au contenu et cohérente d'une page à l'autre.
@@ -569,7 +568,7 @@ Naviguer ne doit pas faire surgir.
 
 ### Discours oral
 
-#### Situation
+#### Aucune fenêtre ouverte automatiquement
 
 - Le simple fait de naviguer dans le site ne doit pas déclencher automatiquement une fenêtre supplémentaire du navigateur.
 - La personne doit retrouver le contenu demandé dans un contexte prévisible.
@@ -716,7 +715,7 @@ Le temps imposé doit être annoncé.
 
 ### Discours oral
 
-#### Situation
+#### Annoncer la limite de temps avant l'action
 
 - Une action, une donnée ou un accès peut n'être disponible que pendant une durée limitée.
 - L'utilisateur doit connaître l'existence de cette limite et sa durée avant de commencer.
@@ -767,7 +766,7 @@ Je sais où je suis. Je peux avancer. Je garde la main.
 
 ### Discours oral
 
-#### Résultat attendu
+#### Ce que les vingt règles permettent
 
 - La personne comprend où elle se trouve et peut revenir à un point connu.
 - Elle atteint les zones utiles et dispose de plusieurs chemins pour retrouver l'information.
