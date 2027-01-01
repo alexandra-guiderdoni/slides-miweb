@@ -22,7 +22,7 @@ Références historiques : [audit initial](audits/revue-2026-10-28-ecommerce-opq
 
 ## Règle à retenir
 
-La description détaillée, la transcription descriptive et le discours oral sont trois champs obligatoires et distincts de `slides.json`. La présentation affiche deux accordéons : description détaillée et discours oral. Dans la matrice actuelle, la description donne aussi les textes affichés dans l’image ; la transcription reste disponible dans les alternatives HTML et Markdown. Les anciens jeux conservent leur générateur. Les liens HTTPS des notes doivent rester cliquables ; la CSP statique utilise des empreintes SHA-256 et le retour navigateur restaure le mode « toutes les slides ».
+La description détaillée, la transcription descriptive et le discours oral sont trois champs obligatoires et distincts de `slides.json`. La présentation affiche deux accordéons : description détaillée et discours oral. Dans la matrice actuelle, la description donne aussi le message à retenir et les textes affichés dans l’image ; la transcription reste disponible dans les alternatives HTML et Markdown. Les anciens jeux conservent leur générateur. Les liens HTTPS des notes doivent rester cliquables ; la CSP statique utilise des empreintes SHA-256 et le retour navigateur restaure le mode « toutes les slides ».
 
 Un jeu de slides est un dossier autonome. Il contient ses images, ses alternatives textuelles, son storyboard source, son générateur et ses archives ZIP.
 

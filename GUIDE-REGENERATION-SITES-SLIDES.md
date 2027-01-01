@@ -138,6 +138,7 @@ Chaque entrée doit contenir :
     "Texte visible 2"
   ],
   "message": "Message à retenir.",
+  "donnees_a_transcrire": ["Contenu affiché"],
   "transcription": "### Idée principale\n\nContenu affiché sur la slide.",
   "notes_orateur": "### Situation utilisateur\n\n- Première idée.\n- Deuxième idée.\n\n### Transition\n\n- Phrase vers l’idée suivante."
 }
@@ -152,12 +153,13 @@ Règles :
 - `description` décrit la scène, la structure et les informations utiles non portées par l’alt court ;
 - `textes_visibles` reprend les textes de la slide, sans corriger silencieusement le sens ;
 - `message` formule l’idée à retenir sans inventer de conclusion ;
-- `transcription` restitue le contenu affiché et sa structure ;
+- `donnees_a_transcrire` liste les informations indispensables, que le build doit retrouver dans la transcription ;
+- `transcription` restitue le contenu affiché et sa structure, sans section « Message à retenir » ;
 - `notes_orateur` complète la transcription sans la répéter et reste directement prononçable.
 
 ## Discours oral et cohérence des exports
 
-La description détaillée, la transcription descriptive et le discours oral sont trois champs obligatoires et distincts de `slides.json`. La présentation actuelle affiche exactement deux accordéons : description détaillée, complétée par les textes visibles de l’image, et discours oral. La transcription reste dans `alternatives.html` et `alternatives.md`, aux côtés des autres contenus associés. Les anciens jeux conservent leur générateur. Pour les sources, préférer un lien explicite au format [libellé de la source](https://exemple.fr/source) ; une URL HTTPS en clair est aussi cliquable en HTML. Le balisage **gras** est rendu sémantiquement.
+La description détaillée, la transcription descriptive et le discours oral sont trois champs obligatoires et distincts de `slides.json`. La présentation actuelle affiche exactement deux accordéons : description détaillée, complétée par le message à retenir et les textes visibles de l’image, et discours oral. La transcription reste dans `alternatives.html` et `alternatives.md`, aux côtés des autres contenus associés. Les anciens jeux conservent leur générateur. Pour les sources, préférer un lien explicite au format [libellé de la source](https://exemple.fr/source) ; une URL HTTPS en clair est aussi cliquable en HTML. Le balisage **gras** est rendu sémantiquement.
 
 Vérifier au navigateur qu’un retour ou une avance vers une URL ?slides=all réaffiche toutes les slides. La CSP des pages statiques doit autoriser les scripts et styles intégrés par empreintes SHA-256, sans nonce fixe.
 
@@ -353,6 +355,8 @@ Une série Opquast essentielle est terminée seulement si :
 ## Métadonnées du jeu
 
 La création écrit `variant.json` avec les libellés publics du jeu. `site_title` reste le titre interne de la présentation. Le champ optionnel `catalog_label` remplace uniquement le libellé de la tuile d’accueil lors du passage de `publish_variant.py`. Adapter ces métadonnées seulement si le titre, la description, le libellé de source ou le libellé de catalogue doivent changer.
+
+`slide_dimensions` fixe la taille attendue des images et `generator_provenance` garde l’empreinte du générateur copié : voir [le README de la matrice](matrice-slide-ai/README.md#dimensions-et-provenance).
 
 Ne plus modifier `PUBLISHED_VERSIONS`, `LATEST_VERSION_SLUG` ou `ROOT_CATALOG_BOOTSTRAP` dans un `build.py` de variante pour publier l’accueil racine. Le catalogue racine appartient à `published-versions.json` et se met à jour avec `publish_variant.py`. Dans la matrice, `ROOT_CATALOG_BOOTSTRAP` sert seulement de graine de compatibilité si le catalogue racine n’existe pas encore.
 
@@ -698,7 +702,7 @@ Ne pas considérer le push comme preuve suffisante. Après GitHub Pages, ouvrir 
 - [ ] Pour une série Opquast essentielle, les prompts complets et leurs critères de rejet sont conservés dans `source/prompts/`.
 - [ ] Pour une série Opquast essentielle, chaque image a été contrôlée en résolution originale et comparée à sa liste blanche.
 - [ ] Pour une série Opquast, `scripts/check_notes_orales_opquast.py <dossier>` passe.
-- [ ] Chaque image a un `alt`, une `description`, des `textes_visibles` et un `message`.
+- [ ] Chaque image a un `alt`, une `description`, des `textes_visibles`, un `message` et des `donnees_a_transcrire` relues à l’écran.
 - [ ] `build.py` a été lancé.
 - [ ] Le build ordinaire n’a pas publié l’accueil racine.
 - [ ] `alternatives.html` et `alternatives.md` existent.

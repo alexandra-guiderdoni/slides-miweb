@@ -74,6 +74,9 @@ class SiteContractsTest(unittest.TestCase):
             if requires_local_images:
                 self.assertTrue(image_path.is_file(), image_path)
                 self.assertGreater(image_path.stat().st_size, 1000)
+                self.assertEqual(
+                    self.build.slide_dimensions(), self.build.png_dimensions(image_path)
+                )
             self.assertLessEqual(len(slide["alt"]), 80)
             self.assertTrue(slide["description"])
             self.assertTrue(slide["textes_visibles"])
@@ -186,7 +189,7 @@ class SiteContractsTest(unittest.TestCase):
         ]
         self.assertEqual(len(self.slides), len(slide_images))
         self.assertEqual(
-            {("1672", "941")},
+            {tuple(str(side) for side in self.build.slide_dimensions())},
             {(image.get("width"), image.get("height")) for image in slide_images},
         )
         for image in slide_images:
@@ -615,7 +618,7 @@ class SiteContractsTest(unittest.TestCase):
         if not source_dir.is_dir():
             self.skipTest("Aucun dossier source.")
         cited = re.findall(r"`source/([^`]+)`", self.readme)
-        for path in sorted(p for p in source_dir.rglob("*") if p.is_file()):
+        for path in self.build.traceable_files(source_dir):
             relative = path.relative_to(source_dir).as_posix()
             with self.subTest(source=relative):
                 self.assertTrue(
@@ -633,6 +636,108 @@ class SiteContractsTest(unittest.TestCase):
             for text in slide["textes_visibles"]:
                 with self.subTest(slide=slide["numero"], text=text):
                     self.assertIn(re.sub(r"\s+", " ", text).strip(), transcription)
+
+    def test_message_is_published_once_in_every_export(self):
+        message = "Un <message> témoin."
+        slide = dict(self.slides[0], message=message, transcription="Texte témoin.")
+        for page in (
+            self.build.render_slide(slide, 1),
+            self.build.render_alternatives([slide]),
+        ):
+            self.assertEqual(1, page.count(html.escape(message, quote=True)))
+            self.assertEqual(1, page.count("Message à retenir"))
+        markdown = self.build.render_markdown([slide])
+        self.assertEqual(1, markdown.count(message))
+        self.assertEqual(1, markdown.count("Message à retenir"))
+
+    def test_transcription_cannot_repeat_the_message_section(self):
+        base = self.slides[0]
+        for title in (
+            "### Message à retenir",
+            "## MESSAGE  À RETENIR :",
+            "#### **Message a\u0300 retenir**",
+            "**Message à retenir**",
+            "**Message à retenir :**",
+            "**Message à retenir :** Autre texte.",
+            "### Message à retenir : autre texte",
+            "Message à retenir :",
+            "__Message à retenir__",
+            "> Message à retenir",
+        ):
+            with self.subTest(title=title):
+                slide = dict(base, transcription=f"{base['transcription']}\n\n{title}\n\nTexte.")
+                with self.assertRaisesRegex(ValueError, "Message à retenir"):
+                    self.build.validate_slide_contract(slide, base["numero"])
+        for allowed in ("- Message à retenir", "Le message à retenir est affiché en bas."):
+            with self.subTest(allowed=allowed):
+                slide = dict(base, transcription=f"{base['transcription']}\n\n{allowed}")
+                self.build.validate_slide_contract(slide, base["numero"])
+
+    def test_required_data_must_appear_in_the_transcription(self):
+        base = self.slides[0]
+        cases = (
+            ("100", "Agrandir à 100 %.", True),
+            ("100", "Agrandir à 1000 %.", False),
+            ("1", "Un interligne de 1,5.", False),
+            ("1,5", "Un interligne de 1,5.", True),
+            ("100", "Agrandir à 100.", True),
+            ("150 k€ / AN", "Minimum 150\u00a0K€ /\nan.", True),
+            ("e\u0301te\u0301", "Durant l’Été.", True),
+            ("180", "Valeurs 100, 125 et 145.", False),
+            ("10", "Budget de 10 000 euros.", False),
+            ("10", "Budget de 10\u202f000 euros.", False),
+            ("000", "Budget de 10 000 euros.", False),
+            ("150", "Budget de 1 150 euros.", False),
+            ("10 000", "Budget de 10\u00a0000 euros.", True),
+            ("2026", "En 2026 150 personnes.", True),
+            ("150", "Étape 1\n150 personnes.", True),
+            ("175 K€", "Un coût de **175** K€.", True),
+            ("l'offre", "Gouvernance de l’offre.", True),
+        )
+        for value, transcription, accepted in cases:
+            with self.subTest(value=value, transcription=transcription):
+                slide = dict(base, transcription=transcription, donnees_a_transcrire=[value])
+                if accepted:
+                    self.build.validate_slide_contract(slide, base["numero"])
+                else:
+                    with self.assertRaisesRegex(ValueError, "donnees_a_transcrire"):
+                        self.build.validate_slide_contract(slide, base["numero"])
+
+    def test_slide_dimensions_are_validated(self):
+        self.assertEqual((1672, 941), self.build.slide_dimensions({}))
+        self.assertEqual(
+            (1920, 1080),
+            self.build.slide_dimensions({"slide_dimensions": {"width": 1920, "height": 1080}}),
+        )
+        for value in (
+            None, [], {"width": 1672}, {"width": 0, "height": 941},
+            {"width": True, "height": 941}, {"width": "1672", "height": 941},
+        ):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "slide_dimensions"):
+                self.build.slide_dimensions({"slide_dimensions": value})
+
+    def test_png_dimensions_come_from_the_file(self):
+        import tempfile
+
+        header = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "slide-01.png"
+            path.write_bytes(header + (640).to_bytes(4, "big") + (360).to_bytes(4, "big"))
+            self.assertEqual((640, 360), self.build.png_dimensions(path))
+            for content in (b"", header, b"\xff\xd8\xff" + b"0" * 30):
+                with self.subTest(content=content[:4]):
+                    path.write_bytes(content)
+                    with self.assertRaisesRegex(ValueError, "slide-01.png"):
+                        self.build.png_dimensions(path)
+
+    def test_generator_provenance_is_declared(self):
+        path = ROOT / "variant.json"
+        if not path.is_file():
+            self.skipTest("Gabarit sans variant.json.")
+        provenance = json.loads(path.read_text(encoding="utf-8"))["generator_provenance"]
+        self.assertTrue(provenance["source"].strip())
+        self.assertIs(int, type(provenance["schema_version"]))
+        self.assertRegex(provenance["build_sha256"], r"^[0-9a-f]{64}$")
 
     def test_committed_pages_match_the_generator(self):
         if not (ROOT / "slides.json").is_file():

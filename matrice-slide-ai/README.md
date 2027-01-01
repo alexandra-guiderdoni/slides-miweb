@@ -14,7 +14,11 @@ Elle n’est pas une variante publiée. Elle sert à copier le modèle de géné
 ## Règles
 
 - Le retour ou l’avance navigateur vers ?slides=all doit restaurer toutes les slides ; la CSP statique s’appuie sur des empreintes SHA-256 et aucun nonce fixe.
-- `description`, `transcription` et `notes_orateur` sont obligatoires et distincts des alternatives textuelles. La présentation affiche exactement deux accordéons par slide : description détaillée et discours oral. La description expose aussi les textes visibles, notamment les énoncés et propositions des questions. La transcription reste disponible dans `alternatives.html` et `alternatives.md`.
+- `description`, `transcription` et `notes_orateur` sont obligatoires et distincts des alternatives textuelles. La présentation affiche exactement deux accordéons par slide : description détaillée et discours oral. La description expose aussi le message à retenir et les textes visibles, notamment les énoncés et propositions des questions. La transcription reste disponible dans `alternatives.html` et `alternatives.md`.
+- Le champ `message` est publié séparément dans la présentation, `alternatives.html` et `alternatives.md`. Le build refuse une transcription qui l’introduit déjà par un titre ou une ligne « Message à retenir », avec ou sans texte à la suite ; une puce qui reprend ce texte affiché reste permise.
+- `donnees_a_transcrire` liste les seules informations indispensables de la slide. Le build vérifie que chacune figure en entier dans la transcription, sans tenir compte de la casse, des suites d’espaces, de la forme Unicode (NFKC), du type d’apostrophe ni du gras. Un nombre est comparé en entier : 10 n’est pas trouvé dans 10 000. Séparer donc une suite de nombres par des virgules ou des puces, car « 100 125 145 » est lu comme un seul nombre. Ce contrôle ne prouve pas que la liste est complète : la relecture éditoriale reste nécessaire.
+- Le build compare la taille réelle de chaque PNG à `slide_dimensions` dans `variant.json` (1672 x 941 par défaut) et refuse tout écart.
+- Le README généré ignore les fichiers cachés, les caches et les artefacts locaux de `source/`.
 - Les liens d’évitement conservent la slide active et l’historique mémorise cette position. Sans JavaScript, les panneaux de description et de discours restent visibles.
 - Le rendu HTML des discours accepte les liens HTTPS Markdown ou en clair, le gras Markdown, les listes, les citations et le code en ligne.
 
@@ -65,6 +69,15 @@ Le build produit `index.html`, `alternatives.html`, `accessibilite.html`, `alter
 Le découpage optionnel `download_parts` de `variant.json` déclare `filename`, `label`, `first` et `last` pour chaque partie. La partition doit être continue et exhaustive, les noms uniques, et chaque archive strictement sous 100 Mio. La première conserve `<slug>-slides.zip`. Voir [le guide](../GUIDE-REGENERATION-SITES-SLIDES.md#archives-en-plusieurs-parties) pour le format et les contrôles.
 
 Les tests de contrat déduisent le nombre de slides depuis `assets/slides/slide-*.png`. Ils vérifient aussi que le ZIP contient les images courantes, ce qui détecte les ZIP périmés après optimisation des PNG.
+
+### Dimensions et provenance
+
+`variant.json` porte deux objets créés par `create_variant.py` :
+
+- `slide_dimensions` : `width` et `height`, deux entiers positifs. Les adapter avant le build si les images ont une autre taille ;
+- `generator_provenance` : `source`, `schema_version` et `build_sha256`, l’empreinte du `build.py` copié. Ces valeurs sont déclaratives : le jeu n’a pas besoin de la matrice pour fonctionner. Si `build.py` est corrigé localement, le build le signale sans bloquer ; ne pas réécrire l’empreinte pour masquer l’écart.
+
+Incrémenter `SCHEMA_VERSION` dans `create_variant.py` quand le schéma de `slides.json` ou de `variant.json` change.
 
 ## Publication
 

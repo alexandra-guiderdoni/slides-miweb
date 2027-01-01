@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01
+
+- Matrice, pour les futurs jeux seulement : le message à retenir est aussi publié dans la présentation, et le build refuse sa répétition dans la transcription ; la taille réelle de chaque PNG est contrôlée face à `slide_dimensions` ; le nouveau champ obligatoire `donnees_a_transcrire` doit se retrouver dans la transcription ; les fichiers cachés et les caches ne figurent plus dans le README généré ; `variant.json` garde l’empreinte du générateur copié. Les jeux déjà publiés conservent leur générateur (#11).
+
 ## 2026-11-08
 
 - Audit ShipGuard des refontes Formulaires et Identification et contact : 105 PNG inspectés individuellement. Formulaires S33 : alternative courte simplifiée, description et Lecture du visuel corrigées pour nommer l’ordinateur portable. S23 : trois éditions ImageGen rejetées, guillemets non corrigés et image initiale conservée. Les douze repères du grand cas S59 et les storyboards de refonte absents des sources publiées restent à décider dans le run `audit-20261108-1445565860-5fa54243` ; notes, textes visibles, règles, sources et images publiées inchangés.

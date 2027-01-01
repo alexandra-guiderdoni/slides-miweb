@@ -123,7 +123,7 @@ Pour une variante thématique :
 
 - garder le modèle de publication existant : `index.html`, `alternatives.html`, `accessibilite.html`, `alternatives.md`, `assets/slides/`, `assets/downloads/`, `source/` et `slides.json` ;
 - conserver les images validées dans `assets/slides/` ;
-- renseigner `slides.json` comme source canonique des transcriptions : `alt`, `description`, `textes_visibles` et `message` ;
+- renseigner `slides.json` comme source canonique des transcriptions : `alt`, `description`, `textes_visibles`, `message` et `donnees_a_transcrire` ;
 - vérifier les deux accordéons (description détaillée et discours oral), les textes visibles dans la description de la matrice actuelle et les transcriptions dans `alternatives.html` et `alternatives.md` ;
 - lister la variante dans l’accueil racine seulement avec `publish_variant.py`, après génération et vérification ;
 - ne pas renommer, déplacer ni modifier `miweb-objectifs-2030-v1`, `miweb-objectifs-2030-v2`, `miweb-objectifs-2030-v3` ou `miweb-objectifs-2030-v4`.

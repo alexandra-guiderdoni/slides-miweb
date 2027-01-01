@@ -75,7 +75,7 @@ Pour un agent ou un LLM qui reprend le dépôt :
 
 ## Règles de variante
 
-Le schéma canonique des slides porte une description détaillée, une transcription descriptive et un discours oral, tous obligatoires et distincts. La présentation affiche exactement deux accordéons par slide : description détaillée et discours oral. Dans la matrice actuelle et le jeu e-commerce, la description contient aussi les textes visibles de l’image. La transcription descriptive reste disponible dans la page HTML d’alternatives et dans son export Markdown. Les jeux publiés avant cette règle conservent leur générateur d’origine et ne sont pas repris.
+Le schéma canonique des slides porte une description détaillée, une transcription descriptive et un discours oral, tous obligatoires et distincts. La présentation affiche exactement deux accordéons par slide : description détaillée et discours oral. Dans la matrice actuelle et le jeu e-commerce, la description contient aussi les textes visibles de l’image ; la matrice y ajoute le message à retenir. La transcription descriptive reste disponible dans la page HTML d’alternatives et dans son export Markdown. Les jeux publiés avant cette règle conservent leur générateur d’origine et ne sont pas repris.
 
 Préserver le mode « toutes les slides » lors d’un retour ou d’une avance navigateur vers une URL ?slides=all. Les liens d’évitement ne doivent pas changer la slide active ; un retour vers leur ancre doit restaurer la position mémorisée. Pour la CSP des pages statiques, autoriser les scripts et styles intégrés par empreintes SHA-256 ; ne pas utiliser de nonce fixe.
 

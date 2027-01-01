@@ -39,7 +39,7 @@ La matrice copie alors `checklist-span-slide-01.png` vers `assets/slides/slide-0
 
 ## Compléter les transcriptions
 
-Les champs `description`, `transcription` et `notes_orateur` sont obligatoires et distincts. Les deux accordéons de la présentation contiennent la description détaillée (avec les textes visibles) et le discours oral. La transcription reste dans `alternatives.html` et `alternatives.md`. Pour créer un lien source, utiliser [documentation officielle](https://exemple.fr/source) ; les URL HTTPS en clair sont aussi rendues cliquables en HTML. Le balisage **gras** devient une emphase sémantique.
+Les champs `description`, `transcription` et `notes_orateur` sont obligatoires et distincts. Les deux accordéons de la présentation contiennent la description détaillée (avec le message à retenir et les textes visibles) et le discours oral. La transcription reste dans `alternatives.html` et `alternatives.md`. Pour créer un lien source, utiliser [documentation officielle](https://exemple.fr/source) ; les URL HTTPS en clair sont aussi rendues cliquables en HTML. Le balisage **gras** devient une emphase sémantique.
 
 Ouvrir `nouveau-jeu/slides.json` et vérifier chaque entrée :
 
@@ -50,8 +50,15 @@ Ouvrir `nouveau-jeu/slides.json` et vérifier chaque entrée :
 - `description` ;
 - `textes_visibles` ;
 - `message` ;
+- `donnees_a_transcrire` ;
 - `transcription` ;
 - `notes_orateur`.
+
+Ne pas recopier le message à retenir dans `transcription` : le générateur le publie séparément et refuse le doublon.
+
+Relire ensuite chaque slide à l’écran et confirmer que `donnees_a_transcrire` contient toutes ses informations indispensables : chiffres, seuils, noms, décisions. Le build vérifie leur présence dans la transcription, pas l’oubli d’une donnée dans la liste. Consigner cette relecture (date, relecteur, slides vues) dans `source/` avant de publier.
+
+Si les images ne mesurent pas 1672 x 941 pixels, déclarer leur taille dans `slide_dimensions` de `variant.json`.
 
 Ne pas publier d’image sans alternative textuelle et description.
 

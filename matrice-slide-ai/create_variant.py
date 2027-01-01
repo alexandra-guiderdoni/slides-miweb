@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -10,6 +11,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
+# À incrémenter quand le schéma de slides.json ou de variant.json change.
+SCHEMA_VERSION = 1
 SLUG_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -82,6 +85,12 @@ def write_variant_metadata(target: Path, slug: str, title: str) -> None:
         "diaporama_title": f"Présentation - {title}",
         "site_description": f"Version web accessible du jeu de slides « {title} ».",
         "source_label": "Sources du jeu de slides",
+        "slide_dimensions": {"width": 1672, "height": 941},
+        "generator_provenance": {
+            "source": ROOT.name,
+            "schema_version": SCHEMA_VERSION,
+            "build_sha256": hashlib.sha256((target / "build.py").read_bytes()).hexdigest(),
+        },
     }
     (target / "variant.json").write_text(
         json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",

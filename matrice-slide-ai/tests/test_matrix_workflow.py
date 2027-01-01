@@ -132,6 +132,109 @@ class MatrixWorkflowTest(unittest.TestCase):
             text=True,
         )
 
+    def rewrite_json(self, path, change):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        change(data)
+        path.write_text(
+            json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+
+    def test_message_alone_changes_the_three_exports(self):
+        repo = Path(__file__).resolve().parents[2]
+        names = ("index.html", "alternatives.html", "alternatives.md")
+        with TemporaryDirectory() as tmp_dir:
+            target = self.create_temp_variant(repo, tmp_dir)
+            result = self.run_variant_build(target)
+            self.assertEqual(0, result.returncode, result.stderr)
+            before = {name: (target / name).read_text(encoding="utf-8") for name in names}
+            self.write_first_slide_override(target, {"message": "Message témoin unique."})
+            result = self.run_variant_build(target)
+            self.assertEqual(0, result.returncode, result.stderr)
+            for name in names:
+                with self.subTest(page=name):
+                    after = (target / name).read_text(encoding="utf-8")
+                    self.assertEqual(0, before[name].count("Message témoin unique."))
+                    self.assertEqual(1, after.count("Message témoin unique."))
+
+    def test_build_rejects_an_image_with_wrong_real_dimensions(self):
+        repo = Path(__file__).resolve().parents[2]
+        with TemporaryDirectory() as tmp_dir:
+            target = self.create_temp_variant(repo, tmp_dir)
+            image = target / "assets" / "slides" / "slide-04.png"
+            content = bytearray(image.read_bytes())
+            content[16:20] = (1671).to_bytes(4, "big")
+            image.write_bytes(content)
+            result = self.run_variant_build(target)
+            self.assertNotEqual(0, result.returncode)
+            for expected in ("slide 4", "1671 x 941", "1672 x 941"):
+                self.assertIn(expected, result.stderr)
+            self.assertFalse((target / "index.html").exists())
+
+    def test_variant_can_declare_other_dimensions(self):
+        repo = Path(__file__).resolve().parents[2]
+        with TemporaryDirectory() as tmp_dir:
+            target = self.create_temp_variant(repo, tmp_dir)
+            for image in (target / "assets" / "slides").glob("slide-*.png"):
+                content = bytearray(image.read_bytes())
+                content[16:24] = (1920).to_bytes(4, "big") + (1080).to_bytes(4, "big")
+                image.write_bytes(content)
+            self.rewrite_json(
+                target / "variant.json",
+                lambda data: data.update(slide_dimensions={"width": 1920, "height": 1080}),
+            )
+            result = self.run_variant_build(target)
+            self.assertEqual(0, result.returncode, result.stderr)
+            page = (target / "index.html").read_text(encoding="utf-8")
+            self.assertIn('width="1920" height="1080"', page)
+            self.assertNotIn('width="1672"', page)
+            tests = run(
+                [sys.executable, "-m", "unittest", "discover", "-s", str(target / "tests")],
+                cwd=target, capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(0, tests.returncode, tests.stderr)
+
+    def test_local_artifacts_stay_out_of_the_readme(self):
+        repo = Path(__file__).resolve().parents[2]
+        with TemporaryDirectory() as tmp_dir:
+            target = self.create_temp_variant(repo, tmp_dir)
+            source = target / "source"
+            for name in (
+                ".DS_Store", "essai.pyc", "Thumbs.db", "__pycache__/a.cpython-312.pyc",
+                ".cache/b.txt", "prompts/slide-01.md", "prompts/.DS_Store",
+            ):
+                (source / name).parent.mkdir(exist_ok=True)
+                (source / name).write_bytes(b"x")
+            result = self.run_variant_build(target)
+            self.assertEqual(0, result.returncode, result.stderr)
+            readme = (target / "README.md").read_text(encoding="utf-8")
+            for name in (".DS_Store", ".pyc", "Thumbs.db", "__pycache__", ".cache"):
+                with self.subTest(name=name):
+                    self.assertNotIn(name, readme)
+            self.assertIn("`source/storyboard.md`", readme)
+            self.assertRegex(readme, r"`source/prompts/` : .*\(1 fichiers?\)")
+            tests = run(
+                [sys.executable, "-m", "unittest", "discover", "-s", str(target / "tests")],
+                cwd=target, capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(0, tests.returncode, tests.stderr)
+
+    def test_provenance_matches_the_copied_generator_and_signals_drift(self):
+        repo = Path(__file__).resolve().parents[2]
+        with TemporaryDirectory() as tmp_dir:
+            target = self.create_temp_variant(repo, tmp_dir)
+            metadata = json.loads((target / "variant.json").read_text(encoding="utf-8"))
+            self.assertEqual({"width": 1672, "height": 941}, metadata["slide_dimensions"])
+            provenance = metadata["generator_provenance"]
+            self.assertEqual("matrice-slide-ai", provenance["source"])
+            self.assertIs(int, type(provenance["schema_version"]))
+            self.assertEqual(self.file_sha256(target / "build.py"), provenance["build_sha256"])
+            self.assertNotIn("empreinte", self.run_variant_build(target).stderr)
+            with (target / "build.py").open("a", encoding="utf-8") as stream:
+                stream.write("# correctif local\n")
+            result = self.run_variant_build(target)
+            self.assertEqual(0, result.returncode, result.stderr)
+            self.assertIn("empreinte", result.stderr)
+
     def test_homepage_places_new_opquast_games_before_igpde(self):
         repo = Path(__file__).resolve().parents[2]
         build = runpy.run_path(str(repo / "matrice-slide-ai" / "build.py"))
@@ -322,6 +425,10 @@ class MatrixWorkflowTest(unittest.TestCase):
             ({"textes_visibles": [""]}, "textes_visibles"),
             ({"message": {}}, "message"),
             ({"message": " "}, "message"),
+            ({"donnees_a_transcrire": None}, "donnees_a_transcrire"),
+            ({"donnees_a_transcrire": []}, "donnees_a_transcrire"),
+            ({"donnees_a_transcrire": [" "]}, "donnees_a_transcrire"),
+            ({"donnees_a_transcrire": ["donnée absente"]}, "donnees_a_transcrire"),
         ]
 
         for override, field_name in invalid_cases:
@@ -359,6 +466,7 @@ class MatrixWorkflowTest(unittest.TestCase):
                     "description": "Description valide.",
                     "textes_visibles": ["Texte visible valide"],
                     "message": "Message valide.",
+                    "donnees_a_transcrire": ["BCI, BDA, DAJ, DGCCRF, DGE et BGS"],
                 },
             )
 
@@ -387,6 +495,13 @@ class MatrixWorkflowTest(unittest.TestCase):
         )
         for path in generated_files:
             content = path.read_text(encoding="utf-8")
+            if path == target / "variant.json":
+                # Seule la provenance déclarative peut nommer la matrice.
+                metadata = json.loads(content)
+                self.assertEqual(
+                    "matrice-slide-ai", metadata["generator_provenance"].pop("source")
+                )
+                content = json.dumps(metadata, ensure_ascii=False)
             for forbidden_reference in forbidden_references:
                 with self.subTest(path=path, reference=forbidden_reference):
                     self.assertNotIn(forbidden_reference, content)

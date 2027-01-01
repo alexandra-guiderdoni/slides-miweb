@@ -9,6 +9,8 @@ import json
 import os
 import tempfile
 import re
+import sys
+import unicodedata
 import zipfile
 from pathlib import Path
 
@@ -71,7 +73,7 @@ DEFAULT_VERSION_INFO = {
 }
 
 
-def load_version_info(path: Path = VARIANT_METADATA_PATH) -> dict[str, str]:
+def load_version_info(path: Path = VARIANT_METADATA_PATH) -> dict:
     metadata = dict(DEFAULT_VERSION_INFO)
     metadata.update(VERSION_METADATA.get(VERSION_SLUG, {}))
     if path.is_file():
@@ -90,6 +92,32 @@ def load_version_info(path: Path = VARIANT_METADATA_PATH) -> dict[str, str]:
 VERSION_INFO = load_version_info()
 
 ZIP_MAX_BYTES = 100 * 1024 * 1024
+DEFAULT_SLIDE_DIMENSIONS = {"width": 1672, "height": 941}
+
+
+def slide_dimensions(metadata: dict | None = None) -> tuple[int, int]:
+    """Largeur et hauteur attendues, déclarées dans variant.json ou par défaut."""
+    metadata = VERSION_INFO if metadata is None else metadata
+    declared = metadata.get("slide_dimensions", DEFAULT_SLIDE_DIMENSIONS)
+    sides = (
+        [declared.get("width"), declared.get("height")]
+        if isinstance(declared, dict)
+        else []
+    )
+    if not sides or any(type(side) is not int or side <= 0 for side in sides):
+        raise ValueError(
+            "variant.json : slide_dimensions doit porter width et height, deux entiers positifs."
+        )
+    return sides[0], sides[1]
+
+
+def png_dimensions(path: Path) -> tuple[int, int]:
+    """Lit la largeur et la hauteur réelles dans l’en-tête IHDR du PNG."""
+    with path.open("rb") as stream:
+        header = stream.read(24)
+    if len(header) < 24 or header[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR":
+        raise ValueError(f"{path.name} n’est pas une image PNG lisible.")
+    return int.from_bytes(header[16:20], "big"), int.from_bytes(header[20:24], "big")
 
 
 def download_parts(metadata=None, slug=None, total=None):
@@ -935,18 +963,75 @@ def require_non_empty_string(
     return value
 
 
-def require_visible_texts(slide_number: object, value: object) -> list[str]:
+def require_string_list(
+    slide_number: object, field_name: str, value: object
+) -> list[str]:
     if not isinstance(value, list) or not value:
         raise ValueError(
-            f"slides.json slide {slide_number} : champ textes_visibles doit être une liste non vide."
+            f"slides.json slide {slide_number} : champ {field_name} doit être une liste non vide."
         )
     for index, item in enumerate(value, start=1):
         if not isinstance(item, str) or not item.strip():
             raise ValueError(
                 "slides.json slide "
-                f"{slide_number} : textes_visibles[{index}] doit être une chaîne non vide."
+                f"{slide_number} : {field_name}[{index}] doit être une chaîne non vide."
             )
     return value
+
+
+def normalize_text(value: str) -> str:
+    """Neutralise casse, Unicode (NFKC), espaces, apostrophes et gras Markdown.
+
+    Les milliers sont soudés (10 000 devient 10_000) pour rester une seule donnée.
+    """
+    normalized = unicodedata.normalize("NFKC", value).casefold()
+    normalized = normalized.replace("’", "'").replace("**", "")
+    normalized = re.sub(
+        r"(?<!\d)\d{1,3}(?: \d{3})+(?!\d)",
+        lambda match: match.group().replace(" ", "_"),
+        normalized,
+    )
+    return re.sub(r"\s+", " ", normalized).strip()
+
+
+def contains_data(transcription: str, value: str) -> bool:
+    """Cherche une donnée entière : 10 n’est trouvé ni dans 100, ni dans 10 000 ou 10,5."""
+    needle = normalize_text(value)
+    if not needle:
+        return False
+    before = r"(?<!\w)" if needle[0].isalnum() else ""
+    after = r"(?!\w)" if needle[-1].isalnum() else ""
+    if needle[0].isdigit():
+        before += r"(?<!\d[.,])"
+    if needle[-1].isdigit():
+        after += r"(?![.,]\d)"
+    return re.search(before + re.escape(needle) + after, normalize_text(transcription)) is not None
+
+
+def has_message_section(transcription: str) -> bool:
+    """Repère une ligne, hors liste, qui introduit un « Message à retenir »."""
+    for line in transcription.splitlines():
+        if re.match(r"\s*(?:[-*]|\d+[.)])\s", line):
+            continue
+        title = normalize_text(re.sub(r"[#*_>]", "", line))
+        if re.fullmatch(r"message à retenir(?: ?:.*)?", title):
+            return True
+    return False
+
+
+def validate_transcription(slide: dict) -> None:
+    number, transcription = slide["numero"], slide["transcription"]
+    if has_message_section(transcription):
+        raise ValueError(
+            f"slides.json slide {number} : retirer la section « Message à retenir » de "
+            "transcription, le champ message est déjà publié séparément."
+        )
+    for value in require_string_list(number, "donnees_a_transcrire", slide["donnees_a_transcrire"]):
+        if not contains_data(transcription, value):
+            raise ValueError(
+                f"slides.json slide {number} : donnees_a_transcrire, "
+                f"{value!r} est absent de la transcription."
+            )
 
 
 def validate_slide_contract(slide: object, expected_numero: int) -> dict:
@@ -960,6 +1045,7 @@ def validate_slide_contract(slide: object, expected_numero: int) -> dict:
         "description",
         "textes_visibles",
         "message",
+        "donnees_a_transcrire",
         "transcription",
         "notes_orateur",
     }
@@ -979,9 +1065,10 @@ def validate_slide_contract(slide: object, expected_numero: int) -> dict:
         )
     for field_name in ("titre", "image", "alt", "description", "message"):
         require_non_empty_string(slide["numero"], field_name, slide[field_name])
-    require_visible_texts(slide["numero"], slide["textes_visibles"])
+    require_string_list(slide["numero"], "textes_visibles", slide["textes_visibles"])
     require_non_empty_string(slide["numero"], "transcription", slide["transcription"])
     require_non_empty_string(slide["numero"], "notes_orateur", slide["notes_orateur"])
+    validate_transcription(slide)
     validate_rules_and_sources(slide)
     distinct = [re.sub(r"\s+", " ", slide[field]).strip() for field in ("description", "transcription", "notes_orateur")]
     if len(set(distinct)) != 3:
@@ -1045,10 +1132,19 @@ def load_slides() -> list[dict]:
     require_image_files = slides_path == SLIDES_PATH
     slides = json.loads(slides_path.read_text(encoding="utf-8"))
     slides = validate_slides_root(slides)
+    expected = slide_dimensions()
     seen_images: dict[str, object] = {}
     for expected_numero, slide in enumerate(slides, start=1):
         slide = validate_slide_contract(slide, expected_numero)
-        resolve_slide_image_path(slide["image"], require_exists=require_image_files)
+        image_path = resolve_slide_image_path(
+            slide["image"], require_exists=require_image_files
+        )
+        if require_image_files and (actual := png_dimensions(image_path)) != expected:
+            raise ValueError(
+                f"slides.json slide {slide['numero']} : {slide['image']} mesure "
+                f"{actual[0]} x {actual[1]} pixels, attendu {expected[0]} x {expected[1]} "
+                "(slide_dimensions dans variant.json)."
+            )
         archive_name = Path(slide["image"]).name
         if archive_name in seen_images:
             raise ValueError(
@@ -1392,6 +1488,7 @@ def render_slide(slide: dict, total: int) -> str:
     number = slide["numero"]
     sid = slide_id(slide)
     caption = f"Slide {number} sur {total}"
+    width, height = slide_dimensions()
     description_label = (
         f"Lire la description détaillée de la slide {number} - {slide['titre']}"
     )
@@ -1407,7 +1504,7 @@ def render_slide(slide: dict, total: int) -> str:
     return f"""      <section class="miweb-slide-section" id="{sid}" data-slide-section aria-labelledby="{sid}-title">
         <h3 class="miweb-slide-title" id="{sid}-title" data-slide-title tabindex="-1">Slide {number} - {esc(slide["titre"])}</h3>
         <figure class="miweb-slide-frame" role="figure" aria-label="{esc(caption)}">
-          <img src="{esc(slide["image"])}" alt="{esc(slide["alt"])}" width="1672" height="941" loading="{"eager" if number == 1 else "lazy"}" decoding="async">
+          <img src="{esc(slide["image"])}" alt="{esc(slide["alt"])}" width="{width}" height="{height}" loading="{"eager" if number == 1 else "lazy"}" decoding="async">
           <figcaption class="miweb-slide-caption">{esc(caption)}</figcaption>
         </figure>
         <button type="button" class="fr-btn fr-btn--secondary fr-mb-2w" aria-expanded="false" aria-controls="description-{sid} discours-{sid}" data-slide-number="{number}" data-slide-accordions-toggle><span data-slide-accordions-label>Ouvrir les accordéons</span><span class="fr-sr-only" data-slide-accordions-context>, description et discours oral de la slide {number}</span></button>
@@ -1418,6 +1515,8 @@ def render_slide(slide: dict, total: int) -> str:
             </h4>
             <div id="description-{sid}" class="fr-collapse">
               {render_description(slide)}
+              <h5>Message à retenir</h5>
+              <p>{esc(slide["message"])}</p>
               <h5>Textes affichés dans l’image</h5>
               <ul>{"".join(f"<li>{esc(text)}</li>" for text in slide["textes_visibles"])}</ul>{render_sources_html(slide, "h5", "              ")}
             </div>
@@ -1703,16 +1802,34 @@ def describe_source_file(path: Path) -> str:
     return SOURCE_DESCRIPTIONS.get(path.name, "source conservée pour traçabilité.")
 
 
+def traceable_files(directory: Path) -> list[Path]:
+    """Fichiers sources utiles, sans fichiers cachés, caches ni artefacts locaux."""
+    return sorted(
+        path
+        for path in directory.rglob("*")
+        if path.is_file()
+        and path.suffix not in {".pyc", ".pyo"}
+        and path.name not in {"Thumbs.db", "desktop.ini"}
+        and not any(
+            part.startswith(".") or part == "__pycache__"
+            for part in path.relative_to(directory).parts
+        )
+    )
+
+
 def render_source_entries() -> str:
     if not SOURCE_DIR.is_dir():
         return "- Aucun fichier source local n’est présent."
-    source_files = sorted(path for path in SOURCE_DIR.iterdir() if path.is_file())
-    source_dirs = sorted(path for path in SOURCE_DIR.iterdir() if path.is_dir())
-    if not source_files and not source_dirs:
+    files = traceable_files(SOURCE_DIR)
+    source_files = [path for path in files if path.parent == SOURCE_DIR]
+    source_dirs = sorted(
+        {SOURCE_DIR / path.relative_to(SOURCE_DIR).parts[0] for path in files} - set(source_files)
+    )
+    if not files:
         return "- Aucun fichier source local n’est présent."
     entries = [f"- `source/{path.name}` : {describe_source_file(path)}" for path in source_files]
     for directory in source_dirs:
-        count = sum(1 for path in directory.rglob("*") if path.is_file())
+        count = len(traceable_files(directory))
         description = SOURCE_DIR_DESCRIPTIONS.get(directory.name, "fichiers conservés pour traçabilité")
         entries.append(f"- `source/{directory.name}/` : {description} ({count} fichiers).")
     return "\n".join(entries)
@@ -1741,7 +1858,7 @@ Depuis ce répertoire :
 python3 build.py
 ```
 
-Le script lit `slides.json` et génère `index.html`, `alternatives.html`, `accessibilite.html`, `alternatives.md` et les archives suivantes : {archive_list}. Chaque archive contient aussi `alternatives.md` et reste sous 100 Mio pour GitHub Pages. Le découpage éventuel est défini dans `variant.json`. Chaque slide dispose d’une alternative courte, d’une description détaillée du visuel, d’une transcription descriptive et d’un discours oral distincts. La présentation affiche deux accordéons : description détaillée, complétée par les textes affichés dans l’image, et discours oral ; la transcription descriptive reste aussi disponible dans les alternatives.
+Le script lit `slides.json` et génère `index.html`, `alternatives.html`, `accessibilite.html`, `alternatives.md` et les archives suivantes : {archive_list}. Chaque archive contient aussi `alternatives.md` et reste sous 100 Mio pour GitHub Pages. Le découpage éventuel est défini dans `variant.json`. Chaque slide dispose d’une alternative courte, d’une description détaillée du visuel, d’une transcription descriptive et d’un discours oral distincts. La présentation affiche deux accordéons : description détaillée, complétée par le message à retenir et les textes affichés dans l’image, et discours oral ; la transcription descriptive reste aussi disponible dans les alternatives.
 
 ## {SOURCE_LABEL}
 
@@ -1814,7 +1931,22 @@ def write_text_atomic(path: Path, content: str) -> None:
         raise
 
 
+def warn_if_generator_changed() -> None:
+    """Signale, sans bloquer, un générateur modifié depuis la création du jeu."""
+    provenance = VERSION_INFO.get("generator_provenance")
+    if not isinstance(provenance, dict):
+        return
+    actual = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    if provenance.get("build_sha256") != actual:
+        print(
+            "Avertissement : build.py diffère de l’empreinte build_sha256 enregistrée "
+            "à la création du jeu (variant.json).",
+            file=sys.stderr,
+        )
+
+
 def main() -> None:
+    warn_if_generator_changed()
     slides = load_slides()
     download_parts(total=len(slides))
     alternatives_md = render_markdown(slides)
