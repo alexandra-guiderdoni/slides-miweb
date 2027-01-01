@@ -120,7 +120,7 @@ Rendre le nouveau visible.
 ##### Impact du non-respect
 
 - Les contenus récents restent noyés parmi ceux qui étaient déjà présents.
-- L'utilisateur risque de manquer une nouveauté utile ou d'abandonner sa recherche.
+- L'utilisateur risque de manquer une nouveauté utile.
 
 ##### Ce que garantit la règle
 
@@ -570,7 +570,7 @@ L'information reste utile dans le parcours réel.
 
 ### Discours oral
 
-#### Résultat attendu
+#### Cinq capacités pour l'utilisateur
 
 - L'utilisateur repère les nouveautés, identifie les pages et mesure l'étendue d'une recherche.
 - Il comprend les dates, les sigles et le vocabulaire spécialisé sans devoir deviner.
